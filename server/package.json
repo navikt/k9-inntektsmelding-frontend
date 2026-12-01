@@ -20,7 +20,7 @@
     "csp-header": "6.4.0",
     "express": "5.2.1",
     "html-react-parser": "6.1.8",
-    "http-proxy-middleware": "4.2.0",
+    "http-proxy-middleware": "4.2.1",
     "react": "19.3.0"
   },
   "devDependencies": {
