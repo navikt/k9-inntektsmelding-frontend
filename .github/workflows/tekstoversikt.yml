@@ -3,7 +3,7 @@ name: Publiser tekstoversikt
 on:
   workflow_dispatch:
   push:
-    branches: [feature/nynorsk]
+    branches: [master]
     paths:
       - "app/**"
       - "package.json"
