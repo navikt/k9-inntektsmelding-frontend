@@ -34,7 +34,6 @@ const handleLastNed = (
 export const Tekstoversikt = () => {
   useDocumentTitle(tekst("tekstoversikt.tittel"));
   const [søk, setSøk] = useState("");
-  const [område, setOmråde] = useState("");
   const [flytId, setFlytId] = useState("");
   const [åpneSteg, setÅpneSteg] = useState<Record<string, boolean>>({});
   const valgtFlyt = flyter.find((flyt) => flyt.id === flytId);
@@ -44,15 +43,10 @@ export const Tekstoversikt = () => {
   const alleGrupper = valgtFlyt
     ? grupperFlyttekster(tekstkatalog, valgtFlyt)
     : [{ navn: "", tekster: tekstkatalog }];
-  const områder = [
-    ...new Set(
-      alleGrupper.flatMap((gruppe) => gruppe.tekster.map((rad) => rad.område)),
-    ),
-  ].toSorted((a, b) => a.localeCompare(b, "nb"));
   const visteGrupper = alleGrupper
     .map((gruppe) => ({
       ...gruppe,
-      tekster: filtrerTekster(gruppe.tekster, søk, område),
+      tekster: filtrerTekster(gruppe.tekster, søk),
     }))
     .filter((gruppe) => gruppe.tekster.length > 0);
   const visteTekster = visteGrupper.flatMap((gruppe) => gruppe.tekster);
@@ -70,7 +64,6 @@ export const Tekstoversikt = () => {
         label={tekst("tekstoversikt.flyt")}
         onChange={(event) => {
           setFlytId(event.target.value);
-          setOmråde("");
           setÅpneSteg({});
         }}
         value={flytId}
@@ -82,9 +75,8 @@ export const Tekstoversikt = () => {
           </option>
         ))}
       </Select>
-      <div className="mb-6 flex flex-col gap-4 ax-md:flex-row ax-md:items-end">
+      <div className="mb-6">
         <Search
-          className="grow"
           hideLabel={false}
           label={tekst("tekstoversikt.sok")}
           onChange={(verdi) => {
@@ -94,21 +86,6 @@ export const Tekstoversikt = () => {
           value={søk}
           variant="simple"
         />
-        <Select
-          label={tekst("tekstoversikt.omrade")}
-          onChange={(event) => {
-            setOmråde(event.target.value);
-            setÅpneSteg({});
-          }}
-          value={område}
-        >
-          <option value="">{tekst("tekstoversikt.alleOmrader")}</option>
-          {områder.map((valg) => (
-            <option key={valg} value={valg}>
-              {valg}
-            </option>
-          ))}
-        </Select>
       </div>
       <div className="mb-4 flex flex-wrap gap-4">
         <Button
@@ -165,7 +142,7 @@ export const Tekstoversikt = () => {
                   [gruppe.navn]: åpen,
                 }))
               }
-              open={åpneSteg[gruppe.navn] ?? Boolean(søk.trim() || område)}
+              open={åpneSteg[gruppe.navn] ?? Boolean(søk.trim())}
             >
               <Accordion.Header>{gruppe.navn}</Accordion.Header>
               <Accordion.Content className="grid-cols-1">

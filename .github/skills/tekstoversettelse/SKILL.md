@@ -43,7 +43,8 @@ Ikke fyll manglende nynorskfelt med bokmål eller maskinoversettelser for å få
 - Plasser feltspesifikke feilmeldinger ved steget der personen fyller ut feltet. Les også validering på oppsummeringssteget.
 - Vis en delt tekst én gang, ved første relevante steg. Oppgi alle brukssteg i konteksten og eksporter nøkkelen bare én gang.
 - Legg generell navigasjon og tekniske feilsider sist under «På tvers av stegene». Ikke bruk denne gruppen som oppsamling for ukartlagt validering.
-- Behold uavhengig åpning og lukking av steg. Søk og områdefilter skal åpne relevante treff. Åpne eller lukkede paneler skal ikke endre eksportutvalget.
+- Tilby flytvalg, steg og søk. Behold område som metadata, ikke som et eget filter.
+- Behold uavhengig åpning og lukking av steg. Søk skal åpne relevante treff. Åpne eller lukkede paneler skal ikke endre eksportutvalget.
 
 Når du legger til en tekst eller endrer en flyt, oppdater medlemskap og kontekst samtidig. Et område som heter «Felles» er ikke det samme som gruppen «På tvers av stegene».
 

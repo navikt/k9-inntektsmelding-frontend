@@ -39,14 +39,14 @@ Stegspesifikke feilmeldinger følger steget der feltet fylles ut.
 Generelle tekster, som navigasjon og tekniske feilsider, ligger til slutt
 under «På tvers av stegene».
 Stegene kan åpnes og lukkes hver for seg og er lukket i utgangspunktet.
-Søk og områdefilter åpner automatisk gruppene med treff.
+Søk åpner automatisk gruppene med treff.
 Åpne og lukkede steg påvirker ikke hvilke tekster som eksporteres.
 Valget «Hele tekstkatalogen» viser også tekstene til selve tekstoversikten.
 
-Søk og velg område for å avgrense tekstene ytterligere. Last ned hele katalogen eller
+Bruk søk for å avgrense tekstene ytterligere. Last ned hele katalogen eller
 utvalget som CSV. Filen bruker UTF-8 med BOM og semikolon som skilletegn,
 slik at den kan åpnes i Excel. Fyll inn kolonnen «Nynorsk», og lever filen
-til en utvikler. Utvalgseksporten følger valgt flyt, søk og område og
+til en utvikler. Utvalgseksporten følger valgt flyt og søk og
 inneholder flyt og steg i kontekstkolonnen. Tekstnøklene forekommer bare
 én gang, slik at samme fil kan importeres. Siden støtter ikke opplasting
 eller lagring.

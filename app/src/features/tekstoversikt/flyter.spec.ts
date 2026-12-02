@@ -197,11 +197,7 @@ describe("tekster per flyt", () => {
         oversettelser: nynorsk,
         antallEndret: 0,
       });
-      const utvalg = filtrerTekster(
-        tekster,
-        "kontaktperson.navn.påkrevd",
-        "Felles",
-      );
+      const utvalg = filtrerTekster(tekster, "kontaktperson.navn.påkrevd");
       expect(utvalg).toHaveLength(1);
       expect(
         importerOversettelser(lagCsv(utvalg), bokmål, nynorsk).antallEndret,

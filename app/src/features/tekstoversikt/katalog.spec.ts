@@ -40,14 +40,14 @@ describe("filtrerTekster", () => {
     expect(tekstkatalog.every((rad) => rad.område && rad.kontekst)).toBe(true);
   });
 
-  it("søker på tvers av tekst, nøkkel, kontekst og nynorsk, innenfor valgt område", () => {
-    expect(filtrerTekster(tekster, " OPPLYSNINGER navn ", "Felles")).toEqual([
+  it("søker på tvers av tekst, nøkkel, kontekst og nynorsk i alle områder", () => {
+    expect(filtrerTekster(tekster, " OPPLYSNINGER navn ")).toEqual([
       tekster[0],
     ]);
-    expect(filtrerTekster(tekster, "refusjon namn", "")).toEqual([tekster[1]]);
-    expect(filtrerTekster(tekster, "navn", "Ukjent")).toEqual([]);
-    expect(filtrerTekster(tekster, "mangler", "")).toEqual([]);
-    expect(filtrerTekster(tekster, " ", "")).toEqual(tekster);
+    expect(filtrerTekster(tekster, "refusjon namn")).toEqual([tekster[1]]);
+    expect(filtrerTekster(tekster, "navn")).toEqual(tekster);
+    expect(filtrerTekster(tekster, "mangler")).toEqual([]);
+    expect(filtrerTekster(tekster, " ")).toEqual(tekster);
   });
 });
 

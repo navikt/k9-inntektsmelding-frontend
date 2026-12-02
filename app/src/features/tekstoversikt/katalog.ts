@@ -34,13 +34,9 @@ export const tekstkatalog: Katalograd[] = Object.entries(bokmål).map(
 export const filtrerTekster = <T extends Katalogtekst>(
   tekster: T[],
   søk: string,
-  område: string,
 ): T[] => {
   const søkeord = søk.toLocaleLowerCase("nb").trim().split(/\s+/u);
   return tekster.filter((rad) => {
-    if (område && rad.område !== område) {
-      return false;
-    }
     const innhold = Object.values(rad).join(" ").toLocaleLowerCase("nb");
     return søkeord.every((ord) => innhold.includes(ord));
   });

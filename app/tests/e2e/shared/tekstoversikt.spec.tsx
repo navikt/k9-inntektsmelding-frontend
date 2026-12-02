@@ -23,6 +23,9 @@ test("finner tekster og laster ned hele katalogen eller et filtrert utvalg", asy
   await expect(
     page.getByRole("heading", { name: "Tekster til oversettelse", level: 1 }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("combobox", { name: "Område", exact: true }),
+  ).toHaveCount(0);
 
   const alleNedlasting = page.waitForEvent("download");
   await page
@@ -31,16 +34,13 @@ test("finner tekster og laster ned hele katalogen eller et filtrert utvalg", asy
   const alle = await alleNedlasting;
   expect(alle.suggestedFilename()).toBe("tekster-nb-nn.csv");
   const alleCsv = await lesNedlasting(alle);
-  expect(alleCsv).toContain('"Bokmål";"Nynorsk"\r\n');
+  expect(alleCsv).toContain(
+    '"Tekstnøkkel";"Område";"Kontekst";"Bokmål";"Nynorsk"\r\n',
+  );
   expect(alleCsv).toContain("validering.beløp.minimum");
   expect(alleCsv).toContain("Hei {fornavn}!");
 
   await page.getByRole("searchbox").fill("Navn kan ikke være lenger enn");
-  await page
-    .getByRole("combobox", { name: "Område", exact: true })
-    .selectOption({
-      label: "Felles",
-    });
   await expect(page.getByRole("status")).toHaveText(/Viser 1 av \d+ tekster\./);
   const tabell = page.getByRole("table");
   await expect(tabell.getByRole("row")).toHaveCount(2);
@@ -143,14 +143,8 @@ test("eksporterer valgt flyt med delte tekster, stegkontekst og uten andre flyte
 }, testInfo) => {
   await page.goto("/k9-im-dialog/tekstoversikt");
   await page
-    .getByRole("combobox", { name: "Område", exact: true })
-    .selectOption("Felles");
-  await page
     .getByRole("combobox", { name: "Flyt", exact: true })
     .selectOption("nyansatt");
-  await expect(
-    page.getByRole("combobox", { name: "Område", exact: true }),
-  ).toHaveValue("");
   await expect(
     page.getByRole("button", { name: "2. Refusjon", exact: true }),
   ).toBeVisible();
