@@ -18,7 +18,8 @@ Les berørte komponenter og valideringsskjemaer før du endrer katalogen. Bruk e
 | CSV-format og importvalidering | [Oversettelser](../../../app/src/sprak/oversettelser.ts) |
 | Oversikt, filtrering og nedlasting | [Tekstoversikt](../../../app/src/features/tekstoversikt/Tekstoversikt.tsx) og [katalog](../../../app/src/features/tekstoversikt/katalog.ts) |
 | Flyter, stegrekkefølge og tekstutvalg | [Flytdefinisjoner](../../../app/src/features/tekstoversikt/flyter.ts) |
-| Tilgang til oversikten | [Tilgangskontroll](../../../app/src/features/tekstoversikt/tilgang.ts) |
+| Separat statisk nettsted | [Egen inngang](../../../app/tekstoversikt/main.tsx) og [Vite-oppsett](../../../app/vite.tekstoversikt.config.ts) |
+| Publisering på GitHub Pages | [Pages-workflow](../../workflows/tekstoversikt.yml) |
 | Kommandoer og arbeidsflyt for oversetteren | [Appens README](../../../app/README.md) |
 
 Ikke innfør et i18n-bibliotek for katalog og eksport alene. Avklar språkvalg, flertallsformer og andre behov før du foreslår en større løsning.
@@ -70,17 +71,17 @@ yarn oversettelser:import /sti/til/oversettelser.csv
 
 Kontroller resultatet før du kjører samme kommando med `--skriv`. Ikke skriv til språkfilen hvis valideringen feiler.
 
-## Avklar hva «ikke i produksjon» betyr
+## Hold tekstverktøyet utenfor hovedappen
 
-Skill mellom skjult lenke, sperret rute og kode som ikke finnes i produksjonsbygget. En domenesjekk fjerner ikke katalogen eller eksportkoden fra JavaScript-filene.
+Tekstoversikten har egen inngang, byggkommando og Pages-workflow. Gjenbruk språkfiler og oversiktskomponenter uten å kopiere dem. Ikke legg tilbake en rute, lenke eller domenesjekk i hovedappen.
 
-Undersøk bygg og deployment før du velger løsning. Hvis test og produksjon bruker samme bygg eller image, gir et byggeflagg alene ikke ulikt innhold. Avklar lokal tilgjengelighet eller separate bygg med brukeren. Ikke oppgi at funksjonen er ute av produksjon før det faktiske produksjonsbygget er kontrollert.
+Behold separate byggmapper. Ikke importer appens oppstart, router, API-lag eller sporing i tekstnettstedet. Bruk vanlige bygg og funksjonstester fremfor egne kontrollskript uten et konkret behov. Appens bokmålstekster trengs fortsatt i hovedappen.
 
-Eksporter bare katalogtekster og oversetterkontekst. Ikke ta med utfylte skjemaer, fødselsnumre, tokens eller andre personopplysninger.
+GitHub Pages er offentlig. Eksporter og publiser bare katalogtekster og oversetterkontekst. Ikke ta med utfylte skjemaer, fødselsnumre, tokens eller andre personopplysninger.
 
 ## Verifiser det du endrer
 
-Bruk [enhetstestene for flyter](../../../app/src/features/tekstoversikt/flyter.spec.ts) og [nettlesertestene for tekstoversikten](../../../app/tests/e2e/shared/tekstoversikt.spec.tsx). Test nye feiltilfeller i de eksisterende testfilene.
+Bruk [enhetstestene for flyter](../../../app/src/features/tekstoversikt/flyter.spec.ts) og [nettlesertestene for tekstoversikten](../../../app/tests/tekstoversikt/tekstoversikt.spec.tsx). Test nye feiltilfeller i de eksisterende testfilene.
 
 Kontroller særlig:
 
@@ -88,7 +89,7 @@ Kontroller særlig:
 - CSV tur-retur, filtrert import, bevaring av eksisterende oversettelser og avvisning av ugyldige markører.
 - Nedlastingens faktiske innhold, ikke bare at knappen virker.
 - Filtrering, sammenleggbare steg og rulling av tabellen på smal skjerm ved UI-endringer.
-- Krav til produksjonstilgang og bygginnhold hver for seg når disse endres.
+- At hovedappen og tekstnettstedet ikke inkluderer hverandres verktøy og API-integrasjoner.
 
 Start med minste relevante test. Aktuelle kommandoer fra appmappen:
 
@@ -96,9 +97,10 @@ Start med minste relevante test. Aktuelle kommandoer fra appmappen:
 yarn check:tekster
 yarn check:types
 yarn vitest run src/sprak src/features/tekstoversikt
-yarn playwright test --project=chromium tests/e2e/shared/tekstoversikt.spec.tsx --workers=2
+yarn test:tekstoversikt --workers=2
 yarn lint
 yarn build
+yarn build:tekstoversikt
 ```
 
 Oppsummer hva du endret, hvilke kontroller som besto, og hva som fortsatt krever avklaring. Ikke presenter teknisk validering som godkjenning av selve oversettelsen.

@@ -1,7 +1,5 @@
 import { type Download, expect, test } from "@playwright/test";
 
-import { mockGrunnbeløp } from "../../mocks/shared/utils";
-
 const lesNedlasting = async (nedlasting: Download): Promise<string> => {
   const dekoder = new TextDecoder();
   const strøm = await nedlasting.createReadStream();
@@ -12,14 +10,10 @@ const lesNedlasting = async (nedlasting: Download): Promise<string> => {
   return innhold + dekoder.decode();
 };
 
-test.beforeEach(async ({ page }) => {
-  await mockGrunnbeløp({ page });
-});
-
 test("finner tekster og laster ned hele katalogen eller et filtrert utvalg", async ({
   page,
 }, testInfo) => {
-  await page.goto("/k9-im-dialog/tekstoversikt");
+  await page.goto("./");
   await expect(
     page.getByRole("heading", { name: "Tekster til oversettelse", level: 1 }),
   ).toBeVisible();
@@ -71,7 +65,7 @@ test("holder oversikten innenfor en smal skjerm og lar tabellen rulles separat",
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/k9-im-dialog/tekstoversikt");
+  await page.goto("./");
   await page
     .getByRole("combobox", { name: "Flyt", exact: true })
     .selectOption("unntatt-aa-registeret");
@@ -106,7 +100,7 @@ test("holder oversikten innenfor en smal skjerm og lar tabellen rulles separat",
 });
 
 test("viser fellestekster i riktig steg for hver flyt", async ({ page }) => {
-  await page.goto("/k9-im-dialog/tekstoversikt");
+  await page.goto("./");
   await page.getByRole("searchbox").fill("kontaktperson.navn.påkrevd");
   for (const flyt of [
     "inntektsmelding",
@@ -141,7 +135,7 @@ test("viser fellestekster i riktig steg for hver flyt", async ({ page }) => {
 test("eksporterer valgt flyt med delte tekster, stegkontekst og uten andre flyter", async ({
   page,
 }, testInfo) => {
-  await page.goto("/k9-im-dialog/tekstoversikt");
+  await page.goto("./");
   await page
     .getByRole("combobox", { name: "Flyt", exact: true })
     .selectOption("nyansatt");
@@ -188,7 +182,7 @@ test("eksporterer valgt flyt med delte tekster, stegkontekst og uten andre flyte
 test("lar stegene åpnes og lukkes uavhengig og åpner søkeresultater", async ({
   page,
 }) => {
-  await page.goto("/k9-im-dialog/tekstoversikt");
+  await page.goto("./");
   await page
     .getByRole("combobox", { name: "Flyt", exact: true })
     .selectOption("nyansatt");
@@ -231,32 +225,10 @@ test("lar stegene åpnes og lukkes uavhengig og åpner søkeresultater", async (
   ).toBeVisible();
 });
 
-test("avviser direkte tilgang og skjuler lenken på produksjonsdomenet", async ({
-  page,
-}) => {
-  await page.route("https://arbeidsgiver.nav.no/**", async (route) => {
-    const url = new URL(route.request().url());
-    const response = await route.fetch({
-      url: `http://localhost:5173${url.pathname}${url.search}`,
-    });
-
-    await route.fulfill({ response });
-  });
-  await page.goto("https://arbeidsgiver.nav.no/k9-im-dialog/tekstoversikt");
-  await expect(
-    page.getByRole("heading", { name: "Beklager, vi fant ikke siden" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "Tekstoversikt og nedlasting" }),
-  ).toHaveCount(0);
-  await expect(page.getByRole("table")).toHaveCount(0);
-  await page.unrouteAll({ behavior: "wait" });
-});
-
 test("viser stegspesifikke feilmeldinger sammen med feltene og ikke i restgruppen", async ({
   page,
 }) => {
-  await page.goto("/k9-im-dialog/tekstoversikt");
+  await page.goto("./");
   await page
     .getByRole("combobox", { name: "Flyt", exact: true })
     .selectOption("omsorgspenger");

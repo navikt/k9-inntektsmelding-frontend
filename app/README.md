@@ -17,11 +17,31 @@ Les [README på rotnivå](../README.MD)
 
 ## Tekstoversikt for oversettelse
 
-Åpne `/k9-im-dialog/tekstoversikt` lokalt eller i testmiljøet på et
-`.dev.nav.no`-domene. Lenken «Tekstoversikt og nedlasting» vises også nederst
-i appen i disse miljøene. På andre domener viser ruten en ikke funnet-side.
-Miljøsperren er ikke en egen autentiseringsløsning. Appens eksisterende
-tilgangsstyring gjelder fortsatt.
+Tekstoversikten er et eget statisk nettsted på
+[GitHub Pages](https://navikt.github.io/k9-inntektsmelding-frontend/).
+Adressen virker etter første vellykkede publisering. Nettstedet er offentlig
+og inneholder bare katalogtekster, ikke skjemadata eller API-integrasjoner.
+Det har ikke appens innlogging.
+
+Start oversikten lokalt med `yarn dev:tekstoversikt` og åpne
+`http://localhost:5174/`.
+
+[Pages-workflowen](../.github/workflows/tekstoversikt.yml) bygger og publiserer
+nettstedet separat ved endringer på `master`, eller ved manuell kjøring.
+GitHub Pages må bruke «GitHub Actions» som kilde i repository-innstillingene.
+`yarn build:tekstoversikt` skriver til `dist-tekstoversikt/`, uten å endre
+appens `dist/`. `TEKSTOVERSIKT_BASE` angir nettstedets URL-prefiks ved bygging.
+Workflowen henter prefikset fra Pages-oppsettet.
+Tekstoversikten har egen TypeScript-konfigurasjon. Endringer som bare gjelder
+tekstverktøyets egne filer, utløser ikke appens bygg og deployment.
+Endringer i delte språkfiler bygger fortsatt begge nettstedene.
+
+Hovedappen har ingen rute eller lenke til tekstoversikten.
+Tekstverktøyet importerer ikke appens ruter, API-lag eller sporing.
+Appen beholder språkfilen den trenger for å vise bokmål.
+
+Kjør nettlesertestene med `yarn test:tekstoversikt`. De bygger og tester det
+statiske nettstedet under et URL-prefiks, slik GitHub Pages gjør.
 
 Oversikten henter tekstene fra [bokmålskatalogen](src/sprak/nb.json).
 Tekstnøklene skal beholdes når ordlyden eller filplasseringen endres.

@@ -12,7 +12,7 @@ yarn test:e2e
 # UU-suiten
 yarn test:uu
 
-# Alle Playwright-prosjekter
+# Alle Playwright-prosjekter for hovedappen
 yarn exec playwright test
 
 # Én flyt eller testfil
@@ -24,6 +24,10 @@ yarn test:e2e:ui
 # Åpne rapporten etter kjøring
 yarn exec playwright show-report
 ```
+
+Tekstoversikten har [egne tester](tekstoversikt/tekstoversikt.spec.tsx).
+Kjør dem med `yarn test:tekstoversikt`. De bruker et separat statisk bygg
+under et URL-prefiks, uten appens server eller API-mocker.
 
 ## Universell utforming
 

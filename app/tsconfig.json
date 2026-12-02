@@ -27,5 +27,6 @@
     "types": ["vite/client"],
   },
   "include": ["src", "tests"],
+  "exclude": ["src/features/tekstoversikt", "tests/tekstoversikt"],
   "references": [{ "path": "./tsconfig.node.json" }],
 }
