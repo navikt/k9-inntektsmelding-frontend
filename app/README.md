@@ -31,10 +31,25 @@ brukes. Den mest spesifikke beskrivelsen gjelder.
 [Nynorskkatalogen](src/sprak/nn.json) er tom til en person har oversatt
 tekstene. Appen viser fortsatt bokmål.
 
-Søk og velg område for å avgrense tekstene. Last ned hele katalogen eller
+Velg flyt for å se tekstene gruppert etter steg, inkludert relevante
+fellestekster, feilmeldinger og betingede tekster. Arbeidsgiverinitiert
+inntektsmelding har egne valg for nyansatte og unntak fra Aa-registeret.
+Hver tekst vises én gang. Konteksten viser alle stegene teksten brukes i.
+Stegspesifikke feilmeldinger følger steget der feltet fylles ut.
+Generelle tekster, som navigasjon og tekniske feilsider, ligger til slutt
+under «På tvers av stegene».
+Stegene kan åpnes og lukkes hver for seg og er lukket i utgangspunktet.
+Søk og områdefilter åpner automatisk gruppene med treff.
+Åpne og lukkede steg påvirker ikke hvilke tekster som eksporteres.
+Valget «Hele tekstkatalogen» viser også tekstene til selve tekstoversikten.
+
+Søk og velg område for å avgrense tekstene ytterligere. Last ned hele katalogen eller
 utvalget som CSV. Filen bruker UTF-8 med BOM og semikolon som skilletegn,
 slik at den kan åpnes i Excel. Fyll inn kolonnen «Nynorsk», og lever filen
-til en utvikler. Siden støtter ikke opplasting eller lagring.
+til en utvikler. Utvalgseksporten følger valgt flyt, søk og område og
+inneholder flyt og steg i kontekstkolonnen. Tekstnøklene forekommer bare
+én gang, slik at samme fil kan importeres. Siden støtter ikke opplasting
+eller lagring.
 
 Behold plassholdere som `{fornavn}` og markører som `<lenke>...</lenke>`.
 Plassholdere erstatter dynamiske verdier. Markørene bevarer formatering
@@ -66,3 +81,10 @@ dynamiske verdier. Gi plassholderne beskrivende navn. Bruk `tekst` for
 strenger og `rikTekst` for React-innhold. Ikke legg inn HTML i tekstene.
 Bygget kontrollerer språkfilene automatisk. Importen aktiverer ikke nynorsk
 i appen; språkvalg må legges til når oversettelsene er klare.
+
+[Flytdefinisjonene](src/features/tekstoversikt/flyter.ts) knytter
+tekstdomenene fra kontekstfilen til flyter og steg. Enkelttekster kan
+velges når en flyt bare bruker deler av et domene, som oppsummeringen
+for nyansatte. Oppdater tilhørigheten når komponenter eller tekster
+flyttes mellom flyter. Testene kontrollerer at alle apptekster har
+flyttilhørighet, og at flyteksporten kan importeres uten duplikater.
