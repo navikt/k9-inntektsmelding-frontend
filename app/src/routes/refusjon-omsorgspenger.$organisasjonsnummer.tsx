@@ -6,6 +6,7 @@ import { hentInnloggetBrukerDataOptions } from "~/features/refusjon-omsorgspenge
 import { RefusjonOmsorgspengerArbeidsgiverRotLayout } from "~/features/refusjon-omsorgspenger/RootLayoutRefusjonOmsorgspenger";
 import { OppgaveErUtgåttFeilside } from "~/features/shared/error-boundary/OppgaveErUtgåttFeilside";
 import { queryClient } from "~/main";
+import { tekst } from "~/sprak/tekster";
 
 enum FEILKODER {
   OPPGAVE_ER_UTGÅTT = "OPPGAVE_ER_UTGÅTT",
@@ -18,7 +19,9 @@ export const Route = createFileRoute(
   pendingComponent: () => (
     <div className="my-6 flex flex-col items-center gap-4">
       <Loader className="mx-auto" size="2xlarge" />
-      <BodyShort className="text-center">Henter opplysninger…</BodyShort>
+      <BodyShort className="text-center">
+        {tekst("omsorgspenger.organisasjon.henterOpplysninger")}
+      </BodyShort>
     </div>
   ),
   errorComponent: ({ error }) => {
@@ -34,11 +37,14 @@ export const Route = createFileRoute(
   loader: async ({ params }) => {
     const organisasjonsnummerSchema = z
       .string()
-      .regex(/^\d+$/, "Organisasjonsnummer må bestå av kun tall")
+      .regex(
+        /^\d+$/,
+        tekst("omsorgspenger.organisasjon.organisasjonsnummerMaBestaAvKunTall"),
+      )
       .refine((val) => {
         const num = Number(val);
         return num >= 100_000_000 && num <= 999_999_999;
-      }, "Ugyldig organisasjonsnummer");
+      }, tekst("omsorgspenger.organisasjon.ugyldigOrganisasjonsnummer"));
 
     const parsed = organisasjonsnummerSchema.safeParse(
       params.organisasjonsnummer,

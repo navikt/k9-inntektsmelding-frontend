@@ -1,0 +1,274 @@
+{
+  "arbeidsforhold": {
+    "område": "Arbeidsgiverinitiert inntektsmelding",
+    "kontekst": "Velg hvilken virksomhet eller underenhet inntektsmeldingen gjelder"
+  },
+  "datoperiode": {
+    "område": "Felles",
+    "kontekst": "Datofelter / fra og med, til og med og valideringsfeil"
+  },
+  "dineOpplysninger": {
+    "område": "Felles",
+    "kontekst": "Dine opplysninger / introduksjon, den ansatte og arbeidsgivers kontaktperson"
+  },
+  "feilmeldinger": {
+    "område": "Felles",
+    "kontekst": "Feilmeldinger ved innsending av skjemaet"
+  },
+  "feilside": {
+    "område": "Felles",
+    "kontekst": "Teknisk feilside / forklaring og muligheter for å prøve igjen"
+  },
+  "feilside.engelsk": {
+    "område": "Felles",
+    "kontekst": "Engelsk informasjon på feilsiden. Skal beholdes på engelsk, ikke oversettes til nynorsk"
+  },
+  "felles": {
+    "område": "Felles",
+    "kontekst": "Svaralternativer og handlinger som er felles for skjemaene"
+  },
+  "fravær.delvis": {
+    "område": "Felles",
+    "kontekst": "Fravær deler av dagen / dato, antall timer og validering"
+  },
+  "fravær.heleDager": {
+    "område": "Felles",
+    "kontekst": "Fravær hele dager / datoperioder og validering"
+  },
+  "fravær.omsorgspenger": {
+    "område": "Felles",
+    "kontekst": "Fravær for omsorgspenger / oppgitte dager og arbeidsgivers betalingsplikt"
+  },
+  "hjelpetekster": {
+    "område": "Felles",
+    "kontekst": "Slå hjelpetekstene i skjemaet av og på"
+  },
+  "ikkeFunnet": {
+    "område": "Felles",
+    "kontekst": "Siden finnes ikke / forklaring og lenke til Min side"
+  },
+  "inngang": {
+    "område": "Arbeidsgiverinitiert inntektsmelding",
+    "kontekst": "Opprett inntektsmelding / velg hvorfor arbeidsgiver sender inn"
+  },
+  "inngang.annenÅrsak": {
+    "område": "Arbeidsgiverinitiert inntektsmelding",
+    "kontekst": "Opprett inntektsmelding / andre årsaker enn nyansettelse og unntak fra Aa-registeret"
+  },
+  "inngang.feil": {
+    "område": "Arbeidsgiverinitiert inntektsmelding",
+    "kontekst": "Opprett inntektsmelding / feil ved henting av person- og arbeidsforholdsopplysninger"
+  },
+  "inngang.nyansatt": {
+    "område": "Arbeidsgiverinitiert inntektsmelding",
+    "kontekst": "Opprett inntektsmelding / nyansatt, fødselsnummer og første fraværsdag"
+  },
+  "inngang.unntattAaRegister": {
+    "område": "Arbeidsgiverinitiert inntektsmelding",
+    "kontekst": "Opprett inntektsmelding / ansatte som ikke er registrert i Aa-registeret"
+  },
+  "inntekt": {
+    "område": "Felles",
+    "kontekst": "Inntekt / månedslønn, inntektsberegning og årsaker til endringer"
+  },
+  "inntektOgRefusjon": {
+    "område": "Felles",
+    "kontekst": "Inntekt og refusjon / sidetittel og navigasjon til oppsummeringen"
+  },
+  "inntektsmelding.innsendt": {
+    "område": "Inntektsmelding",
+    "kontekst": "Vis innsendt inntektsmelding og start en endring"
+  },
+  "inntektsmelding.inntekt": {
+    "område": "Inntektsmelding",
+    "kontekst": "Inntektsmelding / inntekt og refusjon"
+  },
+  "inntektsmelding.lasting": {
+    "område": "Inntektsmelding",
+    "kontekst": "Meldinger mens opplysninger og inntektsmeldinger lastes"
+  },
+  "inntektsmelding.oppsummering": {
+    "område": "Inntektsmelding",
+    "kontekst": "Inntektsmelding / oppsummering og bekreftelse før innsending"
+  },
+  "inntektsmelding.ramme": {
+    "område": "Felles",
+    "kontekst": "Inntektsmelding / overskrift, virksomhet og navigasjon"
+  },
+  "inntektsmelding.sammendrag": {
+    "område": "Inntektsmelding",
+    "kontekst": "Vis inntektsmelding / sammendrag av inntekt, fravær og refusjon"
+  },
+  "inntektsmelding.steg": {
+    "område": "Felles",
+    "kontekst": "Stegnavn i inntektsmeldingen"
+  },
+  "kontaktperson": {
+    "område": "Felles",
+    "kontekst": "Kontaktperson for arbeidsgiver / navn og telefonnummer"
+  },
+  "kvittering": {
+    "område": "Felles",
+    "kontekst": "Innsendt inntektsmelding / kvittering, saksbehandling og vanlige spørsmål"
+  },
+  "naturalytelser": {
+    "område": "Felles",
+    "kontekst": "Naturalytelser / typer, verdi og perioder der ytelsene faller bort"
+  },
+  "nyansatt.innsendt": {
+    "område": "Arbeidsgiverinitiert inntektsmelding",
+    "kontekst": "Vis innsendt inntektsmelding for en nyansatt"
+  },
+  "nyansatt.lasting": {
+    "område": "Arbeidsgiverinitiert inntektsmelding",
+    "kontekst": "Meldinger mens opplysninger om nyansatt lastes"
+  },
+  "nyansatt.oppsummering": {
+    "område": "Arbeidsgiverinitiert inntektsmelding",
+    "kontekst": "Nyansatt / oppsummering og bekreftelse før innsending"
+  },
+  "nyansatt.refusjon": {
+    "område": "Arbeidsgiverinitiert inntektsmelding",
+    "kontekst": "Nyansatt / første fraværsdag og refusjon"
+  },
+  "omsorgspenger": {
+    "område": "Refusjon for omsorgspenger",
+    "kontekst": "Søknad om refusjon for omsorgspenger / sidetittel og navigasjon"
+  },
+  "omsorgspenger.arbeidsforhold": {
+    "område": "Refusjon for omsorgspenger",
+    "kontekst": "Ansatt og arbeidsgiver / velg arbeidsforhold og vis ansettelsesperiode"
+  },
+  "omsorgspenger.fravær": {
+    "område": "Refusjon for omsorgspenger",
+    "kontekst": "Omsorgsdager / hele dager, delvise dager og korrigering av tidligere fravær"
+  },
+  "omsorgspenger.innsendt": {
+    "område": "Refusjon for omsorgspenger",
+    "kontekst": "Vis innsendt refusjonskrav og hvilke måneder det gjelder"
+  },
+  "omsorgspenger.intro": {
+    "område": "Refusjon for omsorgspenger",
+    "kontekst": "Start søknaden / vilkår, utbetalt lønn og hvilket år søknaden gjelder"
+  },
+  "omsorgspenger.kontakt": {
+    "område": "Refusjon for omsorgspenger",
+    "kontekst": "Ansatt og arbeidsgiver / personopplysninger og kontaktperson"
+  },
+  "omsorgspenger.kvittering": {
+    "område": "Refusjon for omsorgspenger",
+    "kontekst": "Kvittering / innsendt refusjonskrav, utbetaling og vanlige spørsmål"
+  },
+  "omsorgspenger.lasting": {
+    "område": "Refusjon for omsorgspenger",
+    "kontekst": "Meldinger mens et tidligere refusjonskrav lastes"
+  },
+  "omsorgspenger.oppsummering": {
+    "område": "Refusjon for omsorgspenger",
+    "kontekst": "Oppsummering og bekreftelse før refusjonskravet sendes inn"
+  },
+  "omsorgspenger.organisasjon": {
+    "område": "Refusjon for omsorgspenger",
+    "kontekst": "Kontroll av organisasjonsnummer ved åpning av søknaden"
+  },
+  "omsorgspenger.personoppslag": {
+    "område": "Refusjon for omsorgspenger",
+    "kontekst": "Ansatt og arbeidsgiver / resultat av oppslag på fødselsnummer"
+  },
+  "omsorgspenger.refusjon": {
+    "område": "Refusjon for omsorgspenger",
+    "kontekst": "Refusjon / beregnet inntekt og utbetaling"
+  },
+  "omsorgspenger.steg": {
+    "område": "Refusjon for omsorgspenger",
+    "kontekst": "Stegnavn i søknaden om refusjon for omsorgspenger"
+  },
+  "omsorgspenger.søknadsår": {
+    "område": "Refusjon for omsorgspenger",
+    "kontekst": "Vis hvilket år refusjonskravet gjelder"
+  },
+  "omsorgspenger.unntattAaRegister": {
+    "område": "Refusjon for omsorgspenger",
+    "kontekst": "Ansatt og arbeidsgiver / virksomheter unntatt fra Aa-registeret"
+  },
+  "omsorgspenger.validering": {
+    "område": "Refusjon for omsorgspenger",
+    "kontekst": "Feilmeldinger i søknaden om refusjon for omsorgspenger"
+  },
+  "oppsummering.arbeidsgiver": {
+    "område": "Felles",
+    "kontekst": "Oppsummering / arbeidsgiver, den ansatte og kontaktpersonen"
+  },
+  "oppsummering.inntekt": {
+    "område": "Felles",
+    "kontekst": "Oppsummering / beregnet månedslønn og endringer"
+  },
+  "oppsummering.omsorgsdager": {
+    "område": "Felles",
+    "kontekst": "Oppsummering / omsorgsdager og fraværsperioder"
+  },
+  "oppsummering.refusjon": {
+    "område": "Felles",
+    "kontekst": "Oppsummering / refusjon og utbetalt lønn"
+  },
+  "personoppslag.feil": {
+    "område": "Felles",
+    "kontekst": "Feilmeldinger ved oppslag på person og første fraværsdag"
+  },
+  "påkrevd": {
+    "område": "Felles",
+    "kontekst": "Generell beskjed om hvilke felter som må fylles ut"
+  },
+  "refusjon": {
+    "område": "Felles",
+    "kontekst": "Utbetaling og refusjon / beløp og perioder"
+  },
+  "skjema": {
+    "område": "Felles",
+    "kontekst": "Felles navigasjon og avbryt-knapp i skjemaet"
+  },
+  "tallfelt": {
+    "område": "Felles",
+    "kontekst": "Tallfelter / feilmelding når et påkrevd beløp eller antall mangler"
+  },
+  "tekstoversikt": {
+    "område": "Felles",
+    "kontekst": "Arbeidsflaten for oversetteren, med søk og nedlasting"
+  },
+  "unntattAaRegister.innsendt": {
+    "område": "Arbeidsgiverinitiert inntektsmelding",
+    "kontekst": "Vis innsendt inntektsmelding for en ansatt som er unntatt fra Aa-registeret"
+  },
+  "unntattAaRegister.inntekt": {
+    "område": "Arbeidsgiverinitiert inntektsmelding",
+    "kontekst": "Unntatt Aa-registeret / inntekt og refusjon"
+  },
+  "unntattAaRegister.lasting": {
+    "område": "Arbeidsgiverinitiert inntektsmelding",
+    "kontekst": "Meldinger mens opplysninger om ansatte unntatt Aa-registeret lastes"
+  },
+  "unntattAaRegister.oppsummering": {
+    "område": "Arbeidsgiverinitiert inntektsmelding",
+    "kontekst": "Unntatt Aa-registeret / oppsummering og bekreftelse før innsending"
+  },
+  "utgåttOppgave": {
+    "område": "Felles",
+    "kontekst": "Inntektsmeldingsoppgaven er utgått og kan ikke lenger brukes"
+  },
+  "validering": {
+    "område": "Felles",
+    "kontekst": "Felles feilmeldinger for datoer, beløp og antall timer"
+  },
+  "validering.organisasjon": {
+    "område": "Felles",
+    "kontekst": "Felles validering av organisasjonsnummer"
+  },
+  "ytelser": {
+    "område": "Felles",
+    "kontekst": "Navn på ytelser og formatering av tidspunkt"
+  },
+  "ytelsesperiode": {
+    "område": "Felles",
+    "kontekst": "Perioden den ansatte har søkt ytelse for"
+  }
+}

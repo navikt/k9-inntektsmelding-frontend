@@ -6,6 +6,7 @@ import { createContext, useContext } from "react";
 import { z } from "zod";
 
 import { useLocalStorageState } from "~/features/shared/hooks/usePersistedState";
+import { tekst } from "~/sprak/tekster";
 
 export const VIS_HJELPETEKSTER_KEY = "vis-hjelpetekster";
 
@@ -67,7 +68,7 @@ export function HjelpetekstToggle() {
           setVisHjelpetekster({ vis: bleSjekket });
         }}
       >
-        Vis hjelpetekster
+        {tekst("hjelpetekster.visHjelpetekster")}
       </Switch>
     </Page.Block>
   );

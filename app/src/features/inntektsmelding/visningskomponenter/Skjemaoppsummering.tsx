@@ -17,6 +17,7 @@ import { InntektsmeldingSkjemaStateValidAGIUnntattAaregister } from "~/features/
 import { InntektsmeldingSkjemaStateValid } from "~/features/inntektsmelding/frontendSchemas.tsx";
 import { endringsårsak } from "~/features/shared/skjema-moduler/Inntekt.tsx";
 import { REFUSJON_RADIO_VALG } from "~/features/shared/skjema-moduler/UtbetalingOgRefusjon.tsx";
+import { rikTekst, tekst } from "~/sprak/tekster";
 import type { OpplysningerDto } from "~/types/api-schemas.ts";
 import { EndringAvInntektÅrsakerSchema } from "~/types/api-schemas.ts";
 import {
@@ -63,11 +64,15 @@ export const Skjemaoppsummering = ({
         />
         <FormSummary>
           <FormSummaryHeader>
-            <FormSummaryHeading level="3">Om fraværet</FormSummaryHeading>
+            <FormSummaryHeading level="3">
+              {tekst("inntektsmelding.sammendrag.omFravaeret")}
+            </FormSummaryHeading>
           </FormSummaryHeader>
           <FormSummaryAnswers>
             <FormSummaryAnswer>
-              <FormSummaryLabel>Dager med oppgitt fravær</FormSummaryLabel>
+              <FormSummaryLabel>
+                {tekst("inntektsmelding.sammendrag.dagerMedOppgittFravaer")}
+              </FormSummaryLabel>
               <FormSummaryValue>
                 {fravær ? (
                   <Box marginBlock="space-16" asChild>
@@ -75,29 +80,37 @@ export const Skjemaoppsummering = ({
                       {fravær?.map((periode, index) =>
                         periode.fom && periode.tom ? (
                           <ListItem key={index}>
-                            {formatDatoKort(new Date(periode.fom))}–
-                            {formatDatoKort(new Date(periode.tom))}
+                            {rikTekst("inntektsmelding.sammendrag.periode", {
+                              fraDato: formatDatoKort(new Date(periode.fom)),
+                              tilDato: formatDatoKort(new Date(periode.tom)),
+                            })}
                           </ListItem>
                         ) : null,
                       )}
                     </List>
                   </Box>
                 ) : (
-                  "Ingen dager med oppgitt fravær"
+                  tekst(
+                    "inntektsmelding.sammendrag.ingenDagerMedOppgittFravaer",
+                  )
                 )}
               </FormSummaryValue>
             </FormSummaryAnswer>
 
             {fraværDelerAvDagen && fraværDelerAvDagen.length > 0 && (
               <FormSummaryAnswer>
-                <FormSummaryLabel>Delvise dager</FormSummaryLabel>
+                <FormSummaryLabel>
+                  {tekst("inntektsmelding.sammendrag.delviseDager")}
+                </FormSummaryLabel>
                 <FormSummaryValue>
                   <Box marginBlock="space-16" asChild>
                     <List data-aksel-migrated-v8>
                       {fraværDelerAvDagen.map((dag, index) => (
                         <ListItem key={index}>
-                          {formatDatoKort(new Date(dag.dato))} – {dag.timer}{" "}
-                          timer
+                          {rikTekst("inntektsmelding.sammendrag.timer", {
+                            dato: formatDatoKort(new Date(dag.dato)),
+                            timer: dag.timer,
+                          })}
                         </ListItem>
                       ))}
                     </List>
@@ -109,10 +122,12 @@ export const Skjemaoppsummering = ({
             {harUtbetaltLønn !== undefined && (
               <FormSummaryAnswer>
                 <FormSummaryLabel>
-                  Har dere utbetalt lønn for dette fraværet?
+                  {tekst(
+                    "inntektsmelding.sammendrag.harDereUtbetaltLonnForDetteFravaeret",
+                  )}
                 </FormSummaryLabel>
                 <FormSummaryValue>
-                  {harUtbetaltLønn ? "Ja" : "Nei"}
+                  {tekst(harUtbetaltLønn ? "felles.ja" : "felles.nei")}
                 </FormSummaryValue>
               </FormSummaryAnswer>
             )}
@@ -176,23 +191,31 @@ function InntektOppsummering({
   return (
     <FormSummary>
       <FormSummary.Header>
-        <FormSummary.Heading level="3">Månedslønn</FormSummary.Heading>
+        <FormSummary.Heading level="3">
+          {tekst("inntektsmelding.sammendrag.manedslonn")}
+        </FormSummary.Heading>
       </FormSummary.Header>
       <FormSummary.Answers>
         <FormSummary.Answer>
-          <FormSummary.Label>Beregnet månedslønn</FormSummary.Label>
+          <FormSummary.Label>
+            {tekst("inntektsmelding.sammendrag.beregnetManedslonn")}
+          </FormSummary.Label>
           <FormSummary.Value>
             {harEndretInntekt ? (
               <Box marginBlock="space-16" asChild>
                 <List data-aksel-migrated-v8>
                   <List.Item>
-                    Estimert:{" "}
-                    <span className="line-through">
-                      {formatKroner(estimertInntekt)}
-                    </span>
+                    {rikTekst("inntektsmelding.sammendrag.estimert", {
+                      markering: (barn) => (
+                        <span className="line-through">{barn}</span>
+                      ),
+                      estimertInntekt: formatKroner(estimertInntekt),
+                    })}
                   </List.Item>
                   <List.Item>
-                    Endret til: {formatKroner(gjeldendeInntekt)}
+                    {rikTekst("inntektsmelding.sammendrag.endretTil", {
+                      gjeldendeInntekt: formatKroner(gjeldendeInntekt),
+                    })}
                   </List.Item>
                 </List>
               </Box>
@@ -204,7 +227,9 @@ function InntektOppsummering({
         {harEndretInntekt && (
           <>
             <FormSummary.Answer>
-              <FormSummary.Label>Årsaker</FormSummary.Label>
+              <FormSummary.Label>
+                {tekst("inntektsmelding.sammendrag.arsaker")}
+              </FormSummary.Label>
               <FormSummary.Value>
                 <FormSummary.Answers>
                   {årsakerUtenTariffendring.map(
@@ -230,17 +255,23 @@ function InntektOppsummering({
                   )}
                   {årsakerMedTariffendring.map((årsak) => (
                     <FormSummary.Answer key={årsak.fom}>
-                      <FormSummary.Label>Tariffendring</FormSummary.Label>
+                      <FormSummary.Label>
+                        {tekst("inntektsmelding.sammendrag.tariffendring")}
+                      </FormSummary.Label>
                       <FormSummary.Value>
-                        {formaterPeriodeStreng({
-                          fom: årsak.fom,
-                        })}
-                        {årsak.bleKjentFom && (
-                          <>
-                            {", ble kjent fra "}
-                            {formatDatoKort(new Date(årsak.bleKjentFom))}
-                          </>
-                        )}
+                        {årsak.bleKjentFom
+                          ? tekst(
+                              "inntektsmelding.sammendrag.periodeOgKjentDato",
+                              {
+                                periode: formaterPeriodeStreng({
+                                  fom: årsak.fom,
+                                }),
+                                kjentDato: formatDatoKort(
+                                  new Date(årsak.bleKjentFom),
+                                ),
+                              },
+                            )
+                          : formaterPeriodeStreng({ fom: årsak.fom })}
                       </FormSummary.Value>
                     </FormSummary.Answer>
                   ))}
@@ -256,7 +287,7 @@ function InntektOppsummering({
             as={Link}
             to="../inntekt-og-refusjon#beregnet-manedslonn"
           >
-            Endre inntekt
+            {tekst("inntektsmelding.sammendrag.endreInntekt")}
           </FormSummary.EditLink>
         </FormSummary.Footer>
       )}
@@ -281,36 +312,47 @@ export const ArbeidsgiverOgAnsattOppsummering = ({
   <FormSummary>
     <FormSummary.Header>
       <FormSummary.Heading level="3">
-        Arbeidsgiver og den ansatte
+        {tekst("inntektsmelding.sammendrag.arbeidsgiverOgDenAnsatte")}
       </FormSummary.Heading>
     </FormSummary.Header>
     <FormSummary.Answers>
       <FormSummary.Answer>
-        <FormSummary.Label>Arbeidsgiver</FormSummary.Label>
+        <FormSummary.Label>
+          {tekst("inntektsmelding.sammendrag.arbeidsgiver")}
+        </FormSummary.Label>
         <FormSummary.Value>
-          {opplysninger.arbeidsgiver.organisasjonNavn}, org.nr.{" "}
-          {opplysninger.arbeidsgiver.organisasjonNummer}
+          {rikTekst("inntektsmelding.sammendrag.orgNr", {
+            organisasjonNavn: opplysninger.arbeidsgiver.organisasjonNavn,
+            organisasjonNummer: opplysninger.arbeidsgiver.organisasjonNummer,
+          })}
         </FormSummary.Value>
       </FormSummary.Answer>
       <FormSummary.Answer>
-        <FormSummary.Label>Kontaktperson</FormSummary.Label>
+        <FormSummary.Label>
+          {tekst("inntektsmelding.sammendrag.kontaktperson")}
+        </FormSummary.Label>
         <FormSummary.Value>
           {formatterKontaktperson(skjemaState.kontaktperson)}
         </FormSummary.Value>
       </FormSummary.Answer>
       <FormSummary.Answer>
-        <FormSummary.Label>Den ansatte</FormSummary.Label>
+        <FormSummary.Label>
+          {tekst("inntektsmelding.sammendrag.denAnsatte")}
+        </FormSummary.Label>
         <FormSummary.Value>
-          {lagFulltNavn(opplysninger.person)}
-          {", f.nr. "}
-          {formatFødselsnummer(opplysninger.person.fødselsnummer)}
+          {rikTekst("inntektsmelding.sammendrag.ansattMedFødselsnummer", {
+            navn: lagFulltNavn(opplysninger.person),
+            fødselsnummer: formatFødselsnummer(
+              opplysninger.person.fødselsnummer,
+            ),
+          })}
         </FormSummary.Value>
       </FormSummary.Answer>
     </FormSummary.Answers>
     {kanEndres && (
       <FormSummary.Footer>
         <FormSummary.EditLink as={Link} to={editPath}>
-          Endre dine opplysninger
+          {tekst("inntektsmelding.sammendrag.endreDineOpplysninger")}
         </FormSummary.EditLink>
       </FormSummary.Footer>
     )}
@@ -331,12 +373,16 @@ export const RefusjonOppsummering = ({
   <FormSummary>
     <FormSummary.Header>
       <FormSummary.Heading level="3">
-        Første dag med {formatYtelsesnavn(opplysninger.ytelse)}
+        {rikTekst("inntektsmelding.sammendrag.forsteDagMed", {
+          ytelse: formatYtelsesnavn(opplysninger.ytelse),
+        })}
       </FormSummary.Heading>
     </FormSummary.Header>
     <FormSummary.Answers>
       <FormSummary.Answer>
-        <FormSummary.Label>Fra og med</FormSummary.Label>
+        <FormSummary.Label>
+          {tekst("inntektsmelding.sammendrag.fraOgMed")}
+        </FormSummary.Label>
         <FormSummary.Value>
           {formatDatoLang(new Date(startdato))}
         </FormSummary.Value>
@@ -345,7 +391,7 @@ export const RefusjonOppsummering = ({
     {kanEndres && (
       <FormSummary.Footer>
         <FormSummary.EditLink as={Link} to={editPath}>
-          Endre første dag med fravær
+          {tekst("inntektsmelding.sammendrag.endreForsteDagMedFravaer")}
         </FormSummary.EditLink>
       </FormSummary.Footer>
     )}
@@ -367,13 +413,15 @@ export const UtbetalingOgRefusjonOppsummering = ({
   <FormSummary>
     <FormSummary.Header>
       <FormSummary.Heading level="3">
-        Utbetaling og refusjon
+        {tekst("inntektsmelding.sammendrag.utbetalingOgRefusjon")}
       </FormSummary.Heading>
     </FormSummary.Header>
     <FormSummary.Answers>
       <FormSummary.Answer>
         <FormSummary.Label>
-          Betaler dere lønn under fraværet og krever refusjon?
+          {tekst(
+            "inntektsmelding.sammendrag.betalerDereLonnUnderFravaeretOgKrever",
+          )}
         </FormSummary.Label>
         <FormSummary.Value>
           {REFUSJON_RADIO_VALG[skjemaState.skalRefunderes]}
@@ -381,7 +429,9 @@ export const UtbetalingOgRefusjonOppsummering = ({
       </FormSummary.Answer>
       {skjemaState.skalRefunderes === "JA_LIK_REFUSJON" && (
         <FormSummary.Answer>
-          <FormSummary.Label>Refusjonsbeløp per måned</FormSummary.Label>
+          <FormSummary.Label>
+            {tekst("inntektsmelding.sammendrag.refusjonsbelopPerManed")}
+          </FormSummary.Label>
           <FormSummary.Value>
             {formatKroner(skjemaState.refusjon[0].beløp)}
           </FormSummary.Value>
@@ -389,7 +439,9 @@ export const UtbetalingOgRefusjonOppsummering = ({
       )}
       {skjemaState.skalRefunderes === "JA_VARIERENDE_REFUSJON" && (
         <FormSummary.Answer>
-          <FormSummary.Label>Endringer i refusjon</FormSummary.Label>
+          <FormSummary.Label>
+            {tekst("inntektsmelding.sammendrag.endringerIRefusjon")}
+          </FormSummary.Label>
           <FormSummary.Value>
             <FormSummary.Answers>
               {skjemaState.refusjon.map((endring) => (
@@ -397,11 +449,13 @@ export const UtbetalingOgRefusjonOppsummering = ({
                   key={endring.fom!.toString() + endring?.beløp}
                 >
                   <FormSummary.Label>
-                    Refusjonsbeløp per måned
+                    {tekst("inntektsmelding.sammendrag.refusjonsbelopPerManed")}
                   </FormSummary.Label>
                   <FormSummary.Value>
-                    {formatKroner(endring.beløp)} (fra og med{" "}
-                    {formatDatoLang(new Date(endring.fom!))})
+                    {rikTekst("inntektsmelding.sammendrag.beløpFraDato", {
+                      beløp: formatKroner(endring.beløp),
+                      fraDato: formatDatoLang(new Date(endring.fom!)),
+                    })}
                   </FormSummary.Value>
                 </FormSummary.Answer>
               ))}
@@ -413,7 +467,7 @@ export const UtbetalingOgRefusjonOppsummering = ({
     {kanEndres && (
       <FormSummary.Footer>
         <FormSummary.EditLink as={Link} to={editPath}>
-          Endre utbetaling og refusjon
+          {tekst("inntektsmelding.sammendrag.endreUtbetalingOgRefusjon")}
         </FormSummary.EditLink>
       </FormSummary.Footer>
     )}
@@ -431,20 +485,26 @@ const NaturalytelserOppsummering = ({
 }) => (
   <FormSummary>
     <FormSummary.Header>
-      <FormSummary.Heading level="3">Naturalytelser</FormSummary.Heading>
+      <FormSummary.Heading level="3">
+        {tekst("inntektsmelding.sammendrag.naturalytelser")}
+      </FormSummary.Heading>
     </FormSummary.Header>
     <FormSummary.Answers>
       <FormSummary.Answer>
         <FormSummary.Label>
-          Har den ansatte naturalytelser som faller bort ved fraværet?
+          {tekst(
+            "inntektsmelding.sammendrag.harDenAnsatteNaturalytelserSomFallerBort",
+          )}
         </FormSummary.Label>
         <FormSummary.Value>
-          {skjemaState.misterNaturalytelser ? "Ja" : "Nei"}
+          {tekst(skjemaState.misterNaturalytelser ? "felles.ja" : "felles.nei")}
         </FormSummary.Value>
       </FormSummary.Answer>
       {skjemaState.misterNaturalytelser && (
         <FormSummary.Answer>
-          <FormSummary.Label>Naturalytelser som faller bort</FormSummary.Label>
+          <FormSummary.Label>
+            {tekst("inntektsmelding.sammendrag.naturalytelserSomFallerBort")}
+          </FormSummary.Label>
           <FormSummary.Value>
             <FormSummary.Answers>
               {skjemaState.bortfaltNaturalytelsePerioder.map(
@@ -457,7 +517,10 @@ const NaturalytelserOppsummering = ({
                         {formatYtelsesnavn(naturalytelse.navn, true)}
                       </FormSummary.Label>
                       <FormSummary.Value>
-                        {`Verdi ${formatKroner(naturalytelse.beløp)} (${formaterPeriodeStreng(naturalytelse)}) `}
+                        {tekst("inntektsmelding.sammendrag.verdi", {
+                          beløp: formatKroner(naturalytelse.beløp),
+                          naturalytelse: formaterPeriodeStreng(naturalytelse),
+                        })}
                       </FormSummary.Value>
                     </FormSummary.Answer>
                   );
@@ -474,7 +537,7 @@ const NaturalytelserOppsummering = ({
           as={Link}
           to="../inntekt-og-refusjon#naturalytelser"
         >
-          Endre naturalytelser
+          {tekst("inntektsmelding.sammendrag.endreNaturalytelser")}
         </FormSummary.EditLink>
       </FormSummary.Footer>
     )}
@@ -491,8 +554,16 @@ function formaterPeriodeStreng({
   fom?: Date | string;
   tom?: Date | string;
 }) {
-  const fomStreng = fom ? `fra og med ${formatDatoKort(new Date(fom))}` : "";
-  const tomStreng = tom ? `til og med ${formatDatoKort(new Date(tom))}` : "";
+  const fomStreng = fom
+    ? tekst("inntektsmelding.sammendrag.startdato", {
+        dato: formatDatoKort(new Date(fom)),
+      })
+    : "";
+  const tomStreng = tom
+    ? tekst("inntektsmelding.sammendrag.tilOgMed", {
+        dato: formatDatoKort(new Date(tom)),
+      })
+    : "";
 
   return [fomStreng, tomStreng].filter(Boolean).join(", ");
 }
@@ -505,5 +576,8 @@ const formatterKontaktperson = (
   if (!kontaktperson) {
     return "";
   }
-  return `${formatNavn(kontaktperson.navn)}, tlf. ${formatTelefonnummer(kontaktperson.telefonnummer)}`;
+  return tekst("inntektsmelding.sammendrag.tlf", {
+    navn: formatNavn(kontaktperson.navn),
+    telefonnummer: formatTelefonnummer(kontaktperson.telefonnummer),
+  });
 };

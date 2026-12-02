@@ -15,6 +15,7 @@ import { useLocation } from "@tanstack/react-router";
 import { useFieldArray, useFormContext } from "react-hook-form";
 
 import { DatePickerWrapped } from "~/features/shared/react-hook-form-wrappers/DatePickerWrapped.tsx";
+import { tekst } from "~/sprak/tekster";
 import { validateTimer } from "~/validators";
 
 import { HjelpetekstReadMore } from "../Hjelpetekst.tsx";
@@ -62,7 +63,9 @@ export const FraværDelerAvDagenListeInput = ({
       {fields.map((felt, index) => (
         <Fieldset
           key={felt.id}
-          legend={`Delvis fraværsdag ${index + 1}`}
+          legend={tekst("fravær.delvis.delvisFravaersdag", {
+            nummer: index + 1,
+          })}
           hideLegend
         >
           <HStack
@@ -72,10 +75,10 @@ export const FraværDelerAvDagenListeInput = ({
           >
             <DatePickerWrapped
               datepickerProps={{ defaultMonth }}
-              label="Dato"
+              label={tekst("fravær.delvis.dato")}
               name={`fraværDelerAvDagen.${index}.dato`}
               rules={{
-                required: "Du må oppgi dato",
+                required: tekst("fravær.delvis.duMaOppgiDato"),
                 validate: (dato: string) => {
                   if (!dato) return true;
                   const alleDager = getValues("fraværDelerAvDagen") as {
@@ -85,7 +88,8 @@ export const FraværDelerAvDagenListeInput = ({
                   const duplikat = alleDager.some(
                     (d, i) => i !== index && d.dato === dato,
                   );
-                  if (duplikat) return "Datoen er allerede oppgitt";
+                  if (duplikat)
+                    return tekst("fravær.delvis.datoenErAlleredeOppgitt");
                   if (!erAGIUnntattAaregister) return true;
                   const fraværHeleDager = getValues("fraværHeleDager");
                   const overlap = fraværHeleDager.some(
@@ -96,13 +100,13 @@ export const FraværDelerAvDagenListeInput = ({
                       dato <= periode.tom,
                   );
                   return overlap
-                    ? "Fravær deler av dag må ikke overlappe med fravær hele dager"
+                    ? tekst("fravær.delvis.fravaerDelerAvDagMaIkkeOverlappe")
                     : true;
                 },
               }}
             />
             <TextField
-              label="Timer fravær"
+              label={tekst("fravær.delvis.timerFravaer")}
               {...register(`fraværDelerAvDagen.${index}.timer`, {
                 validate: validateTimer,
                 onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -123,7 +127,7 @@ export const FraværDelerAvDagenListeInput = ({
             />
             <div>
               <Button
-                aria-label="Slett dag"
+                aria-label={tekst("fravær.delvis.slettDag")}
                 className="md:mt-10"
                 icon={<TrashIcon aria-hidden />}
                 onClick={() => remove(index)}
@@ -131,7 +135,7 @@ export const FraværDelerAvDagenListeInput = ({
                 type="button"
                 variant="tertiary"
               >
-                Slett
+                {tekst("fravær.delvis.slett")}
               </Button>
             </div>
           </HStack>
@@ -140,43 +144,35 @@ export const FraværDelerAvDagenListeInput = ({
       {fields.length > 0 && (
         <>
           <BodyLong className="text-ax-text-neutral-subtle" size="small">
-            Timer skal avrundes til nærmeste halve time og beregnes basert på en
-            7,5 timers arbeidsdag. Hvis arbeidstakeren har en annen ordinær
-            arbeidstid, må fraværet omregnes.
+            {tekst("fravær.delvis.timerSkalAvrundesTilNaermesteHalveTime")}
           </BodyLong>
-          <HjelpetekstReadMore header="Eksempler på hvordan du oppgir og omregner arbeidstid">
-            <Label as="p">Eksempel 1:</Label>
+          <HjelpetekstReadMore
+            header={tekst("fravær.delvis.eksemplerPaHvordanDuOppgirOgOmregner")}
+          >
+            <Label as="p">{tekst("fravær.delvis.eksempel1")}</Label>
             <BodyLong>
-              Arbeidstaker jobber vanligvis 7,5 timer per dag og har vært borte
-              en halv dag.
+              {tekst("fravær.delvis.arbeidstakerJobberVanligvis75TimerPer")}
             </BodyLong>
             <Box marginBlock="space-16" asChild>
               <List data-aksel-migrated-v8>
                 <List.Item className="my-8">
-                  Fraværet utgjør 3,75 timer, som skal avrundes til nærmeste
-                  halve time. Dette betyr at du oppgir 4 timer i
-                  refusjonskravet. Ved flere halve dager kan det oppgis som 3,5
-                  og 4 timer annenhver dag.
+                  {tekst("fravær.delvis.fravaeretUtgjor375TimerSomSkal")}
                 </List.Item>
               </List>
             </Box>
-            <Label as="p">Eksempel 2:</Label>
+            <Label as="p">{tekst("fravær.delvis.eksempel2")}</Label>
             <BodyLong>
-              Arbeidstaker jobber vanligvis 9 timer per dag og er borte i 4 av
-              disse. Du deler da antall timer fravær på antall timer
-              arbeidstakeren skulle jobbet. Tallet du får ganger du med 7,5.
+              {tekst("fravær.delvis.arbeidstakerJobberVanligvis9TimerPerDag")}
             </BodyLong>
             <Box marginBlock="space-16" asChild>
               <List data-aksel-migrated-v8>
                 <List.Item className="my-8">
-                  4 timer fravær / 9 timer arbeidstid = 0,44 × 7,5 = 3,33 timer,
-                  som avrundes til 3,5 timer i refusjonskravet.
+                  {tekst("fravær.delvis.4TimerFravaer9TimerArbeidstid0")}
                 </List.Item>
               </List>
             </Box>
             <BodyLong>
-              Du kan regne på samme måte om ordinær arbeidstid er over eller
-              under 7,5 time.
+              {tekst("fravær.delvis.duKanRegnePaSammeMateOm")}
             </BodyLong>
           </HjelpetekstReadMore>
         </>
@@ -191,7 +187,7 @@ export const FraværDelerAvDagenListeInput = ({
           type="button"
           variant="secondary"
         >
-          Legg til dag
+          {tekst("fravær.delvis.leggTilDag")}
         </Button>
       </div>
     </VStack>

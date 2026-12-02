@@ -9,9 +9,10 @@ import {
 
 import { useDocumentTitle } from "~/features/shared/hooks/useDocumentTitle";
 import { useErIRotLayout } from "~/features/shared/rot-layout/RotLayout";
+import { tekst } from "~/sprak/tekster";
 
 export const IkkeFunnetFeilside = () => {
-  useDocumentTitle("Beklager, vi fant ikke siden");
+  useDocumentTitle(tekst("ikkeFunnet.beklagerViFantIkkeSiden"));
   const erIRotLayout = useErIRotLayout();
 
   const innhold = (
@@ -19,15 +20,14 @@ export const IkkeFunnetFeilside = () => {
       <VStack align="start" gap="space-48">
         <div>
           <Heading level={erIRotLayout ? "2" : "1"} size="large" spacing>
-            Beklager, vi fant ikke siden
+            {tekst("ikkeFunnet.beklagerViFantIkkeSiden")}
           </Heading>
           <BodyShort>
-            Denne siden kan være slettet eller flyttet, eller det er en feil i
-            lenken.
+            {tekst("ikkeFunnet.denneSidenKanVaereSlettetEllerFlyttet")}
           </BodyShort>
         </div>
         <Button as="a" href="https://arbeidsgiver.nav.no/min-side-arbeidsgiver">
-          Gå til Min side – arbeidsgiver
+          {tekst("ikkeFunnet.gaTilMinSideArbeidsgiver")}
         </Button>
       </VStack>
     </Box>

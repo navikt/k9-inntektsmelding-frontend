@@ -3,6 +3,7 @@ import {
   InntektsmeldingResponseDtoSchema,
   SendInntektsmeldingRequestDto,
 } from "~/features/inntektsmelding/api-schemas";
+import { tekst } from "~/sprak/tekster";
 import { logDev } from "~/utils.ts";
 
 import { mapInntektsmeldingResponseTilValidState } from "./queries";
@@ -19,7 +20,7 @@ export async function sendInntektsmelding(
   });
 
   if (!response.ok) {
-    throw new Error("Noe gikk galt.");
+    throw new Error(tekst("feilmeldinger.innsending"));
   }
 
   const json = await response.json();
@@ -28,7 +29,7 @@ export async function sendInntektsmelding(
   if (!parsedJson.success) {
     logDev("error", parsedJson.error);
 
-    throw new Error("Responsen fra serveren matchet ikke forventet format");
+    throw new Error(tekst("feilmeldinger.uventetSvar"));
   }
 
   return mapInntektsmeldingResponseTilValidState(parsedJson.data);

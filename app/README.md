@@ -14,3 +14,55 @@ yarn dev
 ## Logge inn med idporten i dev
 
 Les [README på rotnivå](../README.MD)
+
+## Tekstoversikt for oversettelse
+
+Åpne `/k9-im-dialog/tekstoversikt` lokalt eller i testmiljøet på et
+`.dev.nav.no`-domene. Lenken «Tekstoversikt og nedlasting» vises også nederst
+i appen i disse miljøene. På andre domener viser ruten en ikke funnet-side.
+Miljøsperren er ikke en egen autentiseringsløsning. Appens eksisterende
+tilgangsstyring gjelder fortsatt.
+
+Oversikten henter tekstene fra [bokmålskatalogen](src/sprak/nb.json).
+Tekstnøklene skal beholdes når ordlyden eller filplasseringen endres.
+Bruk navn som beskriver formålet, for eksempel `kontaktperson.navn.påkrevd`.
+[Kontekstbeskrivelsene](src/sprak/kontekst.json) forklarer hvor tekstene
+brukes. Den mest spesifikke beskrivelsen gjelder.
+[Nynorskkatalogen](src/sprak/nn.json) er tom til en person har oversatt
+tekstene. Appen viser fortsatt bokmål.
+
+Søk og velg område for å avgrense tekstene. Last ned hele katalogen eller
+utvalget som CSV. Filen bruker UTF-8 med BOM og semikolon som skilletegn,
+slik at den kan åpnes i Excel. Fyll inn kolonnen «Nynorsk», og lever filen
+til en utvikler. Siden støtter ikke opplasting eller lagring.
+
+Behold plassholdere som `{fornavn}` og markører som `<lenke>...</lenke>`.
+Plassholdere erstatter dynamiske verdier. Markørene bevarer formatering
+og lenker. De kan flyttes i setningen, men navn og antall må beholdes.
+Eksporten inneholder ikke faktiske personopplysninger.
+CSV-felt som kan tolkes som regnearkformler, får en innledende apostrof
+som importen fjerner igjen.
+
+Tekster fra Aksel, dekoratøren og backend må håndteres separat.
+
+### Kontroll og import for utviklere
+
+Kjør fra `app/`. Første kommando kontrollerer filen uten å lagre.
+
+```bash
+yarn oversettelser:import /sti/til/tekster-nb-nn.csv
+yarn oversettelser:import /sti/til/tekster-nb-nn.csv --skriv
+yarn check:tekster
+```
+
+Importen avviser ukjente eller gjentatte tekstnøkler, endret bokmålstekst,
+ugyldig CSV og endrede plassholdere eller formateringsmarkører.
+Hele filen må være gyldig før nynorskfilen erstattes.
+Tomme nynorskfelt og tekster utenfor utvalget beholder eksisterende
+oversettelser. Kontroller de faglige oversettelsene i vanlig kodegjennomgang.
+
+Samle hele setninger i katalogen, også når de inneholder lenker eller
+dynamiske verdier. Gi plassholderne beskrivende navn. Bruk `tekst` for
+strenger og `rikTekst` for React-innhold. Ikke legg inn HTML i tekstene.
+Bygget kontrollerer språkfilene automatisk. Importen aktiverer ikke nynorsk
+i appen; språkvalg må legges til når oversettelsene er klare.

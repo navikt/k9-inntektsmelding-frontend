@@ -1,6 +1,7 @@
 import { SERVER_URL } from "~/api/config";
 import { SendInntektsmeldingRequestDtoSchemaArbeidsgiverInitiertType } from "~/features/arbeidsgiverinitiert/nyansatt/api-schemas";
 import { InntektsmeldingResponseDtoSchema } from "~/features/inntektsmelding/api-schemas";
+import { tekst } from "~/sprak/tekster";
 import { logDev } from "~/utils.ts";
 
 export async function sendInntektsmeldingArbeidsgiverInitiert(
@@ -18,7 +19,7 @@ export async function sendInntektsmeldingArbeidsgiverInitiert(
   );
 
   if (!response.ok) {
-    throw new Error("Noe gikk galt.");
+    throw new Error(tekst("feilmeldinger.innsending"));
   }
 
   const json = await response.json();
@@ -27,7 +28,7 @@ export async function sendInntektsmeldingArbeidsgiverInitiert(
   if (!parsedJson.success) {
     logDev("error", parsedJson.error);
 
-    throw new Error("Responsen fra serveren matchet ikke forventet format");
+    throw new Error(tekst("feilmeldinger.uventetSvar"));
   }
 
   return parsedJson.data;

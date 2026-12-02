@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IdRouteImport } from './routes/$id'
 import { Route as OpprettRouteImport } from './routes/opprett'
 import { Route as RefusjonOmsorgspengerRedirectRouteImport } from './routes/refusjon-omsorgspenger-redirect'
+import { Route as TekstoversiktRouteImport } from './routes/tekstoversikt'
 import { Route as IdIndexRouteImport } from './routes/$id.index'
 import { Route as IdDineOpplysningerRouteImport } from './routes/$id.dine-opplysninger'
 import { Route as IdInntektOgRefusjonRouteImport } from './routes/$id.inntekt-og-refusjon'
@@ -57,6 +58,11 @@ const RefusjonOmsorgspengerRedirectRoute =
     path: '/refusjon-omsorgspenger-redirect',
     getParentRoute: () => rootRouteImport,
   } as any)
+const TekstoversiktRoute = TekstoversiktRouteImport.update({
+  id: '/tekstoversikt',
+  path: '/tekstoversikt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IdIndexRoute = IdIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -218,6 +224,7 @@ export interface FileRoutesByFullPath {
   '/$id': typeof IdRouteWithChildren
   '/opprett': typeof OpprettRouteWithChildren
   '/refusjon-omsorgspenger-redirect': typeof RefusjonOmsorgspengerRedirectRoute
+  '/tekstoversikt': typeof TekstoversiktRoute
   '/$id/dine-opplysninger': typeof IdDineOpplysningerRoute
   '/$id/inntekt-og-refusjon': typeof IdInntektOgRefusjonRoute
   '/$id/kvittering': typeof IdKvitteringRoute
@@ -249,6 +256,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/refusjon-omsorgspenger-redirect': typeof RefusjonOmsorgspengerRedirectRoute
+  '/tekstoversikt': typeof TekstoversiktRoute
   '/$id/dine-opplysninger': typeof IdDineOpplysningerRoute
   '/$id/inntekt-og-refusjon': typeof IdInntektOgRefusjonRoute
   '/$id/kvittering': typeof IdKvitteringRoute
@@ -282,6 +290,7 @@ export interface FileRoutesById {
   '/$id': typeof IdRouteWithChildren
   '/opprett': typeof OpprettRouteWithChildren
   '/refusjon-omsorgspenger-redirect': typeof RefusjonOmsorgspengerRedirectRoute
+  '/tekstoversikt': typeof TekstoversiktRoute
   '/$id/dine-opplysninger': typeof IdDineOpplysningerRoute
   '/$id/inntekt-og-refusjon': typeof IdInntektOgRefusjonRoute
   '/$id/kvittering': typeof IdKvitteringRoute
@@ -317,6 +326,7 @@ export interface FileRouteTypes {
     | '/$id'
     | '/opprett'
     | '/refusjon-omsorgspenger-redirect'
+    | '/tekstoversikt'
     | '/$id/dine-opplysninger'
     | '/$id/inntekt-og-refusjon'
     | '/$id/kvittering'
@@ -348,6 +358,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/refusjon-omsorgspenger-redirect'
+    | '/tekstoversikt'
     | '/$id/dine-opplysninger'
     | '/$id/inntekt-og-refusjon'
     | '/$id/kvittering'
@@ -380,6 +391,7 @@ export interface FileRouteTypes {
     | '/$id'
     | '/opprett'
     | '/refusjon-omsorgspenger-redirect'
+    | '/tekstoversikt'
     | '/$id/dine-opplysninger'
     | '/$id/inntekt-og-refusjon'
     | '/$id/kvittering'
@@ -414,6 +426,7 @@ export interface RootRouteChildren {
   IdRoute: typeof IdRouteWithChildren
   OpprettRoute: typeof OpprettRouteWithChildren
   RefusjonOmsorgspengerRedirectRoute: typeof RefusjonOmsorgspengerRedirectRoute
+  TekstoversiktRoute: typeof TekstoversiktRoute
   AgiUnntattAaregisterIdRoute: typeof AgiUnntattAaregisterIdRouteWithChildren
   AgiIdRoute: typeof AgiIdRouteWithChildren
   RefusjonOmsorgspengerOrganisasjonsnummerRoute: typeof RefusjonOmsorgspengerOrganisasjonsnummerRouteWithChildren
@@ -440,6 +453,13 @@ declare module '@tanstack/react-router' {
       path: '/refusjon-omsorgspenger-redirect'
       fullPath: '/refusjon-omsorgspenger-redirect'
       preLoaderRoute: typeof RefusjonOmsorgspengerRedirectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tekstoversikt': {
+      id: '/tekstoversikt'
+      path: '/tekstoversikt'
+      fullPath: '/tekstoversikt'
+      preLoaderRoute: typeof TekstoversiktRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$id/': {
@@ -755,6 +775,7 @@ const rootRouteChildren: RootRouteChildren = {
   IdRoute: IdRouteWithChildren,
   OpprettRoute: OpprettRouteWithChildren,
   RefusjonOmsorgspengerRedirectRoute: RefusjonOmsorgspengerRedirectRoute,
+  TekstoversiktRoute: TekstoversiktRoute,
   AgiUnntattAaregisterIdRoute: AgiUnntattAaregisterIdRouteWithChildren,
   AgiIdRoute: AgiIdRouteWithChildren,
   RefusjonOmsorgspengerOrganisasjonsnummerRoute:

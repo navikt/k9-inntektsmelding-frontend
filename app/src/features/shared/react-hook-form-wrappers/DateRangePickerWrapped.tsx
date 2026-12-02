@@ -7,6 +7,7 @@ import {
 import { forwardRef, useState } from "react";
 import { RegisterOptions, useController } from "react-hook-form";
 
+import { rikTekst, tekst as hentTekst } from "~/sprak/tekster";
 import { formatIsoDatostempel } from "~/utils";
 import { UGYLDIG_DATO_FEILMELDING } from "~/validators";
 
@@ -70,7 +71,7 @@ export const DateRangePickerWrapped = forwardRef<
           aria-describedby={fromFieldState.error ? fomFeilId : undefined}
           aria-invalid={!!fromFieldState.error}
           className="w-full max-w-[50%]"
-          label="Fra og med"
+          label={hentTekst("datoperiode.fraOgMed")}
           onBlur={fromField.onBlur}
           onChange={(event) => {
             setTekst((forrige) => ({ ...forrige, fom: event.target.value }));
@@ -83,7 +84,7 @@ export const DateRangePickerWrapped = forwardRef<
           aria-describedby={toFieldState.error ? tomFeilId : undefined}
           aria-invalid={!!toFieldState.error}
           className="w-full max-w-[50%]"
-          label="Til og med"
+          label={hentTekst("datoperiode.tilOgMed")}
           onBlur={toField.onBlur}
           onChange={(event) => {
             setTekst((forrige) => ({ ...forrige, tom: event.target.value }));
@@ -95,20 +96,22 @@ export const DateRangePickerWrapped = forwardRef<
       <div aria-live="polite" className="mt-2">
         {fromFieldState.error?.message && (
           <ErrorMessage id={fomFeilId} showIcon>
-            Fra og med:{" "}
-            {ugyldigeDatoer.fom
-              ? UGYLDIG_DATO_FEILMELDING
-              : fromFieldState.error.message}
+            {rikTekst("datoperiode.fraOgMedFeil", {
+              feilmelding: ugyldigeDatoer.fom
+                ? UGYLDIG_DATO_FEILMELDING
+                : fromFieldState.error.message,
+            })}
           </ErrorMessage>
         )}
         {toFieldState.error?.message && (
           <ErrorMessage id={tomFeilId} showIcon>
-            Til og med:{" "}
-            {ugyldigeDatoer.tom
-              ? tomErFørFom
-                ? "Datoen kan ikke være før fra og med."
-                : UGYLDIG_DATO_FEILMELDING
-              : toFieldState.error.message}
+            {rikTekst("datoperiode.tilOgMedFeil", {
+              feilmelding: ugyldigeDatoer.tom
+                ? tomErFørFom
+                  ? hentTekst("datoperiode.datoenKanIkkeVaereForFraOg")
+                  : UGYLDIG_DATO_FEILMELDING
+                : toFieldState.error.message,
+            })}
           </ErrorMessage>
         )}
       </div>

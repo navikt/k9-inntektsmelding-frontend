@@ -8,6 +8,7 @@ import { InntektsmeldingSkjemaState } from "~/features/inntektsmelding/frontendS
 import { AlleFeltMåFyllesUt } from "~/features/shared/components/AlleFeltMåFyllesUt";
 import { useOpplysninger } from "~/features/shared/hooks/useOpplysninger";
 import { Fremgangsindikator } from "~/features/shared/skjema-moduler/Fremgangsindikator.tsx";
+import { tekst } from "~/sprak/tekster";
 import {
   EndringAvInntektÅrsaker,
   Naturalytelsetype,
@@ -64,7 +65,9 @@ export function InntektOgRefusjon({
 }) {
   const opplysninger = useOpplysninger();
   useDocumentTitle(
-    `Inntekt og refusjon – inntektsmelding for ${formatYtelsesnavn(opplysninger.ytelse)}`,
+    tekst("inntektOgRefusjon.inntektOgRefusjonInntektsmeldingFor", {
+      ytelse: formatYtelsesnavn(opplysninger.ytelse),
+    }),
   );
 
   const formMethods = useForm<InntektOgRefusjonForm>({
@@ -85,7 +88,7 @@ export function InntektOgRefusjon({
     ) {
       formMethods.setError("fraværHeleDager", {
         type: "required",
-        message: "Du må legge til minst én fraværsperiode",
+        message: tekst("inntektOgRefusjon.duMaLeggeTilMinstEnFravaersperiode"),
       });
       return;
     }
@@ -100,7 +103,7 @@ export function InntektOgRefusjon({
           onSubmit={formMethods.handleSubmit(validerOgSubmit)}
         >
           <Heading level="2" size="large">
-            Inntekt og refusjon
+            {tekst("inntektOgRefusjon.inntektOgRefusjon")}
           </Heading>
           <Fremgangsindikator aktivtSteg={2} />
           <AlleFeltMåFyllesUt />
@@ -123,7 +126,7 @@ export function InntektOgRefusjon({
               to="../dine-opplysninger"
               variant="secondary"
             >
-              Forrige steg
+              {tekst("inntektOgRefusjon.forrigeSteg")}
             </Button>
             <Button
               icon={<ArrowRightIcon aria-hidden />}
@@ -131,7 +134,7 @@ export function InntektOgRefusjon({
               type="submit"
               variant="primary"
             >
-              Neste steg
+              {tekst("inntektOgRefusjon.nesteSteg")}
             </Button>
           </div>
         </form>

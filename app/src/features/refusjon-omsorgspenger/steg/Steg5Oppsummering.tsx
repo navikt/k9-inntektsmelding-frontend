@@ -7,6 +7,7 @@ import { OppsummeringArbeidsgiverOgAnsatt } from "~/components/oppsummering/Opps
 import { OppsummeringMånedslønn } from "~/components/oppsummering/OppsummeringMånedslønn.tsx";
 import { OppsummeringOmsorgsdager } from "~/components/oppsummering/OppsummeringOmsorgsdager.tsx";
 import { OppsummeringRefusjon } from "~/components/oppsummering/OppsummeringRefusjon.tsx";
+import { tekst } from "~/sprak/tekster";
 
 import { useDocumentTitle } from "../../shared/hooks/useDocumentTitle.tsx";
 import { useStartPåNyttSteg } from "../../shared/hooks/useStartPåNyttSteg.tsx";
@@ -20,7 +21,9 @@ import { OmsorgspengerFremgangsindikator } from "../visningskomponenter/Omsorgsp
 export const RefusjonOmsorgspengerArbeidsgiverSteg5 = () => {
   useStartPåNyttSteg();
   useDocumentTitle(
-    "Oppsummering – søknad om refusjon av omsorgspenger for arbeidsgiver",
+    tekst(
+      "omsorgspenger.oppsummering.oppsummeringSoknadOmRefusjonAvOmsorgspengerFor",
+    ),
   );
 
   const { handleSubmit, setValue, getValues } = useSkjemaState();
@@ -53,7 +56,7 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg5 = () => {
   return (
     <div className="bg-ax-bg-default rounded-md flex flex-col gap-6">
       <Heading level="2" size="large">
-        Oppsummering
+        {tekst("omsorgspenger.oppsummering.oppsummering")}
       </Heading>
       <OmsorgspengerFremgangsindikator aktivtSteg={5} />
       <VStack gap="space-16">
@@ -72,7 +75,9 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg5 = () => {
       </VStack>
       {isError && (
         <Alert role="alert" variant="error">
-          Noe gikk galt. Vennligst prøv igjen senere.
+          {tekst(
+            "omsorgspenger.oppsummering.noeGikkGaltVennligstProvIgjenSenere",
+          )}
         </Alert>
       )}
       <div className="flex gap-4 mt-4">
@@ -82,7 +87,7 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg5 = () => {
           to={"../4-refusjon"}
           variant="secondary"
         >
-          Forrige steg
+          {tekst("omsorgspenger.oppsummering.forrigeSteg")}
         </Button>
         <Button
           icon={<PaperplaneIcon aria-hidden />}
@@ -94,7 +99,7 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg5 = () => {
           })}
           variant="primary"
         >
-          Send inn
+          {tekst("omsorgspenger.oppsummering.sendInn")}
         </Button>
       </div>
     </div>

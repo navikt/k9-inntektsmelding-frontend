@@ -2,6 +2,7 @@ import { useNavigate } from "@tanstack/react-router";
 
 import { useOpplysninger } from "~/features/shared/hooks/useOpplysninger";
 import { useStartPåNyttSteg } from "~/features/shared/hooks/useStartPåNyttSteg";
+import { tekst } from "~/sprak/tekster";
 import { formatYtelsesnavn } from "~/utils";
 
 import { useDocumentTitle } from "../../shared/hooks/useDocumentTitle";
@@ -15,7 +16,9 @@ export const Steg2InntektOgRefusjon = () => {
   useStartPåNyttSteg();
   const opplysninger = useOpplysninger();
   useDocumentTitle(
-    `Inntekt og refusjon – inntektsmelding for ${formatYtelsesnavn(opplysninger.ytelse)}`,
+    tekst("inntektsmelding.inntekt.inntektOgRefusjonInntektsmeldingFor", {
+      ytelse: formatYtelsesnavn(opplysninger.ytelse),
+    }),
   );
   const { inntektsmeldingSkjemaState, setInntektsmeldingSkjemaState } =
     useInntektsmeldingSkjema();

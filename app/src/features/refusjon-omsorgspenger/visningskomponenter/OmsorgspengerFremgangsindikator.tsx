@@ -1,5 +1,7 @@
 import { FormProgress } from "@navikt/ds-react";
 
+import { tekst } from "~/sprak/tekster";
+
 type FremgangsindikatorProps = {
   aktivtSteg: 1 | 2 | 3 | 4 | 5;
 };
@@ -13,11 +15,21 @@ export const OmsorgspengerFremgangsindikator = ({
       interactiveSteps={false}
       totalSteps={5}
     >
-      <FormProgress.Step>Om refusjon</FormProgress.Step>
-      <FormProgress.Step>Den ansatte og arbeidsgiver</FormProgress.Step>
-      <FormProgress.Step>Omsorgsdager</FormProgress.Step>
-      <FormProgress.Step>Beregnet månedslønn</FormProgress.Step>
-      <FormProgress.Step>Oppsummering</FormProgress.Step>
+      <FormProgress.Step>
+        {tekst("omsorgspenger.steg.omRefusjon")}
+      </FormProgress.Step>
+      <FormProgress.Step>
+        {tekst("omsorgspenger.steg.denAnsatteOgArbeidsgiver")}
+      </FormProgress.Step>
+      <FormProgress.Step>
+        {tekst("omsorgspenger.steg.omsorgsdager")}
+      </FormProgress.Step>
+      <FormProgress.Step>
+        {tekst("omsorgspenger.steg.beregnetManedslonn")}
+      </FormProgress.Step>
+      <FormProgress.Step>
+        {tekst("omsorgspenger.steg.oppsummering")}
+      </FormProgress.Step>
     </FormProgress>
   );
 };

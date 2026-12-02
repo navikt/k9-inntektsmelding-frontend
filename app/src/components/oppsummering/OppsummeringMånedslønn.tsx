@@ -13,6 +13,7 @@ import { Link } from "@tanstack/react-router";
 
 import { useSkjemaState } from "~/features/refusjon-omsorgspenger/SkjemaStateContext";
 import { endringsårsak } from "~/features/shared/skjema-moduler/Inntekt";
+import { rikTekst, tekst } from "~/sprak/tekster";
 import { formatDatoKort, formatKroner } from "~/utils";
 
 import { ErrorMessage } from "./ErrorMessage";
@@ -28,12 +29,14 @@ export const OppsummeringMånedslønn = ({
     <FormSummary>
       <FormSummaryHeader>
         <FormSummaryHeading level="3">
-          Beregnet månedslønn for refusjon
+          {tekst("oppsummering.inntekt.beregnetManedslonnForRefusjon")}
         </FormSummaryHeading>
       </FormSummaryHeader>
       <FormSummaryAnswers>
         <FormSummaryAnswer>
-          <FormSummaryLabel>Beregnet månedslønn</FormSummaryLabel>
+          <FormSummaryLabel>
+            {tekst("oppsummering.inntekt.beregnetManedslonn")}
+          </FormSummaryLabel>
           <FormSummaryValue>
             {formatKroner(
               getValues("korrigertInntekt") || getValues("inntekt"),
@@ -48,19 +51,29 @@ export const OppsummeringMånedslønn = ({
         </FormSummaryAnswer>
         {!!getValues("endringAvInntektÅrsaker")?.length && (
           <FormSummaryAnswer>
-            <FormSummaryLabel>Årsaker til endring av inntekt</FormSummaryLabel>
+            <FormSummaryLabel>
+              {tekst("oppsummering.inntekt.arsakerTilEndringAvInntekt")}
+            </FormSummaryLabel>
             <FormSummaryValue>
               {getValues("endringAvInntektÅrsaker")?.map((årsak) => (
                 <div key={årsak.årsak}>
-                  {endringsårsak.find((a) => a.value === årsak.årsak)?.label}
-                  {årsak.fom && (
-                    <>
-                      {" "}
-                      {formatDatoKort(new Date(årsak.fom))}
-                      {årsak.tom &&
-                        ` til ${formatDatoKort(new Date(årsak.tom))}`}
-                    </>
-                  )}
+                  {årsak.fom && årsak.tom
+                    ? rikTekst("oppsummering.inntekt.årsakMedPeriode", {
+                        årsak: endringsårsak.find(
+                          (a) => a.value === årsak.årsak,
+                        )?.label,
+                        fraDato: formatDatoKort(new Date(årsak.fom)),
+                        tilDato: formatDatoKort(new Date(årsak.tom)),
+                      })
+                    : årsak.fom
+                      ? rikTekst("oppsummering.inntekt.årsakMedStartdato", {
+                          årsak: endringsårsak.find(
+                            (a) => a.value === årsak.årsak,
+                          )?.label,
+                          fraDato: formatDatoKort(new Date(årsak.fom)),
+                        })
+                      : endringsårsak.find((a) => a.value === årsak.årsak)
+                          ?.label}
                 </div>
               ))}
               <ErrorMessage
@@ -73,7 +86,9 @@ export const OppsummeringMånedslønn = ({
       {redigerbar && (
         <FormSummaryFooter>
           <FormSummaryEditLink
-            aria-label="Endre svar om beregnet månedslønn"
+            aria-label={tekst(
+              "oppsummering.inntekt.endreSvarOmBeregnetManedslonn",
+            )}
             as={Link}
             to="../4-refusjon"
           />

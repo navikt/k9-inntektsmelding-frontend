@@ -9,6 +9,7 @@ import { OppsummeringArbeidsgiverOgAnsatt } from "~/components/oppsummering/Opps
 import { OppsummeringMånedslønn } from "~/components/oppsummering/OppsummeringMånedslønn.tsx";
 import { OppsummeringOmsorgsdager } from "~/components/oppsummering/OppsummeringOmsorgsdager.tsx";
 import { OppsummeringRefusjon } from "~/components/oppsummering/OppsummeringRefusjon.tsx";
+import { rikTekst, tekst } from "~/sprak/tekster";
 import { formatDatoTidKort } from "~/utils.ts";
 import { navnPåMåned } from "~/utils/date-utils.ts";
 
@@ -21,7 +22,9 @@ import { mapSendInntektsmeldingTilSkjema } from "../utils.ts";
 
 export const VisInnsendtRefusjonskrav = () => {
   useDocumentTitle(
-    "Innsendt refusjonskrav – søknad om refusjon av omsorgspenger for arbeidsgiver",
+    tekst(
+      "omsorgspenger.innsendt.innsendtRefusjonskravSoknadOmRefusjonAvOmsorgspenger",
+    ),
   );
 
   const route = getRouteApi("/refusjon-omsorgspenger/$organisasjonsnummer/$id");
@@ -35,7 +38,9 @@ export const VisInnsendtRefusjonskrav = () => {
   );
 
   if (!inntektsmelding) {
-    return <div>Inntektsmelding ikke funnet</div>;
+    return (
+      <div>{tekst("omsorgspenger.innsendt.inntektsmeldingIkkeFunnet")}</div>
+    );
   }
 
   const defaultValues = mapSendInntektsmeldingTilSkjema(
@@ -65,25 +70,32 @@ export const VisInnsendtRefusjonskrav = () => {
 
   const månedtekst =
     unikeMåneder.length === 1
-      ? `for ${unikeMåneder[0]}`
-      : `for ${unikeMåneder?.slice(0, -1).join(", ")} og ${sisteMåned}`;
+      ? tekst("omsorgspenger.innsendt.forMaaned", {
+          unikeMåned: unikeMåneder[0],
+        })
+      : tekst("omsorgspenger.innsendt.forOg", {
+          oppramsing: unikeMåneder?.slice(0, -1).join(", "),
+          sisteMåned: sisteMåned,
+        });
   return (
     <FormProvider {...form}>
       <div className="bg-ax-bg-default rounded-md flex flex-col gap-6">
         <div>
           <Heading level="2" size="medium">
-            {`Innsendt refusjonskrav ${månedtekst}`}
+            {tekst("omsorgspenger.innsendt.innsendtRefusjonskrav", {
+              månedtekst: månedtekst,
+            })}
           </Heading>
           <Detail uppercase>
-            sendt inn{" "}
-            {formatDatoTidKort(
-              new Date(inntektsmelding?.opprettetTidspunkt || ""),
-            )}
+            {rikTekst("omsorgspenger.innsendt.sendtInn", {
+              tidspunkt: formatDatoTidKort(
+                new Date(inntektsmelding?.opprettetTidspunkt || ""),
+              ),
+            })}
           </Detail>
         </div>
         <Alert variant="info">
-          For å korrigere eller melde fra om endringer må du opprette et nytt
-          refusjonskrav.
+          {tekst("omsorgspenger.innsendt.forAKorrigereEllerMeldeFraOm")}
           <Button
             as={Link}
             className="mt-5"
@@ -91,7 +103,7 @@ export const VisInnsendtRefusjonskrav = () => {
             to="../1-intro"
             variant="secondary"
           >
-            Opprett nytt refusjonskrav
+            {tekst("omsorgspenger.innsendt.opprettNyttRefusjonskrav")}
           </Button>
         </Alert>
         <VStack gap="space-16">
@@ -117,7 +129,7 @@ export const VisInnsendtRefusjonskrav = () => {
             iconPosition="left"
             variant="tertiary"
           >
-            Last ned refusjonskrav
+            {tekst("omsorgspenger.innsendt.lastNedRefusjonskrav")}
           </Button>
         </div>
       </div>

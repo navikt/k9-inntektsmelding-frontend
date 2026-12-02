@@ -20,6 +20,7 @@ import { useFormContext } from "react-hook-form";
 
 import { Valideringsfeil } from "~/features/shared/components/Valideringsfeil";
 import type { InntektOgRefusjonForm } from "~/features/shared/skjema-moduler/steg/InntektOgRefusjon/InntektOgRefusjon.tsx";
+import { rikTekst, tekst } from "~/sprak/tekster";
 import { formatDatoKort, lagFulltNavn } from "~/utils";
 
 import { useHjelpetekst } from "../../shared/Hjelpetekst";
@@ -50,10 +51,10 @@ const OmFraværetOmsorgspenger = () => {
   }, [fraværHeleDager, fraværDelerAvDagen, erAGIUnntattAaregister]);
 
   const { name, ...radioGroupProps } = register("skalRefunderes", {
-    required: "Du må svare på dette spørsmålet",
+    required: tekst("fravær.omsorgspenger.duMaSvarePaDetteSporsmalet"),
     validate: (value) => {
       if (value === "JA_LIK_REFUSJON") {
-        return "Hvis dere ikke er pliktig til å betale for omsorgsdagene, men likevel har betalt og skal søke om refusjon, må dere sende refusjonskrav omsorgspenger";
+        return tekst("fravær.omsorgspenger.hvisDereIkkeErPliktigTilA");
       }
       return true;
     },
@@ -63,16 +64,16 @@ const OmFraværetOmsorgspenger = () => {
   return (
     <div className="flex gap-4 flex-col">
       <Heading id="om-fraværet-omsorgspenger" level="3" size="medium">
-        Om fraværet
+        {tekst("fravær.omsorgspenger.omFravaeret")}
       </Heading>
       {erAGIUnntattAaregister ? (
         <div className="flex flex-col gap-6">
           <FraværHeleDagerListeInput
-            overskrift="Dager med fravær"
+            overskrift={tekst("fravær.omsorgspenger.dagerMedFravaer")}
             overskriftsnivå="4"
           />
           <FraværDelerAvDagenListeInput
-            overskrift="Delvise dager"
+            overskrift={tekst("fravær.omsorgspenger.delviseDager")}
             overskriftsnivå="4"
           />
           <Valideringsfeil
@@ -85,24 +86,25 @@ const OmFraværetOmsorgspenger = () => {
       <RadioGroup
         className="mt-5"
         error={formState.errors.skalRefunderes?.message}
-        legend="Har dere utbetalt lønn for dette fraværet?"
+        legend={tekst(
+          "fravær.omsorgspenger.harDereUtbetaltLonnForDetteFravaeret",
+        )}
         name={name}
       >
         <Radio value="JA_LIK_REFUSJON" {...radioGroupProps}>
-          Ja
+          {tekst("felles.ja")}
         </Radio>
         <Radio value="NEI" {...radioGroupProps}>
-          Nei
+          {tekst("felles.nei")}
         </Radio>
       </RadioGroup>
       {watch("skalRefunderes") === "JA_LIK_REFUSJON" && vis && (
         <Alert role="status" variant="info">
           <div className="flex flex-col gap-4">
             <BodyLong>
-              Har dere utbetalt full lønn for fraværet skal dere ikke sende inn
-              denne inntektsmeldingen. Hvis dere ikke er pliktig til å betale
-              for omsorgsdagene, men likevel har betalt og skal søke om
-              refusjon, må dere sende refusjonskrav omsorgspenger.
+              {tekst(
+                "fravær.omsorgspenger.harDereUtbetaltFullLonnForFravaeret",
+              )}
             </BodyLong>
           </div>
           <ButtonLink
@@ -115,7 +117,7 @@ const OmFraværetOmsorgspenger = () => {
             size="small"
             to="/refusjon-omsorgspenger/$organisasjonsnummer/1-intro"
           >
-            Gå til refusjonskrav
+            {tekst("fravær.omsorgspenger.gaTilRefusjonskrav")}
           </ButtonLink>
         </Alert>
       )}
@@ -123,32 +125,34 @@ const OmFraværetOmsorgspenger = () => {
         <Alert role="status" variant="info">
           <div className="flex flex-col gap-4">
             <BodyLong>
-              Hvis dere ikke har utbetalt lønn på grunn av uenighet om fraværet,
-              må dere i tillegg til inntektsmeldingen sende inn en forklaring
-              som beskriver hvorfor dere ikke utbetaler omsorgspenger. Har dere
-              utbetalt lønn for deler av fraværet må dere også sende inn en
-              forklaring.
+              {tekst("fravær.omsorgspenger.hvisDereIkkeHarUtbetaltLonnPa")}
             </BodyLong>
-            <ReadMore header="Slik sender du dokumentasjon">
+            <ReadMore
+              header={tekst("fravær.omsorgspenger.slikSenderDuDokumentasjon")}
+            >
               <BodyShort>
-                Dokumentasjon kan sendes til oss på to måter:
+                {tekst("fravær.omsorgspenger.dokumentasjonKanSendesTilOssPaTo")}
                 <Box marginBlock="space-16" asChild>
                   <List data-aksel-migrated-v8>
                     <List.Item>
-                      Gi dokumentasjonen til den ansatte, som selv ettersender
-                      den digitalt ved å logge inn på nav.no.
+                      {tekst(
+                        "fravær.omsorgspenger.giDokumentasjonenTilDenAnsatteSomSelv",
+                      )}
                     </List.Item>
                     <List.Item>
-                      Gå til{" "}
-                      <Link
-                        href="https://www.nav.no/start/ettersend-soknad-utbetaling-omsorgspenger-arbeidsgiver-ikke-utbetaler"
-                        target="_blank"
-                      >
-                        siden for ettersendelse
-                      </Link>
-                      , og velg ettersend i posten. Husk å notere den ansatte
-                      sitt fødsels- og personnummer når du henter ut førsteside
-                      for innsendelse.
+                      {rikTekst(
+                        "fravær.omsorgspenger.gaTilSidenForEttersendelseOgVelg",
+                        {
+                          lenke: (barn) => (
+                            <Link
+                              href="https://www.nav.no/start/ettersend-soknad-utbetaling-omsorgspenger-arbeidsgiver-ikke-utbetaler"
+                              target="_blank"
+                            >
+                              {barn}
+                            </Link>
+                          ),
+                        },
+                      )}
                     </List.Item>
                   </List>
                 </Box>
@@ -167,11 +171,14 @@ const Fraværsdager = ({ navn }: { navn?: string }) => {
   return (
     <Box className="bg-ax-bg-neutral-soft p-4">
       <div className="flex justify-between">
-        <Label
-          as="p"
-          size="small"
-        >{`Dager ${navn ? `${navn} har oppgitt fravær` : "med oppgitt fravær"}`}</Label>
-        <BodyShort size="small">FRA SØKNAD</BodyShort>
+        <Label as="p" size="small">
+          {navn
+            ? tekst("fravær.omsorgspenger.harOppgittFravaer", { navn })
+            : tekst("fravær.omsorgspenger.medOppgittFravaer")}
+        </Label>
+        <BodyShort size="small">
+          {tekst("fravær.omsorgspenger.fraSKnad")}
+        </BodyShort>
       </div>
       <div className="bg-ax-bg-neutral-soft mt-4 flex flex-col text-ax-text-neutral gap-4">
         {opplysninger.etterspurtePerioder &&
@@ -182,8 +189,10 @@ const Fraværsdager = ({ navn }: { navn?: string }) => {
                 <List data-aksel-migrated-v8>
                   {opplysninger.etterspurtePerioder?.map((periode) => (
                     <List.Item key={periode.fom}>
-                      {formatDatoKort(new Date(periode.fom))} -{" "}
-                      {formatDatoKort(new Date(periode.tom))}
+                      {rikTekst("fravær.omsorgspenger.periode", {
+                        fraDato: formatDatoKort(new Date(periode.fom)),
+                        tilDato: formatDatoKort(new Date(periode.tom)),
+                      })}
                     </List.Item>
                   ))}
                 </List>
@@ -191,14 +200,13 @@ const Fraværsdager = ({ navn }: { navn?: string }) => {
             </div>
           </div>
         ) : (
-          <BodyLong>Ingen dager med oppgitt fravær</BodyLong>
+          <BodyLong>
+            {tekst("fravær.omsorgspenger.ingenDagerMedOppgittFravaer")}
+          </BodyLong>
         )}
       </div>
       <Detail className="mt-4">
-        Dette er dager den ansatte har søkt omsorgspenger, hvis du mener
-        fraværet er feil må du ta kontakt med den ansatte. Har den ansatte hatt
-        fravær deler av dagen, viser vi kun datoen for fraværet og ikke antall
-        timer.
+        {tekst("fravær.omsorgspenger.detteErDagerDenAnsatteHarSokt")}
       </Detail>
     </Box>
   );

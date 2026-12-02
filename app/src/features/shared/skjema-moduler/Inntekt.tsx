@@ -32,6 +32,7 @@ import {
 } from "~/features/shared/Hjelpetekst";
 import { DatePickerWrapped } from "~/features/shared/react-hook-form-wrappers/DatePickerWrapped";
 import type { InntektOgRefusjonForm } from "~/features/shared/skjema-moduler/steg/InntektOgRefusjon/InntektOgRefusjon.tsx";
+import { rikTekst, tekst } from "~/sprak/tekster";
 import {
   EndringAvInntektÅrsaker,
   EndringAvInntektÅrsakerSchema,
@@ -71,37 +72,52 @@ export function Inntekt({ opplysninger, children }: InntektProps) {
   );
   const førsteDag = formatDatoKort(new Date(skjæringstidspunkt));
 
-  const gjennomsnittAvMånederTekst = `Gjennomsnittet av lønn fra 
-  ${formatOppramsing(
-    inntektsopplysninger.månedsinntekter
-      .filter(
-        (m) =>
-          m.status !==
-          MånedsinntektStatus.IKKE_RAPPORTERT_RAPPORTERINGSFRIST_IKKE_PASSERT,
-      )
-      .map((m) => navnPåMåned(m.fom).toLowerCase()),
-  )}`;
+  const gjennomsnittAvMånederTekst = tekst("inntekt.gjennomsnittetAvLonnFra", {
+    oppramsing: formatOppramsing(
+      inntektsopplysninger.månedsinntekter
+        .filter(
+          (m) =>
+            m.status !==
+            MånedsinntektStatus.IKKE_RAPPORTERT_RAPPORTERINGSFRIST_IKKE_PASSERT,
+        )
+        .map((m) => navnPåMåned(m.fom).toLowerCase()),
+    ),
+  });
 
   return (
     <div className="flex flex-col gap-4">
       <Heading id="beregnet-manedslonn" level="3" size="medium">
-        Beregnet månedslønn
+        {tekst("inntekt.beregnetManedslonn")}
       </Heading>
       <Informasjonsseksjon
         overskriftsnivå="4"
-        kilde="Fra A-Ordningen"
+        kilde={tekst("inntekt.fraAOrdningen")}
         tittel={
           person?.fornavn
-            ? `${capitalizeSetning(leggTilGenitiv(person.fornavn))} lønn før ${førsteDag}`
-            : `Lønn før ${førsteDag}`
+            ? tekst("inntekt.lonnFor", {
+                fornavn: capitalizeSetning(leggTilGenitiv(person.fornavn)),
+                førsteDag: førsteDag,
+              })
+            : tekst("inntekt.lønnFørFørsteFraværsdag", {
+                førsteDag: førsteDag,
+              })
         }
       >
-        <HGrid columns={{ md: "max-content 1fr" }} gap="space-16">
+        <HGrid
+          columns={{
+            md: tekst("inntekt.maxContent1fr"),
+          }}
+          gap="space-16"
+        >
           {inntektsopplysninger.månedsinntekter
             ?.toSorted((a, b) => a.fom.localeCompare(b.fom))
             .map((inntekt) => (
               <Fragment key={inntekt.fom}>
-                <span>{navnPåMåned(inntekt.fom)}:</span>
+                <span>
+                  {rikTekst("inntekt.månedEtikett", {
+                    fom: navnPåMåned(inntekt.fom),
+                  })}
+                </span>
                 <Label as="span">
                   <RapportertInntekt inntekt={inntekt} />
                 </Label>
@@ -114,7 +130,7 @@ export function Inntekt({ opplysninger, children }: InntektProps) {
       </Informasjonsseksjon>
       {!erAInntektNede && (
         <VStack data-testid="gjennomsnittinntekt-block" gap="space-4">
-          <BodyShort>Beregnet månedslønn</BodyShort>
+          <BodyShort>{tekst("inntekt.beregnetManedslonn")}</BodyShort>
           <strong
             className={clsx(
               "text-ax-heading-medium",
@@ -132,7 +148,7 @@ export function Inntekt({ opplysninger, children }: InntektProps) {
           description={gjennomsnittAvMånederTekst}
           htmlSize={20}
           inputMode="numeric"
-          label="Beregnet månedslønn"
+          label={tekst("inntekt.beregnetManedslonn")}
           min={0}
           name="inntekt"
           required
@@ -158,82 +174,61 @@ export function Inntekt({ opplysninger, children }: InntektProps) {
           type="button"
           variant="secondary"
         >
-          Endre månedslønn
+          {tekst("inntekt.endreManedslonn")}
         </Button>
       )}
       {children}
       <HjelpetekstAlert>
         <Heading level="4" size="xsmall">
-          Er månedslønnen riktig?
+          {tekst("inntekt.erManedslonnenRiktig")}
         </Heading>
         <BodyLong>
-          Har den ansatte i løpet av de siste tre månedene fått varig
-          lønnsendring, endret stillingsprosent eller hatt lovlig fravær som
-          påvirker lønnsutbetalingen, skal månedslønnen korrigeres. Overtid skal
-          ikke inkluderes. Beregningen skal gjøres etter{" "}
-          <Link
-            href="https://lovdata.no/nav/folketrygdloven/kap8/%C2%A78-28"
-            target="_blank"
-          >
-            folketrygdloven §&nbsp;8-28.
-          </Link>
+          {rikTekst("inntekt.harDenAnsatteILopetAvDe", {
+            lenke: (barn) => (
+              <Link
+                href="https://lovdata.no/nav/folketrygdloven/kap8/%C2%A78-28"
+                target="_blank"
+              >
+                {barn}
+              </Link>
+            ),
+          })}
         </BodyLong>
       </HjelpetekstAlert>
       <div className="flex flex-col gap-2">
-        <HjelpetekstReadMore header="Har den ansatte hatt ferie eller fravær de siste tre månedene?">
+        <HjelpetekstReadMore
+          header={tekst("inntekt.harDenAnsatteHattFerieEllerFravaer")}
+        >
           <Stack gap="space-8">
             <BodyLong>
-              Hvis den ansatte har hatt ferietrekk i en lønnsutbetaling skal
-              dette inngå som en del av gjennomsnittet for tre måneder. Du må da
-              endre månedslønnen, slik at den representerer et snitt av lønnen
-              den ansatte ville hatt uten ferietrekket.
+              {tekst("inntekt.hvisDenAnsatteHarHattFerietrekkI")}
             </BodyLong>
             <BodyLong>
-              <strong>Har den ansatte vært borte mer enn 14 dager?</strong>
-              <br />
-              Hvis den ansatte har vært borte fra jobb i mer enn 14 dager,
-              regnes arbeidsforholdet som avbrutt. Hvilken inntekt du oppgir
-              avhenger av om den ansatte var tilbake fra jobb etter fraværet:
+              {rikTekst("inntekt.harDenAnsatteVaertBorteMerEnn", {
+                uthevet: (barn) => <strong>{barn}</strong>,
+                linjeskift: <br />,
+              })}
             </BodyLong>
             <Box marginBlock="space-16" asChild>
               <List data-aksel-migrated-v8>
                 <ListItem>
-                  Hvis den ansatte ikke har vært tilbake på jobb, skal du oppgi
-                  0,- i inntekt. Nav vurderer da søknaden ut fra opplysninger i
-                  A-meldingen.
+                  {tekst("inntekt.hvisDenAnsatteIkkeHarVaertTilbake")}
                 </ListItem>
                 <ListItem>
-                  Hvis den ansatte har vært tilbake i mindre enn 3 måneder, må
-                  du fastsette månedsinntekten ut fra perioden den ansatte var
-                  tilbake:
+                  {tekst("inntekt.hvisDenAnsatteHarVaertTilbakeI")}
                   <Box marginBlock="space-16" asChild>
                     <List data-aksel-migrated-v8>
                       <ListItem>
-                        Hvis den ansatte har fast månedslønn, er det denne du
-                        skal bruke
+                        {tekst("inntekt.hvisDenAnsatteHarFastManedslonnEr")}
                       </ListItem>
                       <ListItem>
-                        Hvis den ansatte har hatt lovlig fravær, skal du bruke
-                        inntekten som den ansatte ville hatt hvis han eller hun
-                        var på jobb. Lovlig fravær kan for eksempel være på
-                        grunn av ferie, sykefravær, foreldrepermisjon eller
-                        perioder med pleiepenger.
+                        {tekst("inntekt.hvisDenAnsatteHarHattLovligFravaer")}
                       </ListItem>
                       <ListItem>
-                        Hvis den ansatte har varierende lønn, og ikke rakk å
-                        jobbe tre hele måneder, må du fastsette inntekten for
-                        delvise måneder slik: Utbetalt lønn / utførte
-                        arbeidsdager x avtalte arbeidsdager for måneden.
-                        <br />
-                        <em>
-                          Eks: Den ansatte skal ha stønad fra 17. november. Det
-                          var avtalt 22 arbeidsdager for hele november, og den
-                          ansatte jobbet 12 dager frem til første fraværsdag. På
-                          disse 12 dagene tjente den ansatte 22 000,-. Beregnet
-                          inntekt: 22 000 / 12 x 22 = 40 333,- månedslønn i
-                          november. Denne inntekten tas med i snittet av tre
-                          måneder, sammen med september og oktober.
-                        </em>
+                        {rikTekst("inntekt.hvisDenAnsatteHarVarierendeLonnOg", {
+                          linjeskift: <br />,
+                          utheving: (barn) => <em>{barn}</em>,
+                        })}
                       </ListItem>
                     </List>
                   </Box>
@@ -242,12 +237,11 @@ export function Inntekt({ opplysninger, children }: InntektProps) {
             </Box>
           </Stack>
         </HjelpetekstReadMore>
-        <HjelpetekstReadMore header="Jobber den ansatte skift eller har timelønn?">
+        <HjelpetekstReadMore
+          header={tekst("inntekt.jobberDenAnsatteSkiftEllerHarTimelonn")}
+        >
           <BodyLong>
-            Hvis den ansatte jobber skift eller har timelønn, skal inntekten
-            fastsettes etter de samme reglene som arbeidstakere med fastlønn.
-            Det betyr at du som hovedregel skal bruke et gjennomsnitt av
-            inntekten fra de siste tre kalendermånedene.
+            {tekst("inntekt.hvisDenAnsatteJobberSkiftEllerHar")}
           </BodyLong>
         </HjelpetekstReadMore>
       </div>
@@ -265,13 +259,13 @@ const RapportertInntekt = ({
       MånedsinntektStatus.IKKE_RAPPORTERT_RAPPORTERINGSFRIST_IKKE_PASSERT ||
     inntekt.status === MånedsinntektStatus.IKKE_RAPPORTERT_NYANSATT
   ) {
-    return "Ikke rapportert";
+    return tekst("inntekt.ikkeRapportert");
   }
   if (
     inntekt.status ===
     MånedsinntektStatus.IKKE_RAPPORTERT_MEN_BRUKT_I_GJENNOMSNITT
   ) {
-    return "Ikke rapportert (0kr)";
+    return tekst("inntekt.ikkeRapportert0kr");
   }
   if (inntekt.status === MånedsinntektStatus.NEDETID_AINNTEKT) {
     return "-";
@@ -315,9 +309,7 @@ const AlertOmRapportertLønn = ({
         variant="warning"
       >
         <BodyShort>
-          Vi har problemer med å hente inntektsopplysninger fra A-ordningen. Du
-          kan legge inn beregnet månedsinntekt manuelt, eller prøve igjen
-          senere.
+          {tekst("inntekt.viHarProblemerMedAHenteInntektsopplysninger")}
         </BodyShort>
       </Alert>
     );
@@ -333,13 +325,7 @@ const AlertOmRapportertLønn = ({
         data-testid="alert-både-ikke-rapportert-og-brukt-i-snitt"
         variant="warning"
       >
-        <BodyShort>
-          Det er ikke rapportert lønn for alle tre månedene før første
-          fraværsdag, og fristen for rapportering er passert for en eller flere
-          måneder. Vi har derfor estimert månedslønn basert på gjennomsnittet av
-          de tre siste månedene med rapportert lønn, inkludert måneder uten
-          rapportert lønn som er satt til 0 kr.
-        </BodyShort>
+        <BodyShort>{tekst("inntekt.detErIkkeRapportertLonnForAlle")}</BodyShort>
       </Alert>
     );
   }
@@ -352,10 +338,7 @@ const AlertOmRapportertLønn = ({
         variant="warning"
       >
         <BodyShort>
-          Det er ikke rapportert lønn for alle tre månedene før første
-          fraværsdag, og fristen for rapportering er passert. Vi har derfor
-          estimert månedslønn basert på gjennomsnittet av de tre siste månedene,
-          inkludert måneder uten rapportert lønn som er satt til 0 kr.
+          {tekst("inntekt.estimatMedNullmånederEtterFrist")}
         </BodyShort>
       </Alert>
     );
@@ -368,11 +351,7 @@ const AlertOmRapportertLønn = ({
         data-testid="alert-ikke-rapportert-frist-ikke-passert"
         variant="warning"
       >
-        <BodyShort>
-          Det er ikke rapportert lønn for alle tre månedene før første
-          fraværsdag. Vi har derfor estimert månedslønn basert på gjennomsnittet
-          av de tre siste månedene med rapportert lønn.
-        </BodyShort>
+        <BodyShort>{tekst("inntekt.estimatFraRapporterteMåneder")}</BodyShort>
       </Alert>
     );
   }
@@ -385,8 +364,7 @@ const AlertOmRapportertLønn = ({
         variant="warning"
       >
         <BodyShort>
-          Arbeidstakeren er nylig innmeldt i nytt arbeidsforhold. Skal inntekten
-          korrigeres?
+          {tekst("inntekt.arbeidstakerenErNyligInnmeldtINyttArbeidsforhold")}
         </BodyShort>
       </Alert>
     );
@@ -396,27 +374,57 @@ const AlertOmRapportertLønn = ({
 };
 
 export const endringsårsak = [
-  { value: "FERIE", label: "Ferie" },
-  { value: "VARIG_LØNNSENDRING", label: "Varig lønnsendring" },
-  { value: "PERMISJON", label: "Permisjon" },
-  { value: "PERMITTERING", label: "Permittering" },
-  { value: "NY_STILLING", label: "Ny stilling" },
-  { value: "NY_STILLINGSPROSENT", label: "Ny stillingsprosent" },
-  { value: "BONUS", label: "Bonus" },
-  { value: "NYANSATT", label: "Nyansatt" },
-  { value: "SYKEFRAVÆR", label: "Sykefravær" },
-  { value: "TARIFFENDRING", label: "Tariffendring" },
+  {
+    value: "FERIE",
+    label: tekst("inntekt.ferie"),
+  },
+  {
+    value: "VARIG_LØNNSENDRING",
+    label: tekst("inntekt.varigLonnsendring"),
+  },
+  {
+    value: "PERMISJON",
+    label: tekst("inntekt.permisjon"),
+  },
+  {
+    value: "PERMITTERING",
+    label: tekst("inntekt.permittering"),
+  },
+  {
+    value: "NY_STILLING",
+    label: tekst("inntekt.nyStilling"),
+  },
+  {
+    value: "NY_STILLINGSPROSENT",
+    label: tekst("inntekt.nyStillingsprosent"),
+  },
+  {
+    value: "BONUS",
+    label: tekst("inntekt.bonus"),
+  },
+  {
+    value: "NYANSATT",
+    label: tekst("inntekt.nyansatt"),
+  },
+  {
+    value: "SYKEFRAVÆR",
+    label: tekst("inntekt.sykefravaer"),
+  },
+  {
+    value: "TARIFFENDRING",
+    label: tekst("inntekt.tariffendring"),
+  },
   {
     value: "FERIETREKK_ELLER_UTBETALING_AV_FERIEPENGER",
-    label: "Ferietrekk / utbetaling av feriepenger",
+    label: tekst("inntekt.ferietrekkUtbetalingAvFeriepenger"),
   },
   {
     value: "MANGELFULL_RAPPORTERING_AORDNING",
-    label: "Feil rapportering til a-ordningen",
+    label: tekst("inntekt.feilRapporteringTilAOrdningen"),
   },
   {
     value: "INNTEKT_IKKE_RAPPORTERT_ENDA_AORDNING",
-    label: "Inntekt er ikke rapportert til a-ordningen enda",
+    label: tekst("inntekt.inntektErIkkeRapportertTilAOrdningen"),
   },
 ] satisfies { value: EndringAvInntektÅrsaker; label: string }[];
 
@@ -445,20 +453,20 @@ const EndreMånedslønn = ({
       <div className="flex items-start gap-4">
         <FormattertTallTextField
           inputMode="numeric"
-          label="Endret månedsinntekt"
+          label={tekst("inntekt.endretManedsinntekt")}
           min={0}
           name="korrigertInntekt"
           required
         />
         <Button
-          aria-label="Tilbakestill månedsinntekt"
+          aria-label={tekst("inntekt.tilbakestillManedsinntekt")}
           className="mt-8"
           icon={<ArrowUndoIcon aria-hidden />}
           onClick={tilbakestillOgLukk}
           type="button"
           variant="tertiary"
         >
-          Tilbakestill
+          {tekst("inntekt.tilbakestill")}
         </Button>
       </div>
       <Endringsårsaker skjæringstidspunkt={skjæringstidspunkt} />
@@ -496,14 +504,14 @@ function Endringsårsaker({ skjæringstidspunkt }: EndringsårsakerProps) {
             key={field.id}
           >
             <Select
-              description="Dette hjelper oss å forstå avviket fra rapportert lønn."
+              description={tekst("inntekt.detteHjelperOssAForstaAvviketFra")}
               error={
                 formState.errors?.endringAvInntektÅrsaker?.[index]?.årsak
                   ?.message
               }
-              label="Hva er årsaken til endringen?"
+              label={tekst("inntekt.hvaErArsakenTilEndringen")}
               {...register(`endringAvInntektÅrsaker.${index}.årsak`, {
-                required: "Du må velge årsak til endringen",
+                required: tekst("inntekt.duMaVelgeArsakTilEndringen"),
               })}
               className="md:max-w-[60%]"
               onChange={(v) => {
@@ -529,7 +537,7 @@ function Endringsårsaker({ skjæringstidspunkt }: EndringsårsakerProps) {
                 });
               }}
             >
-              <option value="">Velg endringsårsak</option>
+              <option value="">{tekst("inntekt.velgEndringsarsak")}</option>
               {muligeÅrsakerValg.map((årsak) => (
                 <option key={årsak.value} value={årsak.value}>
                   {årsak.label}
@@ -542,14 +550,14 @@ function Endringsårsaker({ skjæringstidspunkt }: EndringsårsakerProps) {
             />
             {index > 0 ? (
               <Button
-                aria-label="Slett endringsårsak"
+                aria-label={tekst("inntekt.slettEndringsarsak")}
                 className="w-fit ax-md:absolute top-8 right-0"
                 icon={<TrashIcon aria-hidden />}
                 onClick={() => remove(index)}
                 type="button"
                 variant="tertiary"
               >
-                Slett
+                {tekst("inntekt.slett")}
               </Button>
             ) : (
               <div />
@@ -566,7 +574,7 @@ function Endringsårsaker({ skjæringstidspunkt }: EndringsårsakerProps) {
         type="button"
         variant="secondary"
       >
-        Legg til ny endringsårsak
+        {tekst("inntekt.leggTilNyEndringsarsak")}
       </Button>
     </VStack>
   );
@@ -591,22 +599,24 @@ function Årsaksperioder({ index, skjæringstidspunkt }: ÅrsaksperioderProps) {
     return (
       <div className="flex gap-4 flex-auto">
         <DatePickerWrapped
-          label="Fra og med"
+          label={tekst("inntekt.fraOgMed")}
           name={`endringAvInntektÅrsaker.${index}.fom`}
           rules={{
-            required: "Du må oppgi fra og med dato",
+            required: tekst("inntekt.duMaOppgiFraOgMedDato"),
             validate: (date: string) => {
               return (
                 isAfter(new Date(skjæringstidspunkt), new Date(date)) ||
-                "Fra og med dato for tariffendring må være før første fraværsdag"
+                tekst("inntekt.fraOgMedDatoForTariffendringMa")
               );
             },
           }}
         />
         <DatePickerWrapped
-          label="Ble kjent fra"
+          label={tekst("inntekt.bleKjentFra")}
           name={`endringAvInntektÅrsaker.${index}.bleKjentFom`}
-          rules={{ required: "Du må oppgi når endringen ble kjent" }}
+          rules={{
+            required: tekst("inntekt.duMaOppgiNarEndringenBleKjent"),
+          }}
         />
       </div>
     );
@@ -614,26 +624,31 @@ function Årsaksperioder({ index, skjæringstidspunkt }: ÅrsaksperioderProps) {
 
   const fomErPåkrevd = PÅKREVDE_ENDRINGSÅRSAK_FELTER[årsak].fom;
   const tomErPåkrevd = PÅKREVDE_ENDRINGSÅRSAK_FELTER[årsak].tom;
-  const typePåkrevdeFelter = fomErPåkrevd && tomErPåkrevd ? "periode" : "dato";
+  const typePåkrevdeFelter = tekst(
+    fomErPåkrevd && tomErPåkrevd ? "inntekt.periode" : "inntekt.dato",
+  );
 
   return (
     <>
       {(fomErPåkrevd || tomErPåkrevd) && (
         <Label as="span">
-          Legg inn {typePåkrevdeFelter} for {endringsÅrsakTekst?.toLowerCase()}:
+          {rikTekst("inntekt.leggInnFor", {
+            typePåkrevdeFelter: typePåkrevdeFelter,
+            endringsÅrsakTekst: endringsÅrsakTekst?.toLowerCase(),
+          })}
         </Label>
       )}
       <div className="flex gap-4 flex-auto flex-wrap" key={årsak}>
         {fomErPåkrevd ? (
           <DatePickerWrapped
-            label="Fra og med"
+            label={tekst("inntekt.fraOgMed")}
             name={`endringAvInntektÅrsaker.${index}.fom`}
             rules={{
-              required: "Du må oppgi fra og med dato",
+              required: tekst("inntekt.duMaOppgiFraOgMedDato"),
               validate: (date: string) => {
                 return (
                   isAfter(skjæringstidspunkt, date) ||
-                  "Lønnsendring må være før første dag med fravær"
+                  tekst("inntekt.lonnsendringMaVaereForForsteDagMed")
                 );
               },
             }}
@@ -644,17 +659,19 @@ function Årsaksperioder({ index, skjæringstidspunkt }: ÅrsaksperioderProps) {
         {tomErPåkrevd ? (
           <DatePickerWrapped
             disabled={ignorerTom}
-            label="Til og med"
+            label={tekst("inntekt.tilOgMed")}
             name={`endringAvInntektÅrsaker.${index}.tom`}
             rules={{
-              required: ignorerTom ? false : "Du må oppgi til og med dato",
+              required: ignorerTom
+                ? false
+                : tekst("inntekt.duMaOppgiTilOgMedDato"),
               validate: (date: string) => {
                 if (ignorerTom) {
                   return true;
                 }
                 return (
                   isAfter(skjæringstidspunkt, date) ||
-                  "Lønnsendring må være før første dag med fravær"
+                  tekst("inntekt.lonnsendringMaVaereForForsteDagMed")
                 );
               },
             }}
@@ -670,13 +687,13 @@ function Årsaksperioder({ index, skjæringstidspunkt }: ÅrsaksperioderProps) {
             {(() => {
               switch (årsak) {
                 case "SYKEFRAVÆR": {
-                  return "Ansatt har fremdeles sykefravær";
+                  return tekst("inntekt.ansattHarFremdelesSykefravaer");
                 }
                 case "PERMISJON": {
-                  return "Ansatt er fremdeles i permisjon";
+                  return tekst("inntekt.ansattErFremdelesIPermisjon");
                 }
                 case "PERMITTERING": {
-                  return "Ansatt er fremdeles permittert";
+                  return tekst("inntekt.ansattErFremdelesPermittert");
                 }
                 default: {
                   return "";

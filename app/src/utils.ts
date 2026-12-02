@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { tekst } from "~/sprak/tekster";
 import type { OpplysningerDto } from "~/types/api-schemas.ts";
 
 export function leggTilGenitiv(navn?: string) {
@@ -110,7 +111,7 @@ export function formatDatoTidKort(dato: Date) {
     minute: "2-digit",
   })
     .format(dato)
-    .replace(", ", " kl ");
+    .replace(", ", () => tekst("ytelser.klokkeslett"));
 }
 
 export function formatIsoDatostempel(dato: Date) {
@@ -128,7 +129,17 @@ export function formatFødselsnummer(fødselsnummer: string) {
 }
 
 export function formatYtelsesnavn(ytelsesnavn: string, storForbokstav = false) {
-  const formattert = ytelsesnavn.toLowerCase().replaceAll("_", " ");
+  const ytelsesnavnTekster: Record<string, string> = {
+    PLEIEPENGER_SYKT_BARN: tekst("ytelser.ytelsePleiepengerSyktBarn"),
+    PLEIEPENGER_I_LIVETS_SLUTTFASE: tekst(
+      "ytelser.ytelsePleiepengerLivetsSluttfase",
+    ),
+    OPPLÆRINGSPENGER: tekst("ytelser.ytelseOpplaeringspenger"),
+    OMSORGSPENGER: tekst("ytelser.ytelseOmsorgspenger"),
+  };
+  const formattert =
+    ytelsesnavnTekster[ytelsesnavn] ??
+    ytelsesnavn.toLowerCase().replaceAll("_", " ");
   if (storForbokstav) {
     return capitalize(formattert);
   }
@@ -147,16 +158,25 @@ export function formatStønadsnavn({
   if (!navn) {
     return ytelsesnavn;
   }
-  if (form === "bestemt") {
-    return navn.replace("penger", "pengene");
-  }
-  return navn;
+  return navn[form];
 }
 const STØNADSNavN = {
-  PLEIEPENGER_SYKT_BARN: "pleiepenger",
-  PLEIEPENGER_I_LIVETS_SLUTTFASE: "pleiepenger",
-  OPPLÆRINGSPENGER: "opplæringspenger",
-  OMSORGSPENGER: "omsorgspenger",
+  PLEIEPENGER_SYKT_BARN: {
+    ubestemt: tekst("ytelser.pleiepenger"),
+    bestemt: tekst("ytelser.pleiepengene"),
+  },
+  PLEIEPENGER_I_LIVETS_SLUTTFASE: {
+    ubestemt: tekst("ytelser.pleiepenger"),
+    bestemt: tekst("ytelser.pleiepengene"),
+  },
+  OPPLÆRINGSPENGER: {
+    ubestemt: tekst("ytelser.opplaeringspenger"),
+    bestemt: tekst("ytelser.opplaeringspengene"),
+  },
+  OMSORGSPENGER: {
+    ubestemt: tekst("ytelser.omsorgspenger"),
+    bestemt: tekst("ytelser.omsorgspengene"),
+  },
 };
 
 export const beløpSchema = z.union([z.string(), z.number()]);

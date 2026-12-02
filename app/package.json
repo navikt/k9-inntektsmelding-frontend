@@ -5,7 +5,9 @@
   "version": "0.0.0",
   "scripts": {
     "dev": "vite --base=/k9-im-dialog",
-    "build": "tsc && vite build --base=/k9-im-dialog",
+    "build": "yarn check:tekster && tsc && vite build --base=/k9-im-dialog",
+    "check:tekster": "node --experimental-strip-types scripts/oversettelser.mjs",
+    "oversettelser:import": "node --experimental-strip-types scripts/oversettelser.mjs",
     "test:e2e": "playwright test --project=chromium",
     "test:e2e:ui": "playwright test --ui",
     "test:uu": "playwright test --project=uu --project=uu-smal --project=uu-zoom",

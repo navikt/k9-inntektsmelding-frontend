@@ -2,6 +2,8 @@ import { setBreadcrumbs } from "@navikt/nav-dekoratoren-moduler";
 import { Outlet, useLocation, useMatches } from "@tanstack/react-router";
 import { useEffect } from "react";
 
+import { tekst } from "~/sprak/tekster";
+
 import { RotLayout } from "../shared/rot-layout/RotLayout";
 import { RefusjonOmsorgspengerArbeidsgiverForm } from "./SkjemaStateContext";
 
@@ -12,11 +14,11 @@ export const RefusjonOmsorgspengerArbeidsgiverRotLayout = () => {
   useEffect(() => {
     setBreadcrumbs([
       {
-        title: "Min side – Arbeidsgiver",
+        title: tekst("omsorgspenger.minSideArbeidsgiver"),
         url: "/min-side-arbeidsgiver",
       },
       {
-        title: "Søknad om refusjon for omsorgspenger",
+        title: tekst("omsorgspenger.soknadOmRefusjonForOmsorgspenger"),
         url: location.pathname,
       },
     ]);
@@ -44,7 +46,7 @@ export const RefusjonOmsorgspengerArbeidsgiverRotLayout = () => {
             !erPåKvitteringssiden && !viserInnsendentRefusjonskrav
           }
           medHvitBoks={!erPåKvitteringssiden}
-          tittel="Søknad om refusjon for omsorgspenger"
+          tittel={tekst("omsorgspenger.soknadOmRefusjonForOmsorgspenger")}
         >
           <Outlet />
         </RotLayout>

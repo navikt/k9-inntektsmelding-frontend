@@ -7,6 +7,7 @@ import {
   FraværDelerAvDagSchema,
   FraværHeleDagSchema,
 } from "~/features/shared/skjema-moduler/omsorgspengerFraværSchema";
+import { tekst } from "~/sprak/tekster";
 import { EndringAvInntektÅrsakerSchema } from "~/types/api-schemas";
 import { beløpSchema, formatDatoKort } from "~/utils";
 import { perioderOverlapper } from "~/utils/date-utils";
@@ -85,14 +86,14 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
       if (!data.harUtbetaltLønn) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Du må svare på om dere har utbetalt lønn under fraværet",
+          message: tekst("omsorgspenger.validering.duMaSvarePaOmDereHar"),
           path: ["harUtbetaltLønn"],
         });
       }
       if (!data.årForRefusjon) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Du må svare på hvilket år du søker refusjon for",
+          message: tekst("omsorgspenger.validering.duMaSvarePaHvilketArDu"),
           path: ["årForRefusjon"],
         });
       }
@@ -103,29 +104,36 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
       if (!data.kontaktperson?.navn) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Du må oppgi navn på kontaktperson",
+          message: tekst(
+            "omsorgspenger.validering.duMaOppgiNavnPaKontaktperson",
+          ),
           path: ["kontaktperson", "navn"],
         });
       }
       if (!data.kontaktperson?.telefonnummer) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Du må oppgi et telefonnummer for kontaktpersonen",
+          message: tekst(
+            "omsorgspenger.validering.duMaOppgiEtTelefonnummerForKontaktpersonen",
+          ),
           path: ["kontaktperson", "telefonnummer"],
         });
       }
       if (!/^(\d{8}|\+\d+)$/.test(data.kontaktperson.telefonnummer)) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message:
-            "Telefonnummer må være 8 siffer, eller 10 siffer med landkode",
+          message: tekst(
+            "omsorgspenger.validering.telefonnummerMaVaere8SifferEller10",
+          ),
           path: ["kontaktperson", "telefonnummer"],
         });
       }
       if (!data.ansattesFødselsnummer) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Du må oppgi fødselsnummer eller d-nummer for den ansatte",
+          message: tekst(
+            "omsorgspenger.validering.duMaOppgiFodselsnummerEllerDNummer",
+          ),
           path: ["ansattesFødselsnummer"],
         });
       }
@@ -136,7 +144,9 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
         if (ugyldig) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "Fødselsnummer eller d-nummer er ikke gyldig",
+            message: tekst(
+              "omsorgspenger.validering.fodselsnummerEllerDNummerErIkkeGyldig",
+            ),
             path: ["ansattesFødselsnummer"],
           });
         }
@@ -144,7 +154,9 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
       if (!data.organisasjonsnummer) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Du må oppgi et organisasjonsnummer",
+          message: tekst(
+            "omsorgspenger.validering.duMaOppgiEtOrganisasjonsnummer",
+          ),
           path: ["organisasjonsnummer"],
         });
       }
@@ -155,7 +167,7 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
       if (!data.harDekket10FørsteOmsorgsdager) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Du må svare på om dere har dekket 10 første omsorgsdager",
+          message: tekst("omsorgspenger.validering.dekketTiDagerPåkrevd"),
           path: ["harDekket10FørsteOmsorgsdager"],
         });
       }
@@ -167,8 +179,9 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
       if (!hasHeleDager && !hasDelerAvDagen && !hasDagerSomSkalTrekkes) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message:
-            "Du må oppgi fravær enten som hele dager, deler av dager eller dager som skal trekkes",
+          message: tekst(
+            "omsorgspenger.validering.duMaOppgiFravaerEntenSomHele",
+          ),
           path: ["manglerFraværEllerTrekk"],
         });
       }
@@ -178,14 +191,14 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
         if (!periode.fom) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "Du må oppgi en fra og med dato",
+            message: tekst("omsorgspenger.validering.duMaOppgiEnFraOgMed"),
             path: ["fraværHeleDager", index, "fom"],
           });
         }
         if (!periode.tom) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "Du må oppgi en til og med dato",
+            message: tekst("omsorgspenger.validering.duMaOppgiEnTilOgMed"),
             path: ["fraværHeleDager", index, "tom"],
           });
         }
@@ -200,8 +213,16 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
             code: z.ZodIssueCode.custom,
             message:
               Number(data.årForRefusjon) === new Date().getFullYear()
-                ? `Fraværet må være mellom 01.01.${data.årForRefusjon} og ${formatDatoKort(new Date())}`
-                : `Fraværet må være mellom 01.01.${data.årForRefusjon} og 31.12.${data.årForRefusjon}`,
+                ? tekst(
+                    "omsorgspenger.validering.fraværInnenforInneværendeÅr",
+                    {
+                      årForRefusjon: data.årForRefusjon,
+                      dato: formatDatoKort(new Date()),
+                    },
+                  )
+                : tekst("omsorgspenger.validering.fraværInnenforValgtÅr", {
+                    årForRefusjon: data.årForRefusjon,
+                  }),
             path: ["fraværHeleDager", index, "fom"],
           });
         }
@@ -216,8 +237,16 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
             code: z.ZodIssueCode.custom,
             message:
               Number(data.årForRefusjon) === new Date().getFullYear()
-                ? `Fraværet må være mellom 01.01.${data.årForRefusjon} og ${formatDatoKort(new Date())}`
-                : `Fraværet må være mellom 01.01.${data.årForRefusjon} og 31.12.${data.årForRefusjon}`,
+                ? tekst(
+                    "omsorgspenger.validering.fraværInnenforInneværendeÅr",
+                    {
+                      årForRefusjon: data.årForRefusjon,
+                      dato: formatDatoKort(new Date()),
+                    },
+                  )
+                : tekst("omsorgspenger.validering.fraværInnenforValgtÅr", {
+                    årForRefusjon: data.årForRefusjon,
+                  }),
             path: ["fraværHeleDager", index, "tom"],
           });
         }
@@ -230,7 +259,9 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
           if (overlap) {
             ctx.addIssue({
               code: z.ZodIssueCode.custom,
-              message: "Perioden overlapper med en annen periode i hele dager",
+              message: tekst(
+                "omsorgspenger.validering.periodenOverlapperMedEnAnnenPeriodeI",
+              ),
               path: ["fraværHeleDager", index, "fom"],
             });
           }
@@ -249,8 +280,9 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
         ) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message:
-              "Du oppgir å ha dekket 10 omsorgsdager i år, samtidig som du ber om refusjon for fravær innenfor de 10 første dagene av året",
+            message: tekst(
+              "omsorgspenger.validering.duOppgirAHaDekket10Omsorgsdager",
+            ),
             path: ["fraværHeleDager", index, "fom"],
           });
         }
@@ -261,7 +293,7 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
         if (!dag.dato) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "Du må oppgi en dato",
+            message: tekst("omsorgspenger.validering.duMaOppgiEnDato"),
             path: ["fraværDelerAvDagen", index, "dato"],
           });
         }
@@ -274,7 +306,9 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
           if (duplicateDates.length > 0) {
             ctx.addIssue({
               code: z.ZodIssueCode.custom,
-              message: "Datoen er allerede oppgitt i delvise dager",
+              message: tekst(
+                "omsorgspenger.validering.datoenErAlleredeOppgittIDelviseDager",
+              ),
               path: ["fraværDelerAvDagen", index, "dato"],
             });
           }
@@ -286,8 +320,9 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
           if (overlap) {
             ctx.addIssue({
               code: z.ZodIssueCode.custom,
-              message:
-                "Fravær deler av dag må ikke overlappe med fravær hele dager",
+              message: tekst(
+                "omsorgspenger.validering.fravaerDelerAvDagMaIkkeOverlappe",
+              ),
               path: ["fraværDelerAvDagen", index, "dato"],
             });
           }
@@ -305,8 +340,9 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
           ) {
             ctx.addIssue({
               code: z.ZodIssueCode.custom,
-              message:
-                "Du oppgir å ha dekket 10 omsorgsdager i år, samtidig som du ber om refusjon for fravær innenfor de 10 første dagene av året",
+              message: tekst(
+                "omsorgspenger.validering.duOppgirAHaDekket10Omsorgsdager",
+              ),
               path: ["fraværDelerAvDagen", index, "dato"],
             });
           }
@@ -324,14 +360,14 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
           if (dag.timer.split(".")?.[1]?.length > 2) {
             ctx.addIssue({
               code: z.ZodIssueCode.custom,
-              message: "Timer kan ikke ha mer enn 2 desimaler",
+              message: tekst("omsorgspenger.validering.timerDesimaler"),
               path: ["fraværDelerAvDagen", index, "timer"],
             });
           }
         } else {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "Du må oppgi antall timer",
+            message: tekst("omsorgspenger.validering.duMaOppgiAntallTimer"),
             path: ["fraværDelerAvDagen", index, "timer"],
           });
         }
@@ -345,8 +381,16 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
             code: z.ZodIssueCode.custom,
             message:
               Number(data.årForRefusjon) === new Date().getFullYear()
-                ? `Fraværet må være mellom 01.01.${data.årForRefusjon} og ${formatDatoKort(new Date())}`
-                : `Fraværet må være mellom 01.01.${data.årForRefusjon} og 31.12.${data.årForRefusjon}`,
+                ? tekst(
+                    "omsorgspenger.validering.fraværInnenforInneværendeÅr",
+                    {
+                      årForRefusjon: data.årForRefusjon,
+                      dato: formatDatoKort(new Date()),
+                    },
+                  )
+                : tekst("omsorgspenger.validering.fraværInnenforValgtÅr", {
+                    årForRefusjon: data.årForRefusjon,
+                  }),
             path: ["fraværDelerAvDagen", index, "dato"],
           });
         }
@@ -356,14 +400,14 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
         if (!dag.fom) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "Du må oppgi en fra og med dato",
+            message: tekst("omsorgspenger.validering.duMaOppgiEnFraOgMed"),
             path: ["dagerSomSkalTrekkes", index, "fom"],
           });
         }
         if (!dag.tom) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "Du må oppgi en til og med dato",
+            message: tekst("omsorgspenger.validering.duMaOppgiEnTilOgMed"),
             path: ["dagerSomSkalTrekkes", index, "tom"],
           });
         }
@@ -374,7 +418,7 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
         ) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "Fra og med dato må være før til og med dato",
+            message: tekst("omsorgspenger.validering.fraOgMedDatoMaVaereFor"),
             path: ["dagerSomSkalTrekkes", index, "fom"],
           });
         }
@@ -387,8 +431,9 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
           if (overlap) {
             ctx.addIssue({
               code: z.ZodIssueCode.custom,
-              message:
-                "Perioden overlapper med en annen periode i dager som skal trekkes",
+              message: tekst(
+                "omsorgspenger.validering.overlappendeFratrekksperioder",
+              ),
               path: ["dagerSomSkalTrekkes", index, "fom"],
             });
           }
@@ -401,7 +446,9 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
         if (overlap) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "Dagene kan ikke overlappe med fravær hele dager",
+            message: tekst(
+              "omsorgspenger.validering.dageneKanIkkeOverlappeMedFravaerHele",
+            ),
             path: ["dagerSomSkalTrekkes", index, "fom"],
           });
         }
@@ -415,7 +462,9 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
         if (overlapDelerAvDag) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "Dagene kan ikke overlappe med fravær deler av dag",
+            message: tekst(
+              "omsorgspenger.validering.dageneKanIkkeOverlappeMedFravaerDeler",
+            ),
             path: ["dagerSomSkalTrekkes", index, "fom"],
           });
         }
@@ -430,8 +479,16 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
             code: z.ZodIssueCode.custom,
             message:
               Number(data.årForRefusjon) === new Date().getFullYear()
-                ? `Fraværet må være mellom 01.01.${data.årForRefusjon} og ${formatDatoKort(new Date())}`
-                : `Fraværet må være mellom 01.01.${data.årForRefusjon} og 31.12.${data.årForRefusjon}`,
+                ? tekst(
+                    "omsorgspenger.validering.fraværInnenforInneværendeÅr",
+                    {
+                      årForRefusjon: data.årForRefusjon,
+                      dato: formatDatoKort(new Date()),
+                    },
+                  )
+                : tekst("omsorgspenger.validering.fraværInnenforValgtÅr", {
+                    årForRefusjon: data.årForRefusjon,
+                  }),
             path: ["dagerSomSkalTrekkes", index, "tom"],
           });
         }
@@ -443,8 +500,9 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
       if (!data.meta.skalKorrigereInntekt && !data.inntekt) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message:
-            "Månedsinntekten er satt til kr 0. Dersom dere har utbetalt lønn og krever refusjon må månedsinntekten være større enn kr 0.",
+          message: tekst(
+            "omsorgspenger.validering.manedsinntektenErSattTilKr0Dersom",
+          ),
           path: ["inntekt"],
         });
       }
@@ -454,8 +512,9 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
       ) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message:
-            "Månedsinntekten er satt til kr 0. Dersom dere har utbetalt lønn og krever refusjon må månedsinntekten være større enn kr 0.",
+          message: tekst(
+            "omsorgspenger.validering.manedsinntektenErSattTilKr0Dersom",
+          ),
           path: ["inntekt"],
         });
       }
@@ -478,7 +537,9 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
               if (endringsårsakRules.fom && !årsak.fom) {
                 ctx.addIssue({
                   code: z.ZodIssueCode.custom,
-                  message: "Du må oppgi fra og med dato",
+                  message: tekst(
+                    "omsorgspenger.validering.duMaOppgiFraOgMedDato",
+                  ),
                   path: ["endringAvInntektÅrsaker", index, "fom"],
                 });
               }
@@ -490,7 +551,9 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
               ) {
                 ctx.addIssue({
                   code: z.ZodIssueCode.custom,
-                  message: "Fra og med dato må være før til og med dato",
+                  message: tekst(
+                    "omsorgspenger.validering.fraOgMedDatoMaVaereFor",
+                  ),
                   path: ["endringAvInntektÅrsaker", index, "fom"],
                 });
               }
@@ -503,14 +566,18 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
               ) {
                 ctx.addIssue({
                   code: z.ZodIssueCode.custom,
-                  message: "Du må oppgi til og med dato",
+                  message: tekst(
+                    "omsorgspenger.validering.duMaOppgiTilOgMedDato",
+                  ),
                   path: ["endringAvInntektÅrsaker", index, "tom"],
                 });
               }
             } else {
               ctx.addIssue({
                 code: z.ZodIssueCode.custom,
-                message: "Du må oppgi en endringsårsak",
+                message: tekst(
+                  "omsorgspenger.validering.duMaOppgiEnEndringsarsak",
+                ),
                 path: ["endringAvInntektÅrsaker", index, "årsak"],
               });
             }
@@ -518,7 +585,7 @@ export const RefusjonOmsorgspengerSchemaMedValidering =
         } else {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "Du må oppgi endringsårsak",
+            message: tekst("omsorgspenger.validering.duMaOppgiEndringsarsak"),
             path: ["endringAvInntektÅrsaker"],
           });
         }

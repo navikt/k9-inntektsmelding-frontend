@@ -6,6 +6,7 @@ import { hentEksisterendeInntektsmeldinger } from "~/features/inntektsmelding/ap
 import { OppgaveErUtgåttFeilside } from "~/features/shared/error-boundary/OppgaveErUtgåttFeilside";
 import { InntektsmeldingRoot } from "~/features/shared/rot-layout/InntektsmeldingRootLayout";
 import { RotLayout } from "~/features/shared/rot-layout/RotLayout";
+import { tekst } from "~/sprak/tekster";
 
 enum FEILKODER {
   OPPGAVE_ER_UTGÅTT = "OPPGAVE_ER_UTGÅTT",
@@ -25,10 +26,16 @@ export const Route = createFileRoute("/$id")({
     throw error;
   },
   pendingComponent: () => (
-    <RotLayout medHvitBoks={true} tittel="Inntektsmelding" undertittel={null}>
+    <RotLayout
+      medHvitBoks={true}
+      tittel={tekst("inntektsmelding.lasting.inntektsmelding")}
+      undertittel={null}
+    >
       <div className="my-6 flex flex-col items-center gap-4">
         <Loader className="mx-auto" size="2xlarge" />
-        <BodyShort className="text-center">Henter opplysninger…</BodyShort>
+        <BodyShort className="text-center">
+          {tekst("inntektsmelding.lasting.henterOpplysninger")}
+        </BodyShort>
       </div>
     </RotLayout>
   ),

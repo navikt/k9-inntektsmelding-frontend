@@ -17,6 +17,7 @@ import { Valideringsfeil } from "~/features/shared/components/Valideringsfeil";
 import { HjelpetekstReadMore } from "~/features/shared/Hjelpetekst";
 import { DatePickerWrapped } from "~/features/shared/react-hook-form-wrappers/DatePickerWrapped";
 import type { InntektOgRefusjonForm } from "~/features/shared/skjema-moduler/steg/InntektOgRefusjon/InntektOgRefusjon.tsx";
+import { tekst } from "~/sprak/tekster";
 import {
   Naturalytelsetype,
   NaturalytelseTypeSchema,
@@ -41,7 +42,7 @@ export function Naturalytelser({ opplysninger }: NaturalytelserProps) {
   const { register, formState, watch } =
     useFormContext<InntektOgRefusjonForm>();
   const { name, ...radioGroupProps } = register("misterNaturalytelser", {
-    required: "Du må svare på dette spørsmålet",
+    required: tekst("naturalytelser.duMaSvarePaDetteSporsmalet"),
   });
 
   const misterNaturalytelser = watch("misterNaturalytelser");
@@ -49,32 +50,30 @@ export function Naturalytelser({ opplysninger }: NaturalytelserProps) {
     <VStack data-testid="naturalytelser-blokk" gap="space-16">
       <hr />
       <Heading id="naturalytelser" level="3" size="medium">
-        Naturalytelser
+        {tekst("naturalytelser.naturalytelser")}
       </Heading>
-      <HjelpetekstReadMore header="Hva er naturalytelser?">
+      <HjelpetekstReadMore header={tekst("naturalytelser.hvaErNaturalytelser")}>
         <Stack gap="space-8">
           <BodyLong>
-            Naturalytelser er goder som den ansatte får i tillegg til vanlig
-            lønn. Dette kan være firmabil, elektronisk kommunikasjon
-            (mobiltelefon/internett) eller personlig medlemskap på
-            treningssenter.
+            {tekst("naturalytelser.naturalytelserErGoderSomDenAnsatteFar")}
           </BodyLong>
           <BodyLong>
-            Naturalytelser skal beregnes til samme verdi som benyttes ved
-            forskuddstrekk av skatt.
+            {tekst("naturalytelser.naturalytelserSkalBeregnesTilSammeVerdiSom")}
           </BodyLong>
         </Stack>
       </HjelpetekstReadMore>
       <RadioGroup
         error={formState.errors.misterNaturalytelser?.message}
-        legend="Har den ansatte naturalytelser som faller bort ved fraværet?"
+        legend={tekst(
+          "naturalytelser.harDenAnsatteNaturalytelserSomFallerBort",
+        )}
         name={name}
       >
         <Radio value="ja" {...radioGroupProps}>
-          Ja
+          {tekst("felles.ja")}
         </Radio>
         <Radio value="nei" {...radioGroupProps}>
-          Nei
+          {tekst("felles.nei")}
         </Radio>
       </RadioGroup>
       {misterNaturalytelser === "ja" ? (
@@ -85,27 +84,35 @@ export function Naturalytelser({ opplysninger }: NaturalytelserProps) {
 }
 
 const naturalytelser: Record<Naturalytelsetype, string> = {
-  ELEKTRONISK_KOMMUNIKASJON: "Elektronisk kommunikasjon",
-  AKSJER_GRUNNFONDSBEVIS_TIL_UNDERKURS:
-    "Aksjer / grunnfondsbevis til underkurs",
-  LOSJI: "Losji",
-  KOST_DOEGN: "Kost (døgn)",
-  BESØKSREISER_HJEMMET_ANNET: "Besøksreiser i hjemmet annet",
-  KOSTBESPARELSE_I_HJEMMET: "Kostbesparelse i hjemmet",
-  RENTEFORDEL_LÅN: "Rentefordel lån",
-  BIL: "Bil",
-  KOST_DAGER: "Kost (dager)",
-  BOLIG: "Bolig",
-  SKATTEPLIKTIG_DEL_FORSIKRINGER: "Skattepliktig del av visse forsikringer",
-  FRI_TRANSPORT: "Fri transport",
-  OPSJONER: "Opsjoner",
-  TILSKUDD_BARNEHAGEPLASS: "Tilskudd barnehageplass",
-  BEDRIFTSBARNEHAGEPLASS: "Bedriftsbarnehageplass",
-  YRKEBIL_TJENESTLIGBEHOV_KILOMETER: "Yrkesbil tjenestebehov kilometer",
-  YRKEBIL_TJENESTLIGBEHOV_LISTEPRIS: "Yrkesbil tjenestebehov listepris",
-  INNBETALING_TIL_UTENLANDSK_PENSJONSORDNING:
-    "Innbetaling utenlandsk pensjonsordning",
-  ANNET: "Annet",
+  ELEKTRONISK_KOMMUNIKASJON: tekst("naturalytelser.elektroniskKommunikasjon"),
+  AKSJER_GRUNNFONDSBEVIS_TIL_UNDERKURS: tekst(
+    "naturalytelser.aksjerGrunnfondsbevisTilUnderkurs",
+  ),
+  LOSJI: tekst("naturalytelser.losji"),
+  KOST_DOEGN: tekst("naturalytelser.kostDogn"),
+  BESØKSREISER_HJEMMET_ANNET: tekst("naturalytelser.besoksreiserIHjemmetAnnet"),
+  KOSTBESPARELSE_I_HJEMMET: tekst("naturalytelser.kostbesparelseIHjemmet"),
+  RENTEFORDEL_LÅN: tekst("naturalytelser.rentefordelLan"),
+  BIL: tekst("naturalytelser.bil"),
+  KOST_DAGER: tekst("naturalytelser.kostDager"),
+  BOLIG: tekst("naturalytelser.bolig"),
+  SKATTEPLIKTIG_DEL_FORSIKRINGER: tekst(
+    "naturalytelser.skattepliktigDelAvVisseForsikringer",
+  ),
+  FRI_TRANSPORT: tekst("naturalytelser.friTransport"),
+  OPSJONER: tekst("naturalytelser.opsjoner"),
+  TILSKUDD_BARNEHAGEPLASS: tekst("naturalytelser.tilskuddBarnehageplass"),
+  BEDRIFTSBARNEHAGEPLASS: tekst("naturalytelser.bedriftsbarnehageplass"),
+  YRKEBIL_TJENESTLIGBEHOV_KILOMETER: tekst(
+    "naturalytelser.yrkesbilTjenestebehovKilometer",
+  ),
+  YRKEBIL_TJENESTLIGBEHOV_LISTEPRIS: tekst(
+    "naturalytelser.yrkesbilTjenestebehovListepris",
+  ),
+  INNBETALING_TIL_UTENLANDSK_PENSJONSORDNING: tekst(
+    "naturalytelser.innbetalingUtenlandskPensjonsordning",
+  ),
+  ANNET: tekst("naturalytelser.annet"),
 };
 
 function MisterNaturalytelser({ opplysninger }: NaturalytelserProps) {
@@ -143,7 +150,9 @@ function MisterNaturalytelser({ opplysninger }: NaturalytelserProps) {
         });
         return (
           errors.length === 0 ||
-          `Naturalytelse ${naturalytelser[errors[0]]} har overlappende perioder`
+          tekst("naturalytelser.naturalytelseHarOverlappendePerioder", {
+            naturalytels: naturalytelser[errors[0]],
+          })
         );
       },
     },
@@ -158,7 +167,7 @@ function MisterNaturalytelser({ opplysninger }: NaturalytelserProps) {
         const { name, ...radioGroupProps } = register(
           `bortfaltNaturalytelsePerioder.${index}.inkluderTom`,
           {
-            required: "Du må svare på dette spørsmålet",
+            required: tekst("naturalytelser.duMaSvarePaDetteSporsmalet"),
           },
         );
 
@@ -170,17 +179,21 @@ function MisterNaturalytelser({ opplysninger }: NaturalytelserProps) {
         return (
           <Fieldset
             key={field.id}
-            legend={`Naturalytelse ${index + 1}`}
+            legend={tekst("naturalytelser.naturalytelse", {
+              nummer: index + 1,
+            })}
             hideLegend
           >
             <div className="border-solid border-0 border-l-4 border-ax-bg-neutral-soft p-4">
               <div className="flex gap-4 flex-col items-start relative">
                 <Select
-                  label="Naturalytelse som faller bort"
+                  label={tekst("naturalytelser.naturalytelseSomFallerBort")}
                   {...register(
                     `bortfaltNaturalytelsePerioder.${index}.navn` as const,
                     {
-                      required: "Du må velge naturalytelse som faller bort",
+                      required: tekst(
+                        "naturalytelser.duMaVelgeNaturalytelseSomFallerBort",
+                      ),
                     },
                   )}
                   className="max-w-[60%]"
@@ -189,7 +202,9 @@ function MisterNaturalytelser({ opplysninger }: NaturalytelserProps) {
                       ?.navn?.message
                   }
                 >
-                  <option value="">Velg naturalytelse</option>
+                  <option value="">
+                    {tekst("naturalytelser.velgNaturalytelse")}
+                  </option>
                   {Object.entries(naturalytelser).map(([value, label]) => (
                     <option key={value} value={value}>
                       {label}
@@ -197,14 +212,14 @@ function MisterNaturalytelser({ opplysninger }: NaturalytelserProps) {
                   ))}
                 </Select>
                 <DatePickerWrapped
-                  label="Fra og med"
+                  label={tekst("naturalytelser.fraOgMed")}
                   name={`bortfaltNaturalytelsePerioder.${index}.fom` as const}
                   rules={{
-                    required: "Du må oppgi fra og med dato",
+                    required: tekst("naturalytelser.duMaOppgiFraOgMedDato"),
                     validate: (date: string) => {
                       return (
                         !isBefore(date, opplysninger.førsteUttaksdato) ||
-                        "Må være etter første uttaksdag"
+                        tekst("naturalytelser.maVaereEtterForsteUttaksdag")
                       );
                     },
                   }}
@@ -212,21 +227,21 @@ function MisterNaturalytelser({ opplysninger }: NaturalytelserProps) {
 
                 <FormattertTallTextField
                   inputMode="numeric"
-                  label="Verdi pr. måned"
+                  label={tekst("naturalytelser.verdiPrManed")}
                   min={1}
                   name={`bortfaltNaturalytelsePerioder.${index}.beløp` as const}
                   size="medium"
                 />
                 {index > 0 && (
                   <Button
-                    aria-label="Slett naturalytelse"
+                    aria-label={tekst("naturalytelser.slettNaturalytelse")}
                     className="absolute top-8 right-1"
                     icon={<TrashIcon aria-hidden />}
                     onClick={() => remove(index)}
                     type="button"
                     variant="tertiary"
                   >
-                    Slett
+                    {tekst("naturalytelser.slett")}
                   </Button>
                 )}
                 <RadioGroup
@@ -235,20 +250,22 @@ function MisterNaturalytelser({ opplysninger }: NaturalytelserProps) {
                     formState.errors.bortfaltNaturalytelsePerioder?.[index]
                       ?.inkluderTom?.message
                   }
-                  legend="Vil naturalytelsen komme tilbake i løpet av fraværet?"
+                  legend={tekst(
+                    "naturalytelser.vilNaturalytelsenKommeTilbakeILopetAv",
+                  )}
                   name={name}
                 >
                   <Radio value="ja" {...radioGroupProps}>
-                    Ja
+                    {tekst("felles.ja")}
                   </Radio>
                   <Radio value="nei" {...radioGroupProps}>
-                    Nei
+                    {tekst("felles.nei")}
                   </Radio>
                 </RadioGroup>
                 <div className="col-span-4">
                   {skalInkludereTom && (
                     <DatePickerWrapped
-                      label="Til og med"
+                      label={tekst("naturalytelser.tilOgMed")}
                       name={
                         `bortfaltNaturalytelsePerioder.${index}.tom` as const
                       }
@@ -258,12 +275,14 @@ function MisterNaturalytelser({ opplysninger }: NaturalytelserProps) {
                             return true;
                           }
                           if (!tom) {
-                            return "Du må oppgi til og med dato";
+                            return tekst(
+                              "naturalytelser.duMaOppgiTilOgMedDato",
+                            );
                           }
 
                           return (
                             new Date(tom) >= new Date(fom) ||
-                            "Kan ikke være før fra dato"
+                            tekst("naturalytelser.kanIkkeVaereForFraDato")
                           );
                         },
                       }}
@@ -285,7 +304,7 @@ function MisterNaturalytelser({ opplysninger }: NaturalytelserProps) {
         type="button"
         variant="secondary"
       >
-        Legg til naturalytelse
+        {tekst("naturalytelser.leggTilNaturalytelse")}
       </Button>
       <Valideringsfeil melding={overlappendePerioderError?.message} />
     </div>
