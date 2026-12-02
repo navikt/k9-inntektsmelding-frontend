@@ -3,6 +3,7 @@ import {
   finnWcagAvvik,
   sjekkIngenVannrettRulling,
   sjekkInndataUtenKontekstendring,
+  sjekkTastatur,
   sjekkUniversellUtforming,
 } from "tests/e2e/uu";
 import { utgåttOpplysningerResponse } from "tests/mocks/inntektsmelding/opplysninger";
@@ -22,6 +23,24 @@ import {
 import { UGYLDIG_DATO_FEILMELDING } from "~/validators";
 
 test.describe("UU-regresjoner", { tag: "@uu" }, () => {
+  test("Tastaturkontrollen beholder elementidentitet når innhold endres", async ({
+    page,
+  }) => {
+    await page.setContent(
+      "<main><label>Første felt<input></label><label>Andre felt<input></label><button>Neste</button></main>",
+    );
+    await page.getByLabel("Første felt").evaluate((felt) => {
+      felt.addEventListener("blur", () => {
+        if (!document.querySelector("#feilmelding")) {
+          felt.insertAdjacentHTML("afterend", '<p id="feilmelding">Feil</p>');
+        }
+      });
+    });
+
+    await sjekkTastatur(page, "Endring under tastaturnavigering");
+    await expect(page.getByText("Feil", { exact: true })).toBeVisible();
+  });
+
   test("Åpne kontroller og serverfeil har tilgjengelig innhold og kontrast", async ({
     page,
   }) => {

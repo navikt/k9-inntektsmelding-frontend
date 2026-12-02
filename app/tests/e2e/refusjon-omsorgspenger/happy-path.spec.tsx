@@ -149,6 +149,7 @@ test.describe("Refusjon Omsorgspenger – happy path", () => {
         page,
         "Delvis fraværsdag med åpen hjelpetekst",
       );
+      await expect(delvisDag.getByText("Du må oppgi en dato")).toBeVisible();
       await delvisDag.getByRole("button", { name: "Slett dag" }).click();
       await page
         .getByRole("button", { name: "Legg til periode" })

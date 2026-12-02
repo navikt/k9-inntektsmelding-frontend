@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, Page, test } from "@playwright/test";
+import { expect, JSHandle, Page, test } from "@playwright/test";
 
 export const finnWcagAvvik = async (page: Page, steg: string) => {
   const { violations, incomplete, testEngine, url, timestamp } =
@@ -554,14 +554,11 @@ type Fokusstopp = {
   fokusSynlig: boolean;
 };
 
-/* eslint-disable unicorn/consistent-function-scoping -- Funksjonene kjøres i nettleseren via page.evaluate og må inneholde hjelperne sine selv. */
-const kartleggFokusstopp = () => {
+type Fokusnøkkel = (element: Element) => string;
+
+const kartleggFokusstopp = (nøkkel: Fokusnøkkel) => {
   const fokuserbar =
     "a[href], button, input:not([type=hidden]), select, textarea, summary, [tabindex], [contenteditable=true]";
-  const nøkkel = (element: Element) =>
-    element.matches("input[type=radio]")
-      ? `radio:${(element as HTMLInputElement).name}`
-      : `element:${[...document.querySelectorAll("main *")].indexOf(element)}`;
   const forventet = [
     ...new Set(
       [...document.querySelectorAll<HTMLElement>(`main :is(${fokuserbar})`)]
@@ -597,16 +594,14 @@ const kartleggFokusstopp = () => {
   return { forventet, bareMus, positivTabindex: positiv };
 };
 
-const lesFokus = (): Fokusstopp | null => {
+const lesFokus = (nøkkel: Fokusnøkkel): Fokusstopp | null => {
   const element = document.activeElement;
   if (!element || !element.closest("main")) {
     return null;
   }
   const { left, top, right, bottom } = element.getBoundingClientRect();
   return {
-    nøkkel: element.matches("input[type=radio]")
-      ? `radio:${(element as HTMLInputElement).name}`
-      : `element:${[...document.querySelectorAll("main *")].indexOf(element)}`,
+    nøkkel: nøkkel(element),
     navn: `${element.tagName.toLowerCase()} «${(element.getAttribute("aria-label") ?? element.closest("label, button, a, .aksel-form-field, fieldset")?.textContent ?? element.textContent ?? "").trim().slice(0, 50)}»`,
     x: left + scrollX,
     y: top + scrollY,
@@ -614,9 +609,11 @@ const lesFokus = (): Fokusstopp | null => {
     fokusSynlig: element.matches(":focus-visible"),
   };
 };
-/* eslint-enable unicorn/consistent-function-scoping */
-
-const tabGjennomMain = async (page: Page, bakover: boolean) => {
+const tabGjennomMain = async (
+  page: Page,
+  bakover: boolean,
+  nøkkel: JSHandle<Fokusnøkkel>,
+) => {
   const tast = bakover ? "Shift+Tab" : "Tab";
   await page.evaluate((tilSlutt) => {
     const vakt = document.createElement("button");
@@ -634,7 +631,7 @@ const tabGjennomMain = async (page: Page, bakover: boolean) => {
   let fastlåst = false;
   for (let steg = 0; steg < 400; steg++) {
     await page.keyboard.press(tast);
-    const fokus = await page.evaluate(lesFokus);
+    const fokus = await page.evaluate(lesFokus, nøkkel);
     if (!fokus) {
       if (stopp.length > 0) {
         break;
@@ -668,11 +665,30 @@ export const sjekkTastatur = async (page: Page, steg: string) => {
     rulling: [scrollX, scrollY],
   }));
   const fokusFør = await page.evaluateHandle(() => document.activeElement);
-  const { forventet, bareMus, positivTabindex } =
-    await page.evaluate(kartleggFokusstopp);
-
-  const forover = await tabGjennomMain(page, false);
-  const bakover = await tabGjennomMain(page, true);
+  const { forventet, bareMus, positivTabindex, forover, bakover } =
+    await (async () => {
+      const nøkkel = await page.evaluateHandle(() => {
+        const elementer = new WeakMap<Element, number>();
+        let neste = 0;
+        return (element: Element) => {
+          if (element.matches("input[type=radio]")) {
+            return `radio:${(element as HTMLInputElement).name}`;
+          }
+          if (!elementer.has(element)) {
+            elementer.set(element, neste++);
+          }
+          return `element:${elementer.get(element)}`;
+        };
+      });
+      try {
+        const kartlegging = await page.evaluate(kartleggFokusstopp, nøkkel);
+        const forover = await tabGjennomMain(page, false, nøkkel);
+        const bakover = await tabGjennomMain(page, true, nøkkel);
+        return { ...kartlegging, forover, bakover };
+      } finally {
+        await nøkkel.dispose();
+      }
+    })();
   const nøklerForover = forover.stopp.map(({ nøkkel }) => nøkkel);
   const navn = new Map(forover.stopp.map((s) => [s.nøkkel, s.navn]));
 
