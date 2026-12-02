@@ -277,7 +277,6 @@ const målIkkeTekstligKontrast = () => {
   lerret.canvas.height = 1;
   const tilRgba = (farge: string): Rgba => {
     lerret.clearRect(0, 0, 1, 1);
-    lerret.fillStyle = "transparent";
     lerret.fillStyle = farge;
     lerret.fillRect(0, 0, 1, 1);
     const [r, g, b, a] = lerret.getImageData(0, 0, 1, 1).data;
