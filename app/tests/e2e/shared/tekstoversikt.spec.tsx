@@ -246,44 +246,6 @@ test("avviser direkte tilgang og skjuler lenken på produksjonsdomenet", async (
       url: `http://localhost:5173${url.pathname}${url.search}`,
     });
 
-    test("viser stegspesifikke feilmeldinger sammen med feltene og ikke i restgruppen", async ({
-      page,
-    }) => {
-      await page.goto("/k9-im-dialog/tekstoversikt");
-      await page
-        .getByRole("combobox", { name: "Flyt", exact: true })
-        .selectOption("omsorgspenger");
-      for (const [nøkkel, steg] of [
-        ["omsorgspenger.validering.duMaSvarePaHvilketArDu", "1. Intro"],
-        [
-          "omsorgspenger.validering.duMaOppgiFodselsnummerEllerDNummer",
-          "2. Ansatt og arbeidsgiver",
-        ],
-        [
-          "omsorgspenger.validering.overlappendeFratrekksperioder",
-          "3. Omsorgsdager",
-        ],
-        ["validering.beløp.minimum", "4. Refusjon"],
-      ]) {
-        await page.getByRole("searchbox").fill(nøkkel);
-        await expect(
-          page.getByRole("button", { name: steg, exact: true }),
-        ).toHaveAttribute("aria-expanded", "true");
-        await expect(
-          page.getByRole("rowheader", { name: nøkkel, exact: true }),
-        ).toBeVisible();
-        await expect(
-          page.getByRole("button", {
-            name: "På tvers av stegene",
-            exact: true,
-          }),
-        ).toHaveCount(0);
-      }
-      await page.getByRole("searchbox").fill("");
-      await expect(
-        page.getByRole("button", { name: "På tvers av stegene", exact: true }),
-      ).toBeVisible();
-    });
     await route.fulfill({ response });
   });
   await page.goto("https://arbeidsgiver.nav.no/k9-im-dialog/tekstoversikt");
@@ -295,4 +257,40 @@ test("avviser direkte tilgang og skjuler lenken på produksjonsdomenet", async (
   ).toHaveCount(0);
   await expect(page.getByRole("table")).toHaveCount(0);
   await page.unrouteAll({ behavior: "wait" });
+});
+
+test("viser stegspesifikke feilmeldinger sammen med feltene og ikke i restgruppen", async ({
+  page,
+}) => {
+  await page.goto("/k9-im-dialog/tekstoversikt");
+  await page
+    .getByRole("combobox", { name: "Flyt", exact: true })
+    .selectOption("omsorgspenger");
+  for (const [nøkkel, steg] of [
+    ["omsorgspenger.validering.duMaSvarePaHvilketArDu", "1. Intro"],
+    [
+      "omsorgspenger.validering.duMaOppgiFodselsnummerEllerDNummer",
+      "2. Ansatt og arbeidsgiver",
+    ],
+    [
+      "omsorgspenger.validering.overlappendeFratrekksperioder",
+      "3. Omsorgsdager",
+    ],
+    ["validering.beløp.minimum", "4. Refusjon"],
+  ]) {
+    await page.getByRole("searchbox").fill(nøkkel);
+    await expect(
+      page.getByRole("button", { name: steg, exact: true }),
+    ).toHaveAttribute("aria-expanded", "true");
+    await expect(
+      page.getByRole("rowheader", { name: nøkkel, exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "På tvers av stegene", exact: true }),
+    ).toHaveCount(0);
+  }
+  await page.getByRole("searchbox").fill("");
+  await expect(
+    page.getByRole("button", { name: "På tvers av stegene", exact: true }),
+  ).toBeVisible();
 });
