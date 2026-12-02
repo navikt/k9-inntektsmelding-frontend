@@ -623,7 +623,7 @@ function Årsaksperioder({ index, skjæringstidspunkt }: ÅrsaksperioderProps) {
           Legg inn {typePåkrevdeFelter} for {endringsÅrsakTekst?.toLowerCase()}:
         </Label>
       )}
-      <div className="flex gap-4 flex-auto flex-wrap">
+      <div className="flex gap-4 flex-auto flex-wrap" key={årsak}>
         {fomErPåkrevd ? (
           <DatePickerWrapped
             label="Fra og med"
