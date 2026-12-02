@@ -376,3 +376,24 @@ export const grupperFlyttekster = (
   }
   return grupper.filter((gruppe) => gruppe.tekster.length > 0);
 };
+
+export const finnFellestekstnøkler = (
+  tekster: Katalograd[],
+): ReadonlySet<string> => {
+  const nøklerPerFlyt = flyter.map(
+    (flyt) =>
+      new Set(
+        grupperFlyttekster(tekster, flyt).flatMap((gruppe) =>
+          gruppe.tekster.map((rad) => rad.nøkkel),
+        ),
+      ),
+  );
+  return new Set(
+    tekster
+      .filter(
+        (rad) =>
+          nøklerPerFlyt.filter((nøkler) => nøkler.has(rad.nøkkel)).length > 1,
+      )
+      .map((rad) => rad.nøkkel),
+  );
+};

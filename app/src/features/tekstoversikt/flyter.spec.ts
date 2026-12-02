@@ -4,10 +4,51 @@ import bokmål from "~/sprak/nb.json";
 import nynorsk from "~/sprak/nn.json";
 import { importerOversettelser, lagCsv } from "~/sprak/oversettelser";
 
-import { flyter, grupperFlyttekster } from "./flyter";
+import { finnFellestekstnøkler, flyter, grupperFlyttekster } from "./flyter";
 import { filtrerTekster, tekstkatalog } from "./katalog";
 
 describe("tekster per flyt", () => {
+  it("regner alle nøkler brukt i flere flyter som felles, uavhengig av område", () => {
+    const felles = finnFellestekstnøkler(tekstkatalog);
+    expect(felles.has("kontaktperson.navn.påkrevd")).toBe(true);
+    expect(
+      felles.has("inntektsmelding.sammendrag.arbeidsgiverOgDenAnsatte"),
+    ).toBe(true);
+    expect(felles.has("nyansatt.refusjon.forsteFravaersdagMedRefusjon")).toBe(
+      false,
+    );
+    expect(felles.has("omsorgspenger.validering.fraOgMedDatoMaVaereFor")).toBe(
+      false,
+    );
+  });
+
+  it("fordeler alle apptekster på felles- og flyteksporter uten overlapp eller tap", () => {
+    const felles = finnFellestekstnøkler(tekstkatalog);
+    const utvalg = [
+      tekstkatalog.filter((rad) => felles.has(rad.nøkkel)),
+      ...flyter.map((flyt) =>
+        grupperFlyttekster(tekstkatalog, flyt)
+          .flatMap((gruppe) => gruppe.tekster)
+          .filter((rad) => !felles.has(rad.nøkkel)),
+      ),
+    ];
+    const nøkler = utvalg.flatMap((tekster) =>
+      tekster.map((rad) => rad.nøkkel),
+    );
+    expect(new Set(nøkler).size).toBe(nøkler.length);
+    expect(nøkler.toSorted()).toEqual(
+      tekstkatalog
+        .filter((rad) => !rad.nøkkel.startsWith("tekstoversikt."))
+        .map((rad) => rad.nøkkel)
+        .toSorted(),
+    );
+    for (const tekster of utvalg) {
+      expect(
+        importerOversettelser(lagCsv(tekster), bokmål, nynorsk).antallEndret,
+      ).toBe(0);
+    }
+  });
+
   it.each([
     ["inntektsmelding", "validering.beløp.minimum", "2. Inntekt og refusjon"],
     ["nyansatt", "validering.beløp.minimum", "2. Refusjon"],

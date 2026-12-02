@@ -51,8 +51,14 @@ brukes. Den mest spesifikke beskrivelsen gjelder.
 [Nynorskkatalogen](src/sprak/nn.json) er tom til en person har oversatt
 tekstene. Appen viser fortsatt bokmål.
 
-Velg flyt for å se tekstene gruppert etter steg, inkludert relevante
-fellestekster, feilmeldinger og betingede tekster. Arbeidsgiverinitiert
+Velg flyt for å se flytens egne tekster gruppert etter steg.
+Nøkler som brukes i flere flyter, ligger under «Fellestekster».
+Last ned fellestekstene én gang og deretter hver flyt separat for å
+unngå å oversette samme nøkkel flere ganger. Avkryssingen
+«Ta med fellestekster i visningen og CSV-filen» gir hele flyten ved behov.
+Valget er av som standard og nullstilles ved bytte av flyt.
+Inndelingen beregnes fra nøklene som brukes i flytene, ikke områdenavnet.
+Arbeidsgiverinitiert
 inntektsmelding har egne valg for nyansatte og unntak fra Aa-registeret.
 Hver tekst vises én gang. Konteksten viser alle stegene teksten brukes i.
 Stegspesifikke feilmeldinger følger steget der feltet fylles ut.
@@ -66,8 +72,9 @@ Valget «Hele tekstkatalogen» viser også tekstene til selve tekstoversikten.
 Bruk søk for å avgrense tekstene ytterligere. Last ned hele katalogen eller
 utvalget som CSV. Filen bruker UTF-8 med BOM og semikolon som skilletegn,
 slik at den kan åpnes i Excel. Fyll inn kolonnen «Nynorsk», og lever filen
-til en utvikler. Utvalgseksporten følger valgt flyt og søk og
-inneholder flyt og steg i kontekstkolonnen. Tekstnøklene forekommer bare
+til en utvikler. Utvalgseksporten følger valgt flyt, søk og avkryssingen
+for fellestekster. Flyteksport inneholder flyt og steg i kontekstkolonnen.
+Tekstnøklene forekommer bare
 én gang, slik at samme fil kan importeres. Siden støtter ikke opplasting
 eller lagring.
 

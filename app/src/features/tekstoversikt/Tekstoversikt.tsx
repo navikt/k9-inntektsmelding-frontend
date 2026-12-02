@@ -2,6 +2,7 @@ import {
   Accordion,
   BodyLong,
   Button,
+  Checkbox,
   Heading,
   ReadMore,
   Search,
@@ -14,8 +15,10 @@ import { useDocumentTitle } from "~/features/shared/hooks/useDocumentTitle";
 import { type Katalogtekst, lagCsv } from "~/sprak/oversettelser";
 import { tekst } from "~/sprak/tekster";
 
-import { flyter, grupperFlyttekster } from "./flyter";
+import { finnFellestekstnøkler, flyter, grupperFlyttekster } from "./flyter";
 import { filtrerTekster, tekstkatalog } from "./katalog";
+
+const fellestekstnøkler = finnFellestekstnøkler(tekstkatalog);
 
 const handleLastNed = (
   rader: Katalogtekst[],
@@ -35,14 +38,26 @@ export const Tekstoversikt = () => {
   useDocumentTitle(tekst("tekstoversikt.tittel"));
   const [søk, setSøk] = useState("");
   const [flytId, setFlytId] = useState("");
+  const [taMedFellestekster, setTaMedFellestekster] = useState(false);
   const [åpneSteg, setÅpneSteg] = useState<Record<string, boolean>>({});
   const valgtFlyt = flyter.find((flyt) => flyt.id === flytId);
-  if (flytId && !valgtFlyt) {
+  const viserFellestekster = flytId === "felles";
+  if (flytId && !valgtFlyt && !viserFellestekster) {
     throw new Error(`Ukjent flyt i tekstoversikten: ${flytId}`);
   }
-  const alleGrupper = valgtFlyt
+  const grupper = valgtFlyt
     ? grupperFlyttekster(tekstkatalog, valgtFlyt)
     : [{ navn: "", tekster: tekstkatalog }];
+  const alleGrupper = grupper
+    .map((gruppe) => ({
+      ...gruppe,
+      tekster: gruppe.tekster.filter((rad) => {
+        const erFellestekst = fellestekstnøkler.has(rad.nøkkel);
+        if (viserFellestekster) return erFellestekst;
+        return !valgtFlyt || taMedFellestekster || !erFellestekst;
+      }),
+    }))
+    .filter((gruppe) => gruppe.tekster.length > 0);
   const visteGrupper = alleGrupper
     .map((gruppe) => ({
       ...gruppe,
@@ -64,17 +79,38 @@ export const Tekstoversikt = () => {
         label={tekst("tekstoversikt.flyt")}
         onChange={(event) => {
           setFlytId(event.target.value);
+          setTaMedFellestekster(false);
           setÅpneSteg({});
         }}
         value={flytId}
       >
         <option value="">{tekst("tekstoversikt.alleFlyter")}</option>
+        <option value="felles">{tekst("tekstoversikt.fellestekster")}</option>
         {flyter.map((flyt) => (
           <option key={flyt.id} value={flyt.id}>
             {tekst(flyt.navn)}
           </option>
         ))}
       </Select>
+      {valgtFlyt && (
+        <div className="mb-6">
+          <Checkbox
+            checked={taMedFellestekster}
+            description={tekst("tekstoversikt.fellesbeskrivelse")}
+            onChange={(event) => {
+              setTaMedFellestekster(event.target.checked);
+              setÅpneSteg({});
+            }}
+          >
+            {tekst("tekstoversikt.taMedFellestekster")}
+          </Checkbox>
+        </div>
+      )}
+      {viserFellestekster && (
+        <BodyLong className="mb-6">
+          {tekst("tekstoversikt.fellesbeskrivelse")}
+        </BodyLong>
+      )}
       <div className="mb-6">
         <Search
           hideLabel={false}
@@ -91,7 +127,7 @@ export const Tekstoversikt = () => {
         <Button
           onClick={() => handleLastNed(tekstkatalog)}
           type="button"
-          variant={valgtFlyt ? "secondary" : "primary"}
+          variant={flytId ? "secondary" : "primary"}
         >
           {tekst("tekstoversikt.alleCsv")}
         </Button>
@@ -100,11 +136,11 @@ export const Tekstoversikt = () => {
             onClick={() =>
               handleLastNed(
                 visteTekster,
-                valgtFlyt ? `tekster-${valgtFlyt.id}-nb-nn.csv` : undefined,
+                flytId ? `tekster-${flytId}-nb-nn.csv` : undefined,
               )
             }
             type="button"
-            variant={valgtFlyt ? "primary" : "secondary"}
+            variant={flytId ? "primary" : "secondary"}
           >
             {tekst("tekstoversikt.utvalgCsv")}
           </Button>

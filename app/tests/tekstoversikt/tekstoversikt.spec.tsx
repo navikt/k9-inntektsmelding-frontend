@@ -77,6 +77,7 @@ test("holder oversikten innenfor en smal skjerm og lar tabellen rulles separat",
   await page
     .getByRole("combobox", { name: "Flyt", exact: true })
     .selectOption("omsorgspenger");
+  await page.getByRole("checkbox").check();
   await page.getByRole("searchbox").fill("Navn kan ikke være lenger enn");
   const tabellområde = page.getByRole("region", {
     name: "Bokmålstekster og nynorskoversettelser – 2. Ansatt og arbeidsgiver",
@@ -111,6 +112,7 @@ test("viser fellestekster i riktig steg for hver flyt", async ({ page }) => {
     await page
       .getByRole("combobox", { name: "Flyt", exact: true })
       .selectOption(flyt);
+    await page.getByRole("checkbox").check();
     await expect(page.getByRole("status")).toHaveText(
       /Viser 1 av \d+ tekster\./,
     );
@@ -139,6 +141,7 @@ test("eksporterer valgt flyt med delte tekster, stegkontekst og uten andre flyte
   await page
     .getByRole("combobox", { name: "Flyt", exact: true })
     .selectOption("nyansatt");
+  await page.getByRole("checkbox").check();
   await expect(
     page.getByRole("button", { name: "2. Refusjon", exact: true }),
   ).toBeVisible();
@@ -186,6 +189,7 @@ test("lar stegene åpnes og lukkes uavhengig og åpner søkeresultater", async (
   await page
     .getByRole("combobox", { name: "Flyt", exact: true })
     .selectOption("nyansatt");
+  await page.getByRole("checkbox").check();
   const kontakt = page.getByRole("button", {
     name: "1. Dine opplysninger",
     exact: true,
@@ -232,6 +236,7 @@ test("viser stegspesifikke feilmeldinger sammen med feltene og ikke i restgruppe
   await page
     .getByRole("combobox", { name: "Flyt", exact: true })
     .selectOption("omsorgspenger");
+  await page.getByRole("checkbox").check();
   for (const [nøkkel, steg] of [
     ["omsorgspenger.validering.duMaSvarePaHvilketArDu", "1. Intro"],
     [
@@ -259,4 +264,48 @@ test("viser stegspesifikke feilmeldinger sammen med feltene og ikke i restgruppe
   await expect(
     page.getByRole("button", { name: "På tvers av stegene", exact: true }),
   ).toBeVisible();
+});
+
+test("lar fellestekster lastes ned én gang, separat fra flytene", async ({
+  page,
+}) => {
+  await page.goto("./");
+  const flytvalg = page.getByRole("combobox", { name: "Flyt", exact: true });
+  await flytvalg.selectOption("nyansatt");
+  const taMedFelles = page.getByRole("checkbox");
+  await expect(taMedFelles).not.toBeChecked();
+  await page.getByRole("searchbox").fill("kontaktperson.navn.påkrevd");
+  await expect(page.getByRole("status")).toHaveText(/Viser 0 av \d+ tekster\./);
+  await taMedFelles.check();
+  await expect(
+    page.getByRole("rowheader", {
+      name: "kontaktperson.navn.påkrevd",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await taMedFelles.uncheck();
+  await expect(page.getByRole("status")).toHaveText(/Viser 0 av \d+ tekster\./);
+
+  await page.getByRole("searchbox").fill("");
+  const flytnedlasting = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Last ned utvalget (CSV)" }).click();
+  const flytCsv = await lesNedlasting(await flytnedlasting);
+  expect(flytCsv).toContain("nyansatt.refusjon.");
+  expect(flytCsv).not.toContain("kontaktperson.navn.påkrevd");
+  expect(flytCsv).not.toContain(
+    "inntektsmelding.sammendrag.arbeidsgiverOgDenAnsatte",
+  );
+
+  await flytvalg.selectOption("felles");
+  await expect(page.getByRole("checkbox")).toHaveCount(0);
+  const fellesnedlasting = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Last ned utvalget (CSV)" }).click();
+  const fil = await fellesnedlasting;
+  expect(fil.suggestedFilename()).toBe("tekster-felles-nb-nn.csv");
+  const fellesCsv = await lesNedlasting(fil);
+  expect(fellesCsv).toContain("kontaktperson.navn.påkrevd");
+  expect(fellesCsv).toContain(
+    "inntektsmelding.sammendrag.arbeidsgiverOgDenAnsatte",
+  );
+  expect(fellesCsv).not.toContain("nyansatt.refusjon.");
 });

@@ -40,7 +40,8 @@ Ikke fyll manglende nynorskfelt med bokmål eller maskinoversettelser for å få
 
 - Ta utgangspunkt i rutene, komponentene og valideringsskjemaene som flyten faktisk bruker. Ikke anta at en hel mappe eller et navneprefiks hører til alle stegene.
 - Bruk de eksisterende typede domenene eller eksakte tekstnøkler i flytdefinisjonene. Katalogen velger det mest spesifikke kontekstprefikset som domene.
-- Ta med relevante fellestekster ved filtrering på én flyt. Unngå tekster som bare en annen flyt bruker.
+- Klassifiser nøkler brukt i flere flyter som fellestekster, uavhengig av område. Last dem ned én gang i et eget utvalg. Flytene viser og eksporterer som standard bare egne nøkler, slik at separate CSV-er ikke overlapper.
+- La avkryssingen for fellestekster gi en komplett flyt ved behov. Den skal styre både visningen og CSV-utvalget. Unngå tekster som bare en annen flyt bruker.
 - Plasser feltspesifikke feilmeldinger ved steget der personen fyller ut feltet. Les også validering på oppsummeringssteget.
 - Vis en delt tekst én gang, ved første relevante steg. Oppgi alle brukssteg i konteksten og eksporter nøkkelen bare én gang.
 - Legg generell navigasjon og tekniske feilsider sist under «På tvers av stegene». Ikke bruk denne gruppen som oppsamling for ukartlagt validering.
@@ -58,7 +59,7 @@ Tekstnøkkel;Område;Kontekst;Bokmål;Nynorsk
 ```
 
 - Behold UTF-8 med BOM, semikolon, støtte for linjeskift og korrekt escaping. Bevar den reversible beskyttelsen mot regnearkformler.
-- La oversetteren laste ned hele katalogen eller det filtrerte utvalget. Flyteksport skal inneholde relevant fellesinnhold og stegkontekst.
+- La oversetteren laste ned hele katalogen eller det filtrerte utvalget. Behold stegkontekst i flyteksporten. Fellesutvalget og flytene uten fellestekster skal til sammen dekke apptekstene uten overlapp.
 - Oversetteren endrer nynorskkolonnen. Importen skal avvise ukjente eller dupliserte nøkler, foreldet bokmål, ugyldig CSV og endrede plassholdere eller formateringsmarkører.
 - Blanke oversettelser og rader som mangler i en filtrert import, skal bevare eksisterende oversettelser.
 - Valider hele importen før skriving. Bruk CLI-ens atomiske lagring. Ikke lag en egen importvei i nettleseren.
