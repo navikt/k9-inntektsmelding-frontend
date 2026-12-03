@@ -373,60 +373,61 @@ const AlertOmRapportertLønn = ({
   return null;
 };
 
-export const endringsårsak = [
-  {
-    value: "FERIE",
-    label: tekst("inntekt.ferie"),
-  },
-  {
-    value: "VARIG_LØNNSENDRING",
-    label: tekst("inntekt.varigLonnsendring"),
-  },
-  {
-    value: "PERMISJON",
-    label: tekst("inntekt.permisjon"),
-  },
-  {
-    value: "PERMITTERING",
-    label: tekst("inntekt.permittering"),
-  },
-  {
-    value: "NY_STILLING",
-    label: tekst("inntekt.nyStilling"),
-  },
-  {
-    value: "NY_STILLINGSPROSENT",
-    label: tekst("inntekt.nyStillingsprosent"),
-  },
-  {
-    value: "BONUS",
-    label: tekst("inntekt.bonus"),
-  },
-  {
-    value: "NYANSATT",
-    label: tekst("inntekt.nyansatt"),
-  },
-  {
-    value: "SYKEFRAVÆR",
-    label: tekst("inntekt.sykefravaer"),
-  },
-  {
-    value: "TARIFFENDRING",
-    label: tekst("inntekt.tariffendring"),
-  },
-  {
-    value: "FERIETREKK_ELLER_UTBETALING_AV_FERIEPENGER",
-    label: tekst("inntekt.ferietrekkUtbetalingAvFeriepenger"),
-  },
-  {
-    value: "MANGELFULL_RAPPORTERING_AORDNING",
-    label: tekst("inntekt.feilRapporteringTilAOrdningen"),
-  },
-  {
-    value: "INNTEKT_IKKE_RAPPORTERT_ENDA_AORDNING",
-    label: tekst("inntekt.inntektErIkkeRapportertTilAOrdningen"),
-  },
-] satisfies { value: EndringAvInntektÅrsaker; label: string }[];
+export const hentEndringsårsaker = () =>
+  [
+    {
+      value: "FERIE",
+      label: tekst("inntekt.ferie"),
+    },
+    {
+      value: "VARIG_LØNNSENDRING",
+      label: tekst("inntekt.varigLonnsendring"),
+    },
+    {
+      value: "PERMISJON",
+      label: tekst("inntekt.permisjon"),
+    },
+    {
+      value: "PERMITTERING",
+      label: tekst("inntekt.permittering"),
+    },
+    {
+      value: "NY_STILLING",
+      label: tekst("inntekt.nyStilling"),
+    },
+    {
+      value: "NY_STILLINGSPROSENT",
+      label: tekst("inntekt.nyStillingsprosent"),
+    },
+    {
+      value: "BONUS",
+      label: tekst("inntekt.bonus"),
+    },
+    {
+      value: "NYANSATT",
+      label: tekst("inntekt.nyansatt"),
+    },
+    {
+      value: "SYKEFRAVÆR",
+      label: tekst("inntekt.sykefravaer"),
+    },
+    {
+      value: "TARIFFENDRING",
+      label: tekst("inntekt.tariffendring"),
+    },
+    {
+      value: "FERIETREKK_ELLER_UTBETALING_AV_FERIEPENGER",
+      label: tekst("inntekt.ferietrekkUtbetalingAvFeriepenger"),
+    },
+    {
+      value: "MANGELFULL_RAPPORTERING_AORDNING",
+      label: tekst("inntekt.feilRapporteringTilAOrdningen"),
+    },
+    {
+      value: "INNTEKT_IKKE_RAPPORTERT_ENDA_AORDNING",
+      label: tekst("inntekt.inntektErIkkeRapportertTilAOrdningen"),
+    },
+  ] satisfies { value: EndringAvInntektÅrsaker; label: string }[];
 
 type EndreMånedslønnProps = {
   onClose: () => void;
@@ -493,7 +494,7 @@ function Endringsårsaker({ skjæringstidspunkt }: EndringsårsakerProps) {
     name: "endringAvInntektÅrsaker",
   });
 
-  const muligeÅrsakerValg = Object.values(endringsårsak);
+  const muligeÅrsakerValg = hentEndringsårsaker();
 
   return (
     <VStack gap="space-16">
@@ -590,7 +591,7 @@ function Årsaksperioder({ index, skjæringstidspunkt }: ÅrsaksperioderProps) {
   const årsak = watch(`endringAvInntektÅrsaker.${index}.årsak`);
   const ignorerTom = watch(`endringAvInntektÅrsaker.${index}.ignorerTom`);
 
-  const endringsÅrsakTekst = endringsårsak.find(
+  const endringsÅrsakTekst = hentEndringsårsaker().find(
     ({ value }) => value === årsak,
   )?.label;
 

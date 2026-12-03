@@ -23,18 +23,20 @@ export const InntektsmeldingRootLayoutComponent = (
   props: InntektsmeldingRootLayoutProps,
 ) => {
   const location = useLocation();
+  const minSideTittel = tekst("inntektsmelding.ramme.minSideArbeidsgiver");
+  const inntektsmeldingTittel = tekst("inntektsmelding.ramme.inntektsmelding");
   useEffect(() => {
     setBreadcrumbs([
       {
-        title: tekst("inntektsmelding.ramme.minSideArbeidsgiver"),
+        title: minSideTittel,
         url: "/min-side-arbeidsgiver",
       },
       {
-        title: tekst("inntektsmelding.ramme.inntektsmelding"),
+        title: inntektsmeldingTittel,
         url: location.pathname,
       },
     ]);
-  }, []);
+  }, [minSideTittel, inntektsmeldingTittel]);
 
   const erPåKvitteringssiden = location.pathname.includes("kvittering");
   const skalViseUndertittel =

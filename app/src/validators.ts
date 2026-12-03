@@ -2,9 +2,8 @@ import { tekst } from "~/sprak/tekster";
 
 import { formatStrengTilTall } from "./utils";
 
-export const UGYLDIG_DATO_FEILMELDING = tekst(
-  "validering.datoenErIkkeGyldigSkrivDenSom",
-);
+export const ugyldigDatoFeilmelding = () =>
+  tekst("validering.datoenErIkkeGyldigSkrivDenSom");
 
 export const validateInntekt = (
   v: string | number,

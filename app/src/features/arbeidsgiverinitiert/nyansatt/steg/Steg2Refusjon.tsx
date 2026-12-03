@@ -29,9 +29,8 @@ export type RefusjonForm = {
   førsteFraværsdag: string;
 } & Pick<InntektsmeldingSkjemaStateAGINyansatt, "refusjon">;
 
-const førsteFraværsdagFremoverItidFeilmeldingHeading = tekst(
-  "nyansatt.refusjon.duKanIkkeEndreDenneDatoenFremover",
-);
+const førsteFraværsdagFremoverItidFeilmeldingHeading = () =>
+  tekst("nyansatt.refusjon.duKanIkkeEndreDenneDatoenFremover");
 
 export function Steg2Refusjon() {
   useStartPåNyttSteg();
@@ -92,7 +91,7 @@ export function Steg2Refusjon() {
         sisteInntektsmeldingFørsteFraværsdag;
       return førsteFraværsdagTidligereInnsending &&
         isAfter(førsteFraværsdag, førsteFraværsdagTidligereInnsending)
-        ? førsteFraværsdagFremoverItidFeilmeldingHeading
+        ? førsteFraværsdagFremoverItidFeilmeldingHeading()
         : undefined;
     };
 
@@ -192,7 +191,7 @@ export function Steg2Refusjon() {
               <Alert role="status" variant="warning">
                 <Stack gap="space-8">
                   <Heading level="3" size="small" spacing>
-                    {førsteFraværsdagFremoverItidFeilmeldingHeading}
+                    {førsteFraværsdagFremoverItidFeilmeldingHeading()}
                   </Heading>
                   <BodyLong>
                     {rikTekst(

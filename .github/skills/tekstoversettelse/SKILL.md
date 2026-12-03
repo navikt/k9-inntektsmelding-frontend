@@ -15,6 +15,7 @@ Les berørte komponenter og valideringsskjemaer før du endrer katalogen. Bruk e
 | --- | --- |
 | Bokmål, nynorsk og oversetterkontekst | [Språkfiler](../../../app/src/sprak/) |
 | Tekst og innhold med React-elementer | [Teksthjelpere](../../../app/src/sprak/tekster.tsx) og [malparser](../../../app/src/sprak/mal.ts) |
+| Språkvalg i appen | [Språktilstand](../../../app/src/sprak/sprak.ts), [språkrot](../../../app/src/sprak/Sprakrot.tsx) og [ruteoppsett](../../../app/src/sprak/ruter.tsx) |
 | CSV-format og importvalidering | [Oversettelser](../../../app/src/sprak/oversettelser.ts) |
 | Oversikt, filtrering og nedlasting | [Tekstoversikt](../../../app/src/features/tekstoversikt/Tekstoversikt.tsx) og [katalog](../../../app/src/features/tekstoversikt/katalog.ts) |
 | Flyter, stegrekkefølge og tekstutvalg | [Flytdefinisjoner](../../../app/src/features/tekstoversikt/flyter.ts) |
@@ -30,7 +31,7 @@ Ikke innfør et i18n-bibliotek for katalog og eksport alene. Avklar språkvalg, 
 2. Søk etter eksisterende tekstnøkler før du legger til nye. Gjenbruk bare når betydning og bruksområde er det samme.
 3. Bruk stabile, semantiske nøkler. Unngå filstier, linjenumre og løpenumre. Behold nøkkelen når bare ordlyden endres.
 4. Flytt hele setninger. Ikke sett sammen oversettelser av setningsfragmenter. Bruk beskrivende plassholdere, for eksempel `{fødselsnummer}`.
-5. Bruk de typede teksthjelperne. Behold lenker og annen formatering som React-elementer gjennom den eksisterende løsningen, ikke HTML-strenger eller `dangerouslySetInnerHTML`.
+5. Bruk de typede teksthjelperne når komponenten tegnes, ikke på modulnivå. Ellers følger ikke teksten språkvalget. Behold lenker og annen formatering som React-elementer gjennom den eksisterende løsningen, ikke HTML-strenger eller `dangerouslySetInnerHTML`.
 6. Gi oversetteren kontekst om feltet, situasjonen og plassholderne i [kontekstfilen](../../../app/src/sprak/kontekst.json). Ikke utled kontekst fra filnavn alene.
 7. Bevar appens ordlyd og oppførsel ved ren uttrekking. Språkvask og nye tekster krever et eget, avklart omfang.
 

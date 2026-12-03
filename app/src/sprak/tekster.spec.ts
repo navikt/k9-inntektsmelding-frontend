@@ -1,8 +1,17 @@
 import { createElement, Fragment } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { settSpråk } from "./sprak";
 import { rikTekst, tekst } from "./tekster";
+
+vi.mock("./nn.json", () => ({
+  default: { "validering.beløp.minimum": "Beløpet må vere {min} eller høgare" },
+}));
+
+afterEach(() => {
+  settSpråk("nb");
+});
 
 describe("tekstformatering", () => {
   it("setter inn verdier uten å tolke dollartegn som erstatningsmønstre", () => {
@@ -57,5 +66,20 @@ describe("tekstformatering", () => {
     expect(() =>
       rikTekst("dineOpplysninger.hei", { fornavn: () => "feil" }),
     ).toThrow("er et tekstelement");
+  });
+
+  it("bruker nynorsk når brukeren har valgt det, og bokmål der oversettelsen mangler", () => {
+    settSpråk("nn");
+    expect(tekst("validering.beløp.minimum", { min: 1 })).toBe(
+      "Beløpet må vere 1 eller høgare",
+    );
+    expect(tekst("validering.beløp.maksimum", { max: 2 })).toBe(
+      "Beløpet må være 2 eller lavere",
+    );
+
+    settSpråk("nb");
+    expect(tekst("validering.beløp.minimum", { min: 1 })).toBe(
+      "Beløpet må være 1 eller høyere",
+    );
   });
 });

@@ -219,11 +219,16 @@ export const feilmeldingSchema = z.object({
 
 export const organisasjonsnummerSchema = z
   .string()
-  .regex(/^\d+$/, tekst("validering.organisasjon.maVaereTall"))
-  .refine((val) => {
-    const num = Number(val);
-    return num >= 100_000_000 && num <= 999_999_999;
-  }, tekst("validering.organisasjon.ugyldigOrganisasjonsnummer"));
+  .regex(/^\d+$/, { error: () => tekst("validering.organisasjon.maVaereTall") })
+  .refine(
+    (val) => {
+      const num = Number(val);
+      return num >= 100_000_000 && num <= 999_999_999;
+    },
+    {
+      error: () => tekst("validering.organisasjon.ugyldigOrganisasjonsnummer"),
+    },
+  );
 
 export const OpplysningerRequestSchema = z.object({
   fødselsnummer: z.string(),

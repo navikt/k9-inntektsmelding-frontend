@@ -12,7 +12,7 @@ import {
 import { Link } from "@tanstack/react-router";
 
 import { useSkjemaState } from "~/features/refusjon-omsorgspenger/SkjemaStateContext";
-import { endringsårsak } from "~/features/shared/skjema-moduler/Inntekt";
+import { hentEndringsårsaker } from "~/features/shared/skjema-moduler/Inntekt";
 import { rikTekst, tekst } from "~/sprak/tekster";
 import { formatDatoKort, formatKroner } from "~/utils";
 
@@ -59,7 +59,7 @@ export const OppsummeringMånedslønn = ({
                 <div key={årsak.årsak}>
                   {årsak.fom && årsak.tom
                     ? rikTekst("oppsummering.inntekt.årsakMedPeriode", {
-                        årsak: endringsårsak.find(
+                        årsak: hentEndringsårsaker().find(
                           (a) => a.value === årsak.årsak,
                         )?.label,
                         fraDato: formatDatoKort(new Date(årsak.fom)),
@@ -67,13 +67,14 @@ export const OppsummeringMånedslønn = ({
                       })
                     : årsak.fom
                       ? rikTekst("oppsummering.inntekt.årsakMedStartdato", {
-                          årsak: endringsårsak.find(
+                          årsak: hentEndringsårsaker().find(
                             (a) => a.value === årsak.årsak,
                           )?.label,
                           fraDato: formatDatoKort(new Date(årsak.fom)),
                         })
-                      : endringsårsak.find((a) => a.value === årsak.årsak)
-                          ?.label}
+                      : hentEndringsårsaker().find(
+                          (a) => a.value === årsak.årsak,
+                        )?.label}
                 </div>
               ))}
               <ErrorMessage

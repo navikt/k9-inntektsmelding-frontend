@@ -616,7 +616,7 @@
   "tekstoversikt.steg.innsendt": "Vis innsendt",
   "tekstoversikt.tabellForSteg": "Bokmålstekster og nynorskoversettelser – {steg}",
   "tekstoversikt.antall": "Viser {antallViste} av {antallTotalt} tekster.",
-  "tekstoversikt.avgrensning": "Tekster fra Aksel, dekoratøren og backend er ikke en del av katalogen. Appen viser fortsatt bokmål.",
+  "tekstoversikt.avgrensning": "Tekster fra Aksel, dekoratøren og backend er ikke en del av katalogen.",
   "tekstoversikt.bokmal": "Bokmål",
   "tekstoversikt.ingenTreff": "Ingen tekster passer med søket. Endre søket eller velg en annen flyt.",
   "tekstoversikt.introduksjon": "Finn bokmålstekster og last ned en fil som kan fylles ut med nynorskoversettelser.",

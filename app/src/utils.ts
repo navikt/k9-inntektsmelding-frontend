@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { hentIntlSpråk } from "~/sprak/sprak";
 import { tekst } from "~/sprak/tekster";
 import type { OpplysningerDto } from "~/types/api-schemas.ts";
 
@@ -86,7 +87,7 @@ export function formatKroner(kroner: number | string | undefined) {
 }
 
 export function formatDatoLang(dato: Date) {
-  return new Intl.DateTimeFormat("nb-no", {
+  return new Intl.DateTimeFormat(hentIntlSpråk(), {
     weekday: "long",
     year: "numeric",
     month: "long",
@@ -154,13 +155,13 @@ export function formatStønadsnavn({
   ytelsesnavn,
   form,
 }: FormatStønadsnavnArgs) {
-  const navn = STØNADSNavN[ytelsesnavn];
+  const navn = hentStønadsnavn()[ytelsesnavn];
   if (!navn) {
     return ytelsesnavn;
   }
   return navn[form];
 }
-const STØNADSNavN = {
+const hentStønadsnavn = () => ({
   PLEIEPENGER_SYKT_BARN: {
     ubestemt: tekst("ytelser.pleiepenger"),
     bestemt: tekst("ytelser.pleiepengene"),
@@ -177,7 +178,7 @@ const STØNADSNavN = {
     ubestemt: tekst("ytelser.omsorgspenger"),
     bestemt: tekst("ytelser.omsorgspengene"),
   },
-};
+});
 
 export const beløpSchema = z.union([z.string(), z.number()]);
 
@@ -226,7 +227,7 @@ export function finnSenesteInntektsmelding<
 }
 
 export function formatOppramsing(strenger: string[]) {
-  const formatterer = new Intl.ListFormat("no", {
+  const formatterer = new Intl.ListFormat(hentIntlSpråk(), {
     style: "long",
     type: "conjunction",
   });

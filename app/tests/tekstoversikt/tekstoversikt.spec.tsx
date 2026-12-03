@@ -39,7 +39,10 @@ test("finner tekster og laster ned hele katalogen eller et filtrert utvalg", asy
   const tabell = page.getByRole("table");
   await expect(tabell.getByRole("row")).toHaveCount(2);
   await expect(
-    tabell.getByRole("cell", { name: "Ikke oversatt", exact: true }),
+    tabell.getByRole("cell", {
+      name: "Namnet kan ikkje vere lengre enn 100 teikn",
+      exact: true,
+    }),
   ).toBeVisible();
 
   const utvalgNedlasting = page.waitForEvent("download");

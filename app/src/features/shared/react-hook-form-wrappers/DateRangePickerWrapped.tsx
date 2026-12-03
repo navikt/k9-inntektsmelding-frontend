@@ -9,7 +9,7 @@ import { RegisterOptions, useController } from "react-hook-form";
 
 import { rikTekst, tekst as hentTekst } from "~/sprak/tekster";
 import { formatIsoDatostempel } from "~/utils";
-import { UGYLDIG_DATO_FEILMELDING } from "~/validators";
+import { ugyldigDatoFeilmelding } from "~/validators";
 
 type DateRangePickerWrappedProps = {
   name: string;
@@ -98,7 +98,7 @@ export const DateRangePickerWrapped = forwardRef<
           <ErrorMessage id={fomFeilId} showIcon>
             {rikTekst("datoperiode.fraOgMedFeil", {
               feilmelding: ugyldigeDatoer.fom
-                ? UGYLDIG_DATO_FEILMELDING
+                ? ugyldigDatoFeilmelding()
                 : fromFieldState.error.message,
             })}
           </ErrorMessage>
@@ -109,7 +109,7 @@ export const DateRangePickerWrapped = forwardRef<
               feilmelding: ugyldigeDatoer.tom
                 ? tomErFørFom
                   ? hentTekst("datoperiode.datoenKanIkkeVaereForFraOg")
-                  : UGYLDIG_DATO_FEILMELDING
+                  : ugyldigDatoFeilmelding()
                 : toFieldState.error.message,
             })}
           </ErrorMessage>

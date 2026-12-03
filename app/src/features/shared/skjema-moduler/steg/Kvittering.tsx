@@ -43,25 +43,27 @@ export const Kvittering = ({
       ytelse: formatYtelsesnavn(opplysninger.ytelse),
     }),
   );
+  const minSideTittel = tekst("kvittering.minSideArbeidsgiver");
+  const kvitteringTittel = tekst("kvittering.kvitteringInntektsmelding");
   useEffect(() => {
     setBreadcrumbs([
       {
-        title: tekst("kvittering.minSideArbeidsgiver"),
+        title: minSideTittel,
         url: "/arbeidsgiver/min-side",
       },
       {
-        title: tekst("kvittering.kvitteringInntektsmelding"),
+        title: kvitteringTittel,
         url: breadcrumbUrl,
       },
     ]);
-  }, [breadcrumbUrl]);
+  }, [breadcrumbUrl, minSideTittel, kvitteringTittel]);
 
   const erRefusjon = skalRefunderes !== "NEI";
   const ofteStilteSpørsmål = () => {
     if (erRefusjon && opplysninger.ytelse !== "OMSORGSPENGER") {
-      return ofteStilteSpørsmålRefusjon;
+      return hentOfteStilteSpørsmålRefusjon();
     }
-    return ofteStilteSpørsmålIkkeRefusjon;
+    return hentOfteStilteSpørsmålIkkeRefusjon();
   };
 
   return (
@@ -133,7 +135,7 @@ type OfteStilteSpørsmål = {
   svar: React.ReactNode;
 };
 
-const ofteStilteSpørsmålRefusjon = [
+const hentOfteStilteSpørsmålRefusjon = (): OfteStilteSpørsmål[] => [
   {
     spørsmål: tekst("kvittering.narFarDenAnsatteSvarPaSoknaden"),
     ikon: <ClockIcon />,
@@ -190,9 +192,9 @@ const ofteStilteSpørsmålRefusjon = [
       </VStack>
     ),
   },
-] satisfies OfteStilteSpørsmål[];
+];
 
-const ofteStilteSpørsmålIkkeRefusjon = [
+const hentOfteStilteSpørsmålIkkeRefusjon = (): OfteStilteSpørsmål[] => [
   {
     spørsmål: tekst("kvittering.narFarDenAnsatteSvarPaSoknaden"),
     ikon: <ClockIcon />,
@@ -229,4 +231,4 @@ const ofteStilteSpørsmålIkkeRefusjon = [
       </VStack>
     ),
   },
-] satisfies OfteStilteSpørsmål[];
+];

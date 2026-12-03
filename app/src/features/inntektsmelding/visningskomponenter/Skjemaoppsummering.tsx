@@ -15,8 +15,8 @@ import { Link } from "@tanstack/react-router";
 import { InntektsmeldingSkjemaStateValidAGINyansatt } from "~/features/arbeidsgiverinitiert/nyansatt/frontendSchemas.tsx";
 import { InntektsmeldingSkjemaStateValidAGIUnntattAaregister } from "~/features/arbeidsgiverinitiert/unntattAAregister/frontendSchemas.tsx";
 import { InntektsmeldingSkjemaStateValid } from "~/features/inntektsmelding/frontendSchemas.tsx";
-import { endringsårsak } from "~/features/shared/skjema-moduler/Inntekt.tsx";
-import { REFUSJON_RADIO_VALG } from "~/features/shared/skjema-moduler/UtbetalingOgRefusjon.tsx";
+import { hentEndringsårsaker } from "~/features/shared/skjema-moduler/Inntekt.tsx";
+import { hentRefusjonRadioValg } from "~/features/shared/skjema-moduler/UtbetalingOgRefusjon.tsx";
 import { rikTekst, tekst } from "~/sprak/tekster";
 import type { OpplysningerDto } from "~/types/api-schemas.ts";
 import { EndringAvInntektÅrsakerSchema } from "~/types/api-schemas.ts";
@@ -242,8 +242,9 @@ function InntektOppsummering({
                         <FormSummary.Answer key={[årsak, fom, tom].join("-")}>
                           <FormSummary.Label>
                             {
-                              endringsårsak.find((a) => a.value === årsak)
-                                ?.label
+                              hentEndringsårsaker().find(
+                                (a) => a.value === årsak,
+                              )?.label
                             }
                           </FormSummary.Label>
                           <FormSummary.Value>
@@ -424,7 +425,7 @@ export const UtbetalingOgRefusjonOppsummering = ({
           )}
         </FormSummary.Label>
         <FormSummary.Value>
-          {REFUSJON_RADIO_VALG[skjemaState.skalRefunderes]}
+          {hentRefusjonRadioValg()[skjemaState.skalRefunderes]}
         </FormSummary.Value>
       </FormSummary.Answer>
       {skjemaState.skalRefunderes === "JA_LIK_REFUSJON" && (

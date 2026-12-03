@@ -11,18 +11,20 @@ export const RefusjonOmsorgspengerArbeidsgiverRotLayout = () => {
   const location = useLocation();
   const matches = useMatches();
 
+  const minSideTittel = tekst("omsorgspenger.minSideArbeidsgiver");
+  const søknadTittel = tekst("omsorgspenger.soknadOmRefusjonForOmsorgspenger");
   useEffect(() => {
     setBreadcrumbs([
       {
-        title: tekst("omsorgspenger.minSideArbeidsgiver"),
+        title: minSideTittel,
         url: "/min-side-arbeidsgiver",
       },
       {
-        title: tekst("omsorgspenger.soknadOmRefusjonForOmsorgspenger"),
+        title: søknadTittel,
         url: location.pathname,
       },
     ]);
-  }, [location.pathname]);
+  }, [location.pathname, minSideTittel, søknadTittel]);
 
   const erPåKvitteringssiden = matches.some(
     (match) =>

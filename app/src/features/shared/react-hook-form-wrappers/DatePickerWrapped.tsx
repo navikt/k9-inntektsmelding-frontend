@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useController } from "react-hook-form";
 
 import { formatIsoDatostempel } from "~/utils.ts";
-import { UGYLDIG_DATO_FEILMELDING } from "~/validators";
+import { ugyldigDatoFeilmelding } from "~/validators";
 
 type DatePickerWrappedProps = {
   name: string;
@@ -48,7 +48,7 @@ export function DatePickerWrapped({
         {...datePickerProperties.inputProps}
         error={
           fieldState.error && erUgyldigDato
-            ? UGYLDIG_DATO_FEILMELDING
+            ? ugyldigDatoFeilmelding()
             : fieldState.error?.message
         }
         onBlur={field.onBlur}

@@ -83,7 +83,7 @@ export function Naturalytelser({ opplysninger }: NaturalytelserProps) {
   );
 }
 
-const naturalytelser: Record<Naturalytelsetype, string> = {
+const hentNaturalytelser = (): Record<Naturalytelsetype, string> => ({
   ELEKTRONISK_KOMMUNIKASJON: tekst("naturalytelser.elektroniskKommunikasjon"),
   AKSJER_GRUNNFONDSBEVIS_TIL_UNDERKURS: tekst(
     "naturalytelser.aksjerGrunnfondsbevisTilUnderkurs",
@@ -113,7 +113,7 @@ const naturalytelser: Record<Naturalytelsetype, string> = {
     "naturalytelser.innbetalingUtenlandskPensjonsordning",
   ),
   ANNET: tekst("naturalytelser.annet"),
-};
+});
 
 function MisterNaturalytelser({ opplysninger }: NaturalytelserProps) {
   const { control, register, formState, watch } =
@@ -151,7 +151,7 @@ function MisterNaturalytelser({ opplysninger }: NaturalytelserProps) {
         return (
           errors.length === 0 ||
           tekst("naturalytelser.naturalytelseHarOverlappendePerioder", {
-            naturalytels: naturalytelser[errors[0]],
+            naturalytels: hentNaturalytelser()[errors[0]],
           })
         );
       },
@@ -205,11 +205,13 @@ function MisterNaturalytelser({ opplysninger }: NaturalytelserProps) {
                   <option value="">
                     {tekst("naturalytelser.velgNaturalytelse")}
                   </option>
-                  {Object.entries(naturalytelser).map(([value, label]) => (
-                    <option key={value} value={value}>
-                      {label}
-                    </option>
-                  ))}
+                  {Object.entries(hentNaturalytelser()).map(
+                    ([value, label]) => (
+                      <option key={value} value={value}>
+                        {label}
+                      </option>
+                    ),
+                  )}
                 </Select>
                 <DatePickerWrapped
                   label={tekst("naturalytelser.fraOgMed")}

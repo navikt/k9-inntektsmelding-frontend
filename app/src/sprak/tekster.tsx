@@ -2,8 +2,15 @@ import { Fragment, type ReactNode } from "react";
 
 import { lesTekstmal } from "./mal";
 import bokmål from "./nb.json";
+import nn from "./nn.json";
+import { hentSpråk } from "./sprak";
 
 export type Tekstnøkkel = keyof typeof bokmål;
+
+const nynorsk: Partial<Record<Tekstnøkkel, string>> = nn;
+
+const hentMal = (nøkkel: Tekstnøkkel): string =>
+  (hentSpråk() === "nn" ? nynorsk[nøkkel] : undefined) ?? bokmål[nøkkel];
 type Tekstverdier = Record<string, string | number | null | undefined>;
 type RikeTekstverdier = Record<
   string,
@@ -21,7 +28,7 @@ export const tekst = (
   nøkkel: Tekstnøkkel,
   verdier: Tekstverdier = {},
 ): string =>
-  lesTekstmal(bokmål[nøkkel], nøkkel)
+  lesTekstmal(hentMal(nøkkel), nøkkel)
     .map((del) => {
       if (del.type === "tekst") return del.tekst;
       if (del.type === "verdi") return String(hentVerdi(verdier, del.navn));
@@ -35,7 +42,7 @@ export const rikTekst = (
 ): ReactNode => {
   const rot: ReactNode[] = [];
   const stakk = [rot];
-  const deler = lesTekstmal(bokmål[nøkkel], nøkkel);
+  const deler = lesTekstmal(hentMal(nøkkel), nøkkel);
   for (const [indeks, del] of deler.entries()) {
     const gjeldende = stakk.at(-1)!;
     if (del.type === "tekst") {

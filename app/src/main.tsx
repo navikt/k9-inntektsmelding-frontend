@@ -11,17 +11,21 @@ import { createRoot } from "react-dom/client";
 
 import { IkkeFunnetFeilside } from "./features/shared/error-boundary/IkkeFunnetFeilside";
 import { routeTree } from "./routeTree.gen";
+import { gjørRuteneSpråkbevisste, medSpråk } from "./sprak/ruter";
+import { Språkrot } from "./sprak/Sprakrot";
 
 export const queryClient = new QueryClient();
 
 const router = createRouter({
-  defaultNotFoundComponent: IkkeFunnetFeilside,
+  defaultNotFoundComponent: medSpråk(IkkeFunnetFeilside),
   routeTree,
   basepath: import.meta.env.BASE_URL,
   context: {
     queryClient,
   },
 });
+
+gjørRuteneSpråkbevisste(router);
 
 // Register things for typesafety
 declare module "@tanstack/react-router" {
@@ -41,7 +45,9 @@ createRoot(document.querySelector("#root")!).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
       <ReactQueryDevtools buttonPosition="bottom-left" initialIsOpen={false} />
-      <RouterProvider router={router} />
+      <Språkrot>
+        <RouterProvider router={router} />
+      </Språkrot>
     </QueryClientProvider>
   </React.StrictMode>,
 );

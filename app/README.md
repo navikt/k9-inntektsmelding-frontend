@@ -38,7 +38,7 @@ Endringer i delte språkfiler bygger fortsatt begge nettstedene.
 
 Hovedappen har ingen rute eller lenke til tekstoversikten.
 Tekstverktøyet importerer ikke appens ruter, API-lag eller sporing.
-Appen beholder språkfilen den trenger for å vise bokmål.
+Appen bruker de samme språkfilene til å vise bokmål og nynorsk.
 
 Kjør nettlesertestene med `yarn test:tekstoversikt`. De bygger og tester det
 statiske nettstedet under et URL-prefiks, slik GitHub Pages gjør.
@@ -48,8 +48,8 @@ Tekstnøklene skal beholdes når ordlyden eller filplasseringen endres.
 Bruk navn som beskriver formålet, for eksempel `kontaktperson.navn.påkrevd`.
 [Kontekstbeskrivelsene](src/sprak/kontekst.json) forklarer hvor tekstene
 brukes. Den mest spesifikke beskrivelsen gjelder.
-[Nynorskkatalogen](src/sprak/nn.json) er tom til en person har oversatt
-tekstene. Appen viser fortsatt bokmål.
+[Nynorskkatalogen](src/sprak/nn.json) inneholder et maskinoversatt utkast.
+En som kan nynorsk, må kvalitetssikre tekstene.
 
 Velg flyt for å se flytens egne tekster gruppert etter steg.
 Nøkler som brukes i flere flyter, ligger under «Fellestekster».
@@ -85,7 +85,8 @@ Eksporten inneholder ikke faktiske personopplysninger.
 CSV-felt som kan tolkes som regnearkformler, får en innledende apostrof
 som importen fjerner igjen.
 
-Tekster fra Aksel, dekoratøren og backend må håndteres separat.
+Aksel-komponentene følger valgt språk. Tekster fra dekoratøren og backend
+må håndteres separat.
 
 ### Kontroll og import for utviklere
 
@@ -106,8 +107,22 @@ oversettelser. Kontroller de faglige oversettelsene i vanlig kodegjennomgang.
 Samle hele setninger i katalogen, også når de inneholder lenker eller
 dynamiske verdier. Gi plassholderne beskrivende navn. Bruk `tekst` for
 strenger og `rikTekst` for React-innhold. Ikke legg inn HTML i tekstene.
-Bygget kontrollerer språkfilene automatisk. Importen aktiverer ikke nynorsk
-i appen; språkvalg må legges til når oversettelsene er klare.
+Bygget kontrollerer språkfilene automatisk.
+
+### Språkvalg i appen
+
+Brukeren velger bokmål eller nynorsk i språkvelgeren i dekoratøren.
+Dekoratøren lagrer valget i cookien `decorator-language`, og appen leser
+den ved oppstart. Tekster som mangler på nynorsk, vises på bokmål.
+Et språkbytte tegner siden på nytt uten å nullstille skjemaet. Feilmeldinger
+som allerede vises, får nytt språk ved neste validering.
+
+Hent tekster når komponenten tegnes. Ikke kall `tekst` eller `rikTekst` på
+modulnivå, for da låses teksten til språket ved oppstart. Bruk en funksjon
+for lister og oppslag, som `hentEndringsårsaker()`.
+[Språktilstanden](src/sprak/sprak.ts), [språkroten](src/sprak/Sprakrot.tsx)
+og [ruteoppsettet](src/sprak/ruter.tsx) kobler dekoratøren, Aksel og rutene
+sammen.
 
 [Flytdefinisjonene](src/features/tekstoversikt/flyter.ts) knytter
 tekstdomenene fra kontekstfilen til flyter og steg. Enkelttekster kan

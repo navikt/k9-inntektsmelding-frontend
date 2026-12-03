@@ -33,11 +33,12 @@ import { formatKroner, formatStønadsnavn } from "~/utils.ts";
 
 import { FormattertTallTextField } from "../react-hook-form-wrappers/FormattertTallTextField";
 
-export const REFUSJON_RADIO_VALG = {
-  JA_LIK_REFUSJON: tekst("refusjon.jaLiktBelopIHelePerioden"),
-  JA_VARIERENDE_REFUSJON: tekst("refusjon.jaMenKunDelerAvPeriodenEller"),
-  NEI: tekst("felles.nei"),
-} satisfies Record<InntektOgRefusjonForm["skalRefunderes"], string>;
+export const hentRefusjonRadioValg = () =>
+  ({
+    JA_LIK_REFUSJON: tekst("refusjon.jaLiktBelopIHelePerioden"),
+    JA_VARIERENDE_REFUSJON: tekst("refusjon.jaMenKunDelerAvPeriodenEller"),
+    NEI: tekst("felles.nei"),
+  }) satisfies Record<InntektOgRefusjonForm["skalRefunderes"], string>;
 
 export function UtbetalingOgRefusjon() {
   const opplysninger = useOpplysninger();
@@ -89,13 +90,13 @@ export function UtbetalingOgRefusjon() {
         name={name}
       >
         <Radio value="JA_LIK_REFUSJON" {...radioGroupProps}>
-          {REFUSJON_RADIO_VALG["JA_LIK_REFUSJON"]}
+          {hentRefusjonRadioValg()["JA_LIK_REFUSJON"]}
         </Radio>
         <Radio value="JA_VARIERENDE_REFUSJON" {...radioGroupProps}>
-          {REFUSJON_RADIO_VALG["JA_VARIERENDE_REFUSJON"]}
+          {hentRefusjonRadioValg()["JA_VARIERENDE_REFUSJON"]}
         </Radio>
         <Radio value="NEI" {...radioGroupProps}>
-          {REFUSJON_RADIO_VALG["NEI"]}
+          {hentRefusjonRadioValg()["NEI"]}
         </Radio>
       </RadioGroup>
       {skalRefunderes === "JA_LIK_REFUSJON" ? <LikRefusjon /> : undefined}

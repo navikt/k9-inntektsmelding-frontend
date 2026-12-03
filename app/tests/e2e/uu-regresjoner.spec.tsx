@@ -20,7 +20,7 @@ import {
   mockOpplysninger,
 } from "tests/mocks/shared/utils";
 
-import { UGYLDIG_DATO_FEILMELDING } from "~/validators";
+import { ugyldigDatoFeilmelding } from "~/validators";
 
 test.describe("UU-regresjoner", { tag: "@uu" }, () => {
   test("Tastaturkontrollen beholder elementidentitet når innhold endres", async ({
@@ -439,7 +439,7 @@ test.describe("UU-regresjoner", { tag: "@uu" }, () => {
       .check();
     await page.getByLabel("Første fraværsdag").fill("31.02.2024");
     await page.getByRole("button", { name: "Hent opplysninger" }).click();
-    await expect(page.getByText(UGYLDIG_DATO_FEILMELDING)).toBeVisible();
+    await expect(page.getByText(ugyldigDatoFeilmelding())).toBeVisible();
     await expect(page.getByLabel("Første fraværsdag")).toHaveValue(
       "31.02.2024",
     );
@@ -470,10 +470,10 @@ test.describe("UU-regresjoner", { tag: "@uu" }, () => {
     await page.getByLabel("Til og med").first().fill("abc");
     await page.getByRole("button", { name: "Neste steg" }).click();
     await expect(
-      page.getByText(`Fra og med: ${UGYLDIG_DATO_FEILMELDING}`),
+      page.getByText(`Fra og med: ${ugyldigDatoFeilmelding()}`),
     ).toBeVisible();
     await expect(
-      page.getByText(`Til og med: ${UGYLDIG_DATO_FEILMELDING}`),
+      page.getByText(`Til og med: ${ugyldigDatoFeilmelding()}`),
     ).toBeVisible();
     await sjekkUniversellUtforming(page, "Omsorgsdager");
   });
