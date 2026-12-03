@@ -14,12 +14,14 @@ import { getRouteApi, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Controller } from "react-hook-form";
 
+import { AlleFeltMåFyllesUt } from "~/features/shared/components/AlleFeltMåFyllesUt";
 import { Informasjonsseksjon } from "~/features/shared/Informasjonsseksjon.tsx";
+import { tekst } from "~/sprak/tekster";
 import { formatFodselsnummer } from "~/utils.ts";
 
 import { HjelpetekstAlert } from "../../shared/Hjelpetekst.tsx";
 import { useDocumentTitle } from "../../shared/hooks/useDocumentTitle.tsx";
-import { useScrollToTopOnMount } from "../../shared/hooks/useScrollToTopOnMount.tsx";
+import { useStartPåNyttSteg } from "../../shared/hooks/useStartPåNyttSteg.tsx";
 import { hentArbeidstakerOptions } from "../api/queries.ts";
 import { useSkjemaState } from "../SkjemaStateContext";
 import { OmsorgspengerFremgangsindikator } from "../visningskomponenter/OmsorgspengerFremgangsindikator.tsx";
@@ -28,9 +30,9 @@ import { ArbeidsgiverUnntattSeksjon } from "./ArbeidsgiverUnntattSeksjon.tsx";
 import { NavnVisning } from "./NavnVisning.tsx";
 
 export const RefusjonOmsorgspengerArbeidsgiverSteg2 = () => {
-  useScrollToTopOnMount();
+  useStartPåNyttSteg();
   useDocumentTitle(
-    "Ansatt og arbeidsgiver – søknad om refusjon av omsorgspenger for arbeidsgiver",
+    tekst("omsorgspenger.kontakt.ansattOgArbeidsgiverSoknadOmRefusjonAv"),
   );
 
   const navigate = useNavigate();
@@ -90,12 +92,13 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg2 = () => {
 
   return (
     <div className="bg-ax-bg-default rounded-md flex flex-col gap-6">
-      <Heading level="1" size="large">
-        Den ansatte og arbeidsgiver
+      <Heading level="2" size="large">
+        {tekst("omsorgspenger.kontakt.denAnsatteOgArbeidsgiver")}
       </Heading>
       <OmsorgspengerFremgangsindikator aktivtSteg={2} />
       <form className="space-y-4" onSubmit={onSubmit}>
-        <Informasjonsseksjon tittel="Den ansatte">
+        <AlleFeltMåFyllesUt />
+        <Informasjonsseksjon tittel={tekst("omsorgspenger.kontakt.denAnsatte")}>
           <div className="flex gap-4 flex-col ax-md:flex-row">
             <Controller
               control={control}
@@ -104,7 +107,11 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg2 = () => {
                 <TextField
                   className="flex-1"
                   error={formState.errors.ansattesFødselsnummer?.message}
-                  label="Ansattes fødselsnummer (11 siffer)"
+                  label={tekst(
+                    "omsorgspenger.kontakt.ansattesFodselsnummer11Siffer",
+                  )}
+                  name={field.name}
+                  onBlur={field.onBlur}
                   onChange={(e) => {
                     const nyVerdi = e.target.value.replaceAll(/\s/g, "");
                     if (nyVerdi !== field.value) {
@@ -117,13 +124,14 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg2 = () => {
                     }
                     field.onChange(nyVerdi);
                   }}
+                  ref={field.ref}
                   value={formatFodselsnummer(field.value || "")}
                 />
               )}
             />
             {!visUnntattLøype && (
               <div className="flex-1 flex flex-col">
-                <Label>Navn</Label>
+                <Label as="p">{tekst("omsorgspenger.kontakt.navn")}</Label>
                 <NavnVisning />
               </div>
             )}
@@ -138,10 +146,9 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg2 = () => {
             >
               <VStack gap="space-16">
                 <BodyLong>
-                  Vi fant ingen registrerte arbeidsforhold i dine virksomheter
-                  knyttet til denne personen. Sjekk at du har skrevet riktig
-                  fødselsnummer. Hvis arbeidstakeren er unntatt registrering i
-                  Aa-registeret, kan du bekrefte dette nedenfor og fortsette.
+                  {tekst(
+                    "omsorgspenger.kontakt.viFantIngenRegistrerteArbeidsforholdIDine",
+                  )}
                 </BodyLong>
               </VStack>
               <Controller
@@ -150,9 +157,14 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg2 = () => {
                 render={({ field }) => (
                   <Checkbox
                     checked={field.value ?? false}
+                    name={field.name}
+                    onBlur={field.onBlur}
                     onChange={(e) => field.onChange(e.target.checked)}
+                    ref={field.ref}
                   >
-                    Arbeidstakeren er unntatt Aa-registeret
+                    {tekst(
+                      "omsorgspenger.kontakt.arbeidstakerenErUnntattAaRegisteret",
+                    )}
                   </Checkbox>
                 )}
               />
@@ -160,30 +172,38 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg2 = () => {
           )}
         </Informasjonsseksjon>
         {data && data.arbeidsforhold.length > 0 && (
-          <Informasjonsseksjon kilde="Fra Altinn" tittel="Arbeidsgiver">
+          <Informasjonsseksjon
+            kilde={tekst("omsorgspenger.kontakt.fraAltinn")}
+            tittel={tekst("omsorgspenger.kontakt.arbeidsgiver")}
+          >
             <ArbeidsgiverSeksjon fødselsnummer={fødselsnummer} />
           </Informasjonsseksjon>
         )}
         {visUnntattLøype && (
-          <Informasjonsseksjon kilde="Fra Altinn" tittel="Arbeidsgiver">
+          <Informasjonsseksjon
+            kilde={tekst("omsorgspenger.kontakt.fraAltinn")}
+            tittel={tekst("omsorgspenger.kontakt.arbeidsgiver")}
+          >
             <ArbeidsgiverUnntattSeksjon />
           </Informasjonsseksjon>
         )}
         <Informasjonsseksjon
-          kilde="Fra Altinn og Folkeregisteret"
-          tittel="Kontaktinformasjon"
+          kilde={tekst("omsorgspenger.kontakt.fraAltinnOgFolkeregisteret")}
+          tittel={tekst("omsorgspenger.kontakt.kontaktinformasjon")}
         >
           <div className="flex gap-4 flex-col ax-md:flex-row">
             <div className="flex-1">
               <TextField
-                label="Navn"
+                autoComplete="name"
+                label={tekst("omsorgspenger.kontakt.navn")}
                 {...register("kontaktperson.navn")}
                 error={formState.errors.kontaktperson?.navn?.message}
               />
             </div>
             <div className="flex-1">
               <TextField
-                label="Telefonnummer"
+                autoComplete="tel"
+                label={tekst("omsorgspenger.kontakt.telefonnummer")}
                 type="tel"
                 {...register("kontaktperson.telefonnummer")}
                 error={formState.errors.kontaktperson?.telefonnummer?.message}
@@ -191,14 +211,13 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg2 = () => {
             </div>
           </div>
           <HjelpetekstAlert>
-            <Heading level="3" size="xsmall" spacing>
-              Er kontaktinformasjonen riktig?
+            <Heading level="4" size="xsmall" spacing>
+              {tekst("omsorgspenger.kontakt.erKontaktinformasjonenRiktig")}
             </Heading>
             <BodyLong>
-              Hvis vi har spørsmål om refusjonskravet, er det viktig at vi får
-              kontakt med deg. Bruk derfor direktenummeret ditt i stedet for
-              nummeret til sentralbordet. Hvis du vet at du vil være
-              utilgjengelig fremover, kan du endre til en annen kontaktperson.
+              {tekst(
+                "omsorgspenger.kontakt.hvisViHarSporsmalOmRefusjonskravetEr",
+              )}
             </BodyLong>
           </HjelpetekstAlert>
         </Informasjonsseksjon>
@@ -206,19 +225,19 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg2 = () => {
         <div className="flex gap-4">
           <Button
             as={Link}
-            icon={<ArrowLeftIcon />}
+            icon={<ArrowLeftIcon aria-hidden />}
             to={"../1-intro"}
             variant="secondary"
           >
-            Forrige steg
+            {tekst("omsorgspenger.kontakt.forrigeSteg")}
           </Button>
           <Button
-            icon={<ArrowRightIcon />}
+            icon={<ArrowRightIcon aria-hidden />}
             iconPosition="right"
             type="submit"
             variant="primary"
           >
-            Neste steg
+            {tekst("omsorgspenger.kontakt.nesteSteg")}
           </Button>
         </div>
       </form>

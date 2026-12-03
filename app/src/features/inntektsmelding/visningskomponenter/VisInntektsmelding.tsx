@@ -13,7 +13,13 @@ import { useEffect } from "react";
 
 import { hentInntektsmeldingPdfUrl } from "~/api/queries";
 import { useInntektsmeldingSkjema } from "~/features/inntektsmelding/SkjemaStateContext";
-import { finnSenesteInntektsmelding, formatDatoTidKort } from "~/utils.ts";
+import { useDocumentTitle } from "~/features/shared/hooks/useDocumentTitle";
+import { rikTekst, tekst } from "~/sprak/tekster";
+import {
+  finnSenesteInntektsmelding,
+  formatDatoTidKort,
+  formatYtelsesnavn,
+} from "~/utils.ts";
 
 import { Skjemaoppsummering } from "./Skjemaoppsummering";
 
@@ -23,6 +29,11 @@ export const VisInntektsmelding = () => {
   const { opplysninger, eksisterendeInntektsmeldinger } = route.useLoaderData();
   const { id } = route.useParams();
   const { setInntektsmeldingSkjemaState } = useInntektsmeldingSkjema();
+  useDocumentTitle(
+    tekst("inntektsmelding.innsendt.innsendtInntektsmeldingFor", {
+      ytelse: formatYtelsesnavn(opplysninger.ytelse),
+    }),
+  );
 
   const sisteInntektsmelding = finnSenesteInntektsmelding(
     eksisterendeInntektsmeldinger,
@@ -42,13 +53,14 @@ export const VisInntektsmelding = () => {
   const endreKnapp = (
     <Button
       as={Link}
+      aria-label={tekst("inntektsmelding.innsendt.endreInntektsmeldingen")}
       className="w-fit"
       disabled={opplysninger.forespørselStatus === "UTGÅTT"}
-      icon={<PencilIcon />}
+      icon={<PencilIcon aria-hidden />}
       to="../dine-opplysninger"
       variant="secondary"
     >
-      Endre
+      {tekst("inntektsmelding.innsendt.endre")}
     </Button>
   );
 
@@ -57,14 +69,15 @@ export const VisInntektsmelding = () => {
       <VStack className="bg-ax-bg-default px-5 py-6 rounded-md" gap="space-24">
         <HStack gap="space-8" justify="space-between">
           <VStack>
-            <Heading level="1" size="medium">
-              Innsendt inntektsmelding
+            <Heading level="2" size="medium">
+              {tekst("inntektsmelding.innsendt.innsendtInntektsmelding")}
             </Heading>
             <Detail uppercase>
-              sendt inn{" "}
-              {formatDatoTidKort(
-                new Date(sisteInntektsmelding.opprettetTidspunkt),
-              )}
+              {rikTekst("inntektsmelding.innsendt.sendtInn", {
+                tidspunkt: formatDatoTidKort(
+                  new Date(sisteInntektsmelding.opprettetTidspunkt),
+                ),
+              })}
             </Detail>
           </VStack>
           {endreKnapp}
@@ -72,9 +85,9 @@ export const VisInntektsmelding = () => {
         {opplysninger.forespørselStatus === "UTGÅTT" && (
           <Alert className="my-4" variant="warning">
             <BodyShort>
-              Du kan ikke endre inntektsmeldingen når oppgaven den er knyttet
-              til er utgått. Det kan skje når søkeren trekker søknaden sin etter
-              man har sendt inn en inntektsmelding for den søknaden.
+              {tekst(
+                "inntektsmelding.innsendt.duKanIkkeEndreInntektsmeldingenNarOppgaven",
+              )}
             </BodyShort>
           </Alert>
         )}
@@ -86,18 +99,25 @@ export const VisInntektsmelding = () => {
           <HStack gap="space-16">
             {endreKnapp}
 
-            <Button as="a" href="/min-side-arbeidsgiver" variant="tertiary">
-              Lukk
+            <Button
+              aria-label={tekst(
+                "inntektsmelding.innsendt.lukkOgGaTilMinSideArbeidsgiver",
+              )}
+              as="a"
+              href="/min-side-arbeidsgiver"
+              variant="tertiary"
+            >
+              {tekst("inntektsmelding.innsendt.lukk")}
             </Button>
           </HStack>
           <Button
             as="a"
             download={`inntektsmelding-${id}.pdf`}
             href={hentInntektsmeldingPdfUrl(sisteInntektsmelding.id)}
-            icon={<DownloadIcon />}
+            icon={<DownloadIcon aria-hidden />}
             variant="tertiary"
           >
-            Last ned inntektsmeldingen
+            {tekst("inntektsmelding.innsendt.lastNedInntektsmeldingen")}
           </Button>
         </HStack>
       </VStack>

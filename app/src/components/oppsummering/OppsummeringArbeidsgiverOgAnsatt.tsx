@@ -12,6 +12,7 @@ import {
 import { Link } from "@tanstack/react-router";
 
 import { useSkjemaState } from "~/features/refusjon-omsorgspenger/SkjemaStateContext";
+import { rikTekst, tekst } from "~/sprak/tekster";
 import {
   formatFodselsnummer,
   formatTelefonnummer,
@@ -34,32 +35,40 @@ export const OppsummeringArbeidsgiverOgAnsatt = ({
     <FormSummary>
       <FormSummaryHeader>
         <FormSummaryHeading level="3">
-          Arbeidsgiver og den ansatte
+          {tekst("oppsummering.arbeidsgiver.arbeidsgiverOgDenAnsatte")}
         </FormSummaryHeading>
       </FormSummaryHeader>
       <FormSummaryAnswers>
         <FormSummaryAnswer>
-          <FormSummaryAnswer>
-            <FormSummaryLabel>Virksomhetsnavn</FormSummaryLabel>
-            <FormSummaryValue>
-              {getValues("meta.organisasjonsnavn")}
-            </FormSummaryValue>
-          </FormSummaryAnswer>
-          <FormSummaryAnswer>
-            <FormSummaryLabel>Org.nr. for underenhet</FormSummaryLabel>
-            <FormSummaryValue>
-              {getValues("organisasjonsnummer")}
-              <ErrorMessage
-                message={formState.errors?.organisasjonsnummer?.message}
-              />
-            </FormSummaryValue>
-          </FormSummaryAnswer>
+          <FormSummaryLabel>
+            {tekst("oppsummering.arbeidsgiver.virksomhetsnavn")}
+          </FormSummaryLabel>
+          <FormSummaryValue>
+            {getValues("meta.organisasjonsnavn")}
+          </FormSummaryValue>
         </FormSummaryAnswer>
         <FormSummaryAnswer>
-          <FormSummaryLabel>Kontaktperson og innsender</FormSummaryLabel>
+          <FormSummaryLabel>
+            {tekst("oppsummering.arbeidsgiver.orgNrForUnderenhet")}
+          </FormSummaryLabel>
           <FormSummaryValue>
-            {getValues("kontaktperson.navn")} (tlf.{" "}
-            {formatTelefonnummer(getValues("kontaktperson.telefonnummer"))})
+            {getValues("organisasjonsnummer")}
+            <ErrorMessage
+              message={formState.errors?.organisasjonsnummer?.message}
+            />
+          </FormSummaryValue>
+        </FormSummaryAnswer>
+        <FormSummaryAnswer>
+          <FormSummaryLabel>
+            {tekst("oppsummering.arbeidsgiver.kontaktpersonOgInnsender")}
+          </FormSummaryLabel>
+          <FormSummaryValue>
+            {rikTekst("oppsummering.arbeidsgiver.kontaktpersonMedTelefon", {
+              navn: getValues("kontaktperson.navn"),
+              telefonnummer: formatTelefonnummer(
+                getValues("kontaktperson.telefonnummer"),
+              ),
+            })}
             <ErrorMessage
               message={
                 formState.errors.kontaktperson?.message ||
@@ -69,10 +78,22 @@ export const OppsummeringArbeidsgiverOgAnsatt = ({
           </FormSummaryValue>
         </FormSummaryAnswer>
         <FormSummaryAnswer>
-          <FormSummaryLabel>Den ansatte</FormSummaryLabel>
+          <FormSummaryLabel>
+            {tekst("oppsummering.arbeidsgiver.denAnsatte")}
+          </FormSummaryLabel>
           <FormSummaryValue>
-            {navn ? `${navn}, f.nr. ` : "F.nr. "}
-            {formatFodselsnummer(getValues("ansattesFødselsnummer"))}
+            {navn
+              ? tekst("oppsummering.arbeidsgiver.ansattMedNavn", {
+                  navn,
+                  fødselsnummer: formatFodselsnummer(
+                    getValues("ansattesFødselsnummer"),
+                  ),
+                })
+              : tekst("oppsummering.arbeidsgiver.ansattUtenNavn", {
+                  fødselsnummer: formatFodselsnummer(
+                    getValues("ansattesFødselsnummer"),
+                  ),
+                })}
             <ErrorMessage
               message={formState.errors.ansattesFødselsnummer?.message}
             />
@@ -81,7 +102,13 @@ export const OppsummeringArbeidsgiverOgAnsatt = ({
       </FormSummaryAnswers>
       {redigerbar && (
         <FormSummaryFooter>
-          <FormSummaryEditLink as={Link} to="../2-ansatt-og-arbeidsgiver" />
+          <FormSummaryEditLink
+            aria-label={tekst(
+              "oppsummering.arbeidsgiver.endreSvarOmArbeidsgiverOgDenAnsatte",
+            )}
+            as={Link}
+            to="../2-ansatt-og-arbeidsgiver"
+          />
         </FormSummaryFooter>
       )}
     </FormSummary>

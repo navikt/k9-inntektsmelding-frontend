@@ -1,5 +1,6 @@
 import { Alert, BodyShort, Heading } from "@navikt/ds-react";
 
+import { rikTekst, tekst } from "~/sprak/tekster";
 import { Ytelsetype } from "~/types/api-schemas.ts";
 import { formatYtelsesnavn } from "~/utils";
 
@@ -23,14 +24,12 @@ export function PersonOppslagError({
     error.message === "PERSON_IKKE_FUNNET"
   ) {
     return (
-      <Alert variant="error">
+      <Alert role="alert" variant="error">
         <Heading level="3" size="small">
-          Vi finner ingen ansatt registrert hos dere med dette fødselsnummeret
+          {tekst("personoppslag.feil.viFinnerIngenAnsattRegistrertHosDere")}
         </Heading>
         <BodyShort>
-          Sjekk om fødselsnummeret er riktig og at den ansatte er registrert hos
-          dere i Aa-registeret. Den ansatte må være registrert i Aa-registeret
-          for å kunne sende inn inntektsmelding.
+          {tekst("personoppslag.feil.sjekkOmFodselsnummeretErRiktigOgAt")}
         </BodyShort>
       </Alert>
     );
@@ -38,10 +37,11 @@ export function PersonOppslagError({
 
   if (error.message === "SENDT_FOR_TIDLIG") {
     return (
-      <Alert variant="warning">
+      <Alert role="status" variant="warning">
         <BodyShort>
-          Du kan ikke sende inn inntektsmelding mer enn fire uker før personen
-          starter med {formatYtelsesnavn(ytelse)}.
+          {rikTekst("personoppslag.feil.duKanIkkeSendeInnInntektsmeldingMer", {
+            ytelse: formatYtelsesnavn(ytelse),
+          })}
         </BodyShort>
       </Alert>
     );
@@ -50,41 +50,45 @@ export function PersonOppslagError({
   if (error.message === "INGEN_SAK_FUNNET") {
     if (context === "dato_validering") {
       return (
-        <Alert variant="warning">
+        <Alert role="status" variant="warning">
           <BodyShort>
-            Du kan ikke sende inn inntektsmelding for{" "}
-            {formatYtelsesnavn(ytelse)} med denne datoen som første fraværsdag
-            med refusjon.
+            {rikTekst(
+              "personoppslag.feil.duKanIkkeSendeInnInntektsmeldingFor",
+              { ytelse: formatYtelsesnavn(ytelse) },
+            )}
           </BodyShort>
         </Alert>
       );
     }
 
     return (
-      <Alert variant="warning">
+      <Alert role="status" variant="warning">
         <Heading level="3" size="small">
-          Kan ikke opprette inntektsmelding
+          {tekst("personoppslag.feil.kanIkkeOppretteInntektsmelding")}
         </Heading>
         <BodyShort>
-          Du kan ikke sende inn inntektsmelding på {formatYtelsesnavn(ytelse)}{" "}
-          på denne personen.
+          {rikTekst("personoppslag.feil.duKanIkkeSendeInnInntektsmeldingPa", {
+            ytelse: formatYtelsesnavn(ytelse),
+          })}
         </BodyShort>
       </Alert>
     );
   }
 
-  const errorMessage =
+  const errorMessage = tekst(
     context === "dato_validering"
-      ? "Kunne ikke validere første fraværsdag"
-      : "Kunne ikke hente personopplysninger";
+      ? "personoppslag.feil.kunneIkkeValidereForsteFravaersdag"
+      : "personoppslag.feil.kunneIkkeHentePersonopplysninger",
+  );
 
-  const errorDescription =
+  const errorDescription = tekst(
     context === "dato_validering"
-      ? "Det oppsto en feil ved validering av første fraværsdag. Vennligst prøv igjen."
-      : "Det oppsto en feil ved henting av personopplysninger. Vennligst prøv igjen.";
+      ? "personoppslag.feil.detOppstoEnFeilVedValideringAv"
+      : "personoppslag.feil.detOppstoEnFeilVedHentingAv",
+  );
 
   return (
-    <Alert variant="error">
+    <Alert role="alert" variant="error">
       <Heading level="3" size="small">
         {errorMessage}
       </Heading>

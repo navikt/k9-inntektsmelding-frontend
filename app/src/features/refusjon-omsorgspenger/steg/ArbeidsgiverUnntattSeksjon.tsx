@@ -4,6 +4,7 @@ import { useEffect } from "react";
 
 import { hentArbeidsgiversOrganisasjonerOptions } from "~/api/queries.ts";
 import { ComboboxWrapped } from "~/features/shared/react-hook-form-wrappers/ComboboxWrapped";
+import { tekst } from "~/sprak/tekster";
 
 import { useSkjemaState } from "../SkjemaStateContext";
 
@@ -24,13 +25,21 @@ export const ArbeidsgiverUnntattSeksjon = () => {
     }
   }, [enkeltUnntatt?.organisasjonsnavn]);
 
-  if (isLoading) return <Loader title="Henter virksomheter" />;
+  if (isLoading)
+    return (
+      <div role="status">
+        <Loader
+          title={tekst("omsorgspenger.unntattAaRegister.henterVirksomheter")}
+        />
+      </div>
+    );
 
   if (error || data?.organisasjoner.length === 0) {
     return (
       <BodyShort>
-        Vi finner ingen finner ingen organisasjoner knyttet til innlogget
-        bruker.
+        {tekst(
+          "omsorgspenger.unntattAaRegister.viFinnerIngenFinnerIngenOrganisasjonerKnyttet",
+        )}
       </BodyShort>
     );
   }
@@ -44,12 +53,15 @@ export const ArbeidsgiverUnntattSeksjon = () => {
       )
       .map((org) => ({
         value: org.organisasjonsnummer,
-        label: `${org.organisasjonsnavn} (org.nr. ${org.organisasjonsnummer})`,
+        label: tekst("omsorgspenger.unntattAaRegister.orgNr", {
+          organisasjonsnavn: org.organisasjonsnavn,
+          organisasjonsnummer: org.organisasjonsnummer,
+        }),
       }));
 
     return (
       <ComboboxWrapped
-        label="Velg virksomhet"
+        label={tekst("omsorgspenger.unntattAaRegister.velgVirksomhet")}
         name="organisasjonsnummer"
         options={options}
         onOptionSelected={(valgt) => {
@@ -68,11 +80,15 @@ export const ArbeidsgiverUnntattSeksjon = () => {
   return (
     <div className="flex gap-4">
       <div className="flex-1">
-        <Label>Virksomhetsnavn</Label>
+        <Label as="p">
+          {tekst("omsorgspenger.unntattAaRegister.virksomhetsnavn")}
+        </Label>
         <BodyShort>{enkeltUnntatt!.organisasjonsnavn}</BodyShort>
       </div>
       <div className="flex-1">
-        <Label>Org.nr. for underenhet</Label>
+        <Label as="p">
+          {tekst("omsorgspenger.unntattAaRegister.orgNrForUnderenhet")}
+        </Label>
         <input
           type="hidden"
           {...register("organisasjonsnummer")}

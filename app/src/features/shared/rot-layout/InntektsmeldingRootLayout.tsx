@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import { InntektsmeldingSkjemaStateProviderAGIUnntattAaRegister } from "~/features/arbeidsgiverinitiert/unntattAAregister/SkjemaStateContext";
 import { InntektsmeldingSkjemaStateProvider } from "~/features/inntektsmelding/SkjemaStateContext";
 import { RotLayout } from "~/features/shared/rot-layout/RotLayout";
+import { rikTekst, tekst } from "~/sprak/tekster";
 import { formatYtelsesnavn } from "~/utils.ts";
 
 import { InntektsmeldingSkjemaStateProviderAGINyansatt } from "../../arbeidsgiverinitiert/nyansatt/SkjemaStateContext";
@@ -22,18 +23,20 @@ export const InntektsmeldingRootLayoutComponent = (
   props: InntektsmeldingRootLayoutProps,
 ) => {
   const location = useLocation();
+  const minSideTittel = tekst("inntektsmelding.ramme.minSideArbeidsgiver");
+  const inntektsmeldingTittel = tekst("inntektsmelding.ramme.inntektsmelding");
   useEffect(() => {
     setBreadcrumbs([
       {
-        title: "Min side – Arbeidsgiver",
+        title: minSideTittel,
         url: "/min-side-arbeidsgiver",
       },
       {
-        title: "Inntektsmelding",
+        title: inntektsmeldingTittel,
         url: location.pathname,
       },
     ]);
-  }, []);
+  }, [minSideTittel, inntektsmeldingTittel]);
 
   const erPåKvitteringssiden = location.pathname.includes("kvittering");
   const skalViseUndertittel =
@@ -41,14 +44,18 @@ export const InntektsmeldingRootLayoutComponent = (
   return (
     <RotLayout
       background={erPåKvitteringssiden ? "bg-default" : "bg-subtle"}
-      tittel={`Inntektsmelding ${formatYtelsesnavn(props.ytelse)}`}
+      tittel={tekst("inntektsmelding.ramme.tittelMedYtelse", {
+        ytelse: formatYtelsesnavn(props.ytelse),
+      })}
       undertittel={
         skalViseUndertittel && (
           <div className="flex gap-3">
             <span>{props.organisasjonNavn}</span>
             <span aria-hidden="true">|</span>
             <span className="text-nowrap">
-              Org.nr.: {props.organisasjonNummer}
+              {rikTekst("inntektsmelding.ramme.orgNr", {
+                organisasjonNummer: props.organisasjonNummer,
+              })}
             </span>
           </div>
         )
@@ -60,10 +67,10 @@ export const InntektsmeldingRootLayoutComponent = (
           <Button
             as="a"
             href="/min-side-arbeidsgiver"
-            icon={<XMarkIcon />}
+            icon={<XMarkIcon aria-hidden />}
             variant="tertiary"
           >
-            Avbryt
+            {tekst("inntektsmelding.ramme.avbryt")}
           </Button>
         </HStack>
       )}

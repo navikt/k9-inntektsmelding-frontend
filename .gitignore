@@ -23,6 +23,7 @@ lerna-debug.log
 
 # builds
 dist
+dist-tekstoversikt/
 build
 
 # Mac

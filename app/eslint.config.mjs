@@ -41,6 +41,7 @@ export default tseslint.config(
       "src/vite-env.d.ts",
       "src/routeTree.gen.ts",
       "dist/*",
+      "dist-tekstoversikt/**",
       "playwright-report/*",
     ],
   },

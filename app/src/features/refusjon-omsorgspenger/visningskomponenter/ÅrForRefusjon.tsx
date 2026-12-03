@@ -2,6 +2,8 @@ import { Radio, RadioGroup } from "@navikt/ds-react";
 import dayjs from "dayjs";
 import { useEffect } from "react";
 
+import { tekst } from "~/sprak/tekster";
+
 import { useSkjemaState } from "../SkjemaStateContext";
 
 export const førsteApril = dayjs().month(3).date(1);
@@ -34,7 +36,7 @@ export const ÅrForRefusjon = () => {
   return (
     <RadioGroup
       error={formState.errors.årForRefusjon?.message}
-      legend="Hvilket år søker dere refusjon for?"
+      legend={tekst("omsorgspenger.søknadsår.hvilketArSokerDereRefusjonFor")}
       name={årForRefusjonName}
     >
       <Radio value={String(iFjor)} {...årForRefusjonRadioGroupProps}>

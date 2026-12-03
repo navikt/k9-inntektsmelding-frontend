@@ -12,7 +12,13 @@ import { getRouteApi, Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 
 import { hentInntektsmeldingPdfUrl } from "~/api/queries";
-import { finnSenesteInntektsmelding, formatDatoTidKort } from "~/utils.ts";
+import { useDocumentTitle } from "~/features/shared/hooks/useDocumentTitle";
+import { rikTekst, tekst } from "~/sprak/tekster";
+import {
+  finnSenesteInntektsmelding,
+  formatDatoTidKort,
+  formatYtelsesnavn,
+} from "~/utils.ts";
 
 import { Skjemaoppsummering } from "../../inntektsmelding/visningskomponenter/Skjemaoppsummering.tsx";
 import { useInntektsmeldingSkjemaAGIUnntattAaRegister } from "./SkjemaStateContext";
@@ -24,6 +30,11 @@ export const VisInnsendtInntektsmelding = () => {
   const { id } = route.useParams();
   const { setInntektsmeldingSkjemaState } =
     useInntektsmeldingSkjemaAGIUnntattAaRegister();
+  useDocumentTitle(
+    tekst("unntattAaRegister.innsendt.innsendtInntektsmeldingFor", {
+      ytelse: formatYtelsesnavn(opplysninger.ytelse),
+    }),
+  );
 
   const sisteInntektsmelding = finnSenesteInntektsmelding(
     eksisterendeInntektsmeldinger,
@@ -43,13 +54,14 @@ export const VisInnsendtInntektsmelding = () => {
   const endreKnapp = (
     <Button
       as={Link}
+      aria-label={tekst("unntattAaRegister.innsendt.endreInntektsmeldingen")}
       className="w-fit"
       disabled={opplysninger.forespørselStatus === "UTGÅTT"}
-      icon={<PencilIcon />}
+      icon={<PencilIcon aria-hidden />}
       to="../dine-opplysninger"
       variant="secondary"
     >
-      Endre
+      {tekst("unntattAaRegister.innsendt.endre")}
     </Button>
   );
 
@@ -58,14 +70,15 @@ export const VisInnsendtInntektsmelding = () => {
       <VStack className="bg-ax-bg-default px-5 py-6 rounded-md" gap="space-24">
         <HStack gap="space-8" justify="space-between">
           <VStack>
-            <Heading level="1" size="medium">
-              Innsendt inntektsmelding
+            <Heading level="2" size="medium">
+              {tekst("unntattAaRegister.innsendt.innsendtInntektsmelding")}
             </Heading>
             <Detail uppercase>
-              sendt inn{" "}
-              {formatDatoTidKort(
-                new Date(sisteInntektsmelding.opprettetTidspunkt),
-              )}
+              {rikTekst("unntattAaRegister.innsendt.sendtInn", {
+                tidspunkt: formatDatoTidKort(
+                  new Date(sisteInntektsmelding.opprettetTidspunkt),
+                ),
+              })}
             </Detail>
           </VStack>
           {endreKnapp}
@@ -73,9 +86,9 @@ export const VisInnsendtInntektsmelding = () => {
         {opplysninger.forespørselStatus === "UTGÅTT" && (
           <Alert className="my-4" variant="warning">
             <BodyShort>
-              Du kan ikke endre inntektsmeldingen når oppgaven den er knyttet
-              til er utgått. Det kan skje når søkeren trekker søknaden sin etter
-              man har sendt inn en inntektsmelding for den søknaden.
+              {tekst(
+                "unntattAaRegister.innsendt.duKanIkkeEndreInntektsmeldingenNarOppgaven",
+              )}
             </BodyShort>
           </Alert>
         )}
@@ -86,18 +99,25 @@ export const VisInnsendtInntektsmelding = () => {
         <HStack gap="space-16" justify="space-between">
           <HStack gap="space-16">
             {endreKnapp}
-            <Button as="a" href="/min-side-arbeidsgiver" variant="tertiary">
-              Lukk
+            <Button
+              aria-label={tekst(
+                "unntattAaRegister.innsendt.lukkOgGaTilMinSideArbeidsgiver",
+              )}
+              as="a"
+              href="/min-side-arbeidsgiver"
+              variant="tertiary"
+            >
+              {tekst("unntattAaRegister.innsendt.lukk")}
             </Button>
           </HStack>
           <Button
             as="a"
             download={`inntektsmelding-${id}.pdf`}
             href={hentInntektsmeldingPdfUrl(sisteInntektsmelding.id)}
-            icon={<DownloadIcon />}
+            icon={<DownloadIcon aria-hidden />}
             variant="tertiary"
           >
-            Last ned inntektsmeldingen
+            {tekst("unntattAaRegister.innsendt.lastNedInntektsmeldingen")}
           </Button>
         </HStack>
       </VStack>

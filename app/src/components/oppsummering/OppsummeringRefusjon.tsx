@@ -12,6 +12,7 @@ import {
 import { Link } from "@tanstack/react-router";
 
 import { useSkjemaState } from "~/features/refusjon-omsorgspenger/SkjemaStateContext";
+import { tekst } from "~/sprak/tekster";
 
 import { ErrorMessage } from "./ErrorMessage";
 
@@ -24,21 +25,25 @@ export const OppsummeringRefusjon = ({
   return (
     <FormSummary>
       <FormSummaryHeader>
-        <FormSummaryHeading level="3">Om refusjon</FormSummaryHeading>
+        <FormSummaryHeading level="3">
+          {tekst("oppsummering.refusjon.omRefusjon")}
+        </FormSummaryHeading>
       </FormSummaryHeader>
       <FormSummaryAnswers>
         <FormSummaryAnswer>
           <FormSummaryLabel>
-            Utbetaler dere lønn under fraværet, og krever refusjon?
+            {tekst(
+              "oppsummering.refusjon.utbetalerDereLonnUnderFravaeretOgKrever",
+            )}
           </FormSummaryLabel>
           <FormSummaryValue>
-            {getValues("harUtbetaltLønn") ? "Ja" : "Nei"}
+            {tekst(getValues("harUtbetaltLønn") ? "felles.ja" : "felles.nei")}
           </FormSummaryValue>
           <ErrorMessage message={formState.errors.harUtbetaltLønn?.message} />
         </FormSummaryAnswer>
         <FormSummaryAnswer>
           <FormSummaryLabel>
-            Hvilket år søker dere refusjon for?
+            {tekst("oppsummering.refusjon.hvilketArSokerDereRefusjonFor")}
           </FormSummaryLabel>
           <FormSummaryValue>
             {getValues("årForRefusjon")}
@@ -48,7 +53,11 @@ export const OppsummeringRefusjon = ({
       </FormSummaryAnswers>
       {redigerbar && (
         <FormSummaryFooter>
-          <FormSummaryEditLink as={Link} to={"../4-refusjon"} />
+          <FormSummaryEditLink
+            aria-label={tekst("oppsummering.refusjon.endreSvarOmRefusjon")}
+            as={Link}
+            to="../1-intro"
+          />
         </FormSummaryFooter>
       )}
     </FormSummary>

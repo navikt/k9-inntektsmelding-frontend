@@ -7,6 +7,7 @@ import { SERVER_URL } from "~/api/config";
 import { hentOpplysningerData } from "~/api/queries";
 import { RefusjonOmsorgspengerResponseDtoSchema } from "~/features/refusjon-omsorgspenger/api/mutations";
 import { VisInnsendtRefusjonskrav } from "~/features/refusjon-omsorgspenger/visningskomponenter/VisInnsendtRefusjonskrav.tsx";
+import { tekst } from "~/sprak/tekster";
 import { logDev } from "~/utils";
 
 enum FEILKODER {
@@ -51,7 +52,9 @@ export const Route = createFileRoute(
   pendingComponent: () => (
     <div className="my-6 flex flex-col items-center gap-4">
       <Loader className="mx-auto" size="2xlarge" />
-      <BodyShort className="text-center">Henter opplysninger…</BodyShort>
+      <BodyShort className="text-center">
+        {tekst("omsorgspenger.lasting.henterOpplysninger")}
+      </BodyShort>
     </div>
   ),
   loader: async ({ params }) => {

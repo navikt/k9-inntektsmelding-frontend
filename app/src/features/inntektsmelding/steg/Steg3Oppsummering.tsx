@@ -9,6 +9,7 @@ import { SendInntektsmeldingRequestDto } from "~/features/inntektsmelding/api-sc
 import { useInntektsmeldingSkjema } from "~/features/inntektsmelding/SkjemaStateContext";
 import { useDocumentTitle } from "~/features/shared/hooks/useDocumentTitle";
 import { Fremgangsindikator } from "~/features/shared/skjema-moduler/Fremgangsindikator";
+import { tekst } from "~/sprak/tekster";
 import type { OpplysningerDto } from "~/types/api-schemas.ts";
 import {
   finnSenesteInntektsmelding,
@@ -17,17 +18,19 @@ import {
 } from "~/utils";
 
 import { useOpplysninger } from "../../shared/hooks/useOpplysninger";
-import { useScrollToTopOnMount } from "../../shared/hooks/useScrollToTopOnMount";
+import { useStartPåNyttSteg } from "../../shared/hooks/useStartPåNyttSteg";
 import { InntektsmeldingSkjemaStateValid } from "../frontendSchemas";
 import { Skjemaoppsummering } from "../visningskomponenter/Skjemaoppsummering";
 
 const route = getRouteApi("/$id");
 
 export const Steg3Oppsummering = () => {
-  useScrollToTopOnMount();
+  useStartPåNyttSteg();
   const opplysninger = useOpplysninger();
   useDocumentTitle(
-    `Oppsummering – inntektsmelding for ${formatYtelsesnavn(opplysninger.ytelse)}`,
+    tekst("inntektsmelding.oppsummering.oppsummeringInntektsmeldingFor", {
+      ytelse: formatYtelsesnavn(opplysninger.ytelse),
+    }),
   );
   const { id } = route.useParams();
 
@@ -44,8 +47,9 @@ export const Steg3Oppsummering = () => {
       <Alert className="mt-4 mx-4 ax-md:mx-0" variant="error">
         <Stack gap="space-16">
           <BodyLong>
-            Noe gikk galt med utfyllingen av inntektsmeldingen din. Du må
-            dessverre begynne på nytt.
+            {tekst(
+              "inntektsmelding.oppsummering.noeGikkGaltMedUtfyllingenAvInntektsmeldingen",
+            )}
           </BodyLong>
           <Button
             data-color="neutral"
@@ -54,7 +58,7 @@ export const Steg3Oppsummering = () => {
             to={`/${id}`}
             variant="secondary"
           >
-            Start på nytt
+            {tekst("inntektsmelding.oppsummering.startPaNytt")}
           </Button>
         </Stack>
       </Alert>
@@ -65,7 +69,7 @@ export const Steg3Oppsummering = () => {
     <section>
       <div className="bg-ax-bg-default mt-4 px-5 py-6 rounded-md flex flex-col gap-6">
         <Heading level="2" size="large">
-          Oppsummering
+          {tekst("inntektsmelding.oppsummering.oppsummering")}
         </Heading>
         <Fremgangsindikator aktivtSteg={3} />
         <Skjemaoppsummering
@@ -93,7 +97,7 @@ function SendInnInntektsmelding({ opplysninger }: SendInnInntektsmeldingProps) {
     mutationFn: async (skjemaState: InntektsmeldingSkjemaStateValid) => {
       if (opplysninger.forespørselStatus === "UTGÅTT") {
         throw new Error(
-          "Du kan ikke sende inn en ny inntektsmelding når oppgaven den er knyttet til er utgått.",
+          tekst("inntektsmelding.oppsummering.duKanIkkeSendeInnEnNy"),
         );
       }
       const inntektsmeldingRequest = lagSendInntektsmeldingRequest(
@@ -113,7 +117,9 @@ function SendInnInntektsmelding({ opplysninger }: SendInnInntektsmeldingProps) {
         );
         if (isEqual(inntektsmeldingRequest, eksisterendeInntektsmelding)) {
           throw new Error(
-            "Du har ikke gjort noen endringer fra forrige innsendte inntektsmelding.",
+            tekst(
+              "inntektsmelding.oppsummering.duHarIkkeGjortNoenEndringerFra",
+            ),
           );
         }
       }
@@ -135,24 +141,28 @@ function SendInnInntektsmelding({ opplysninger }: SendInnInntektsmeldingProps) {
 
   return (
     <>
-      {error ? <Alert variant="error">{error.message}</Alert> : undefined}
+      {error ? (
+        <Alert role="alert" variant="error">
+          {error.message}
+        </Alert>
+      ) : undefined}
       <div className="flex gap-4 justify-center">
         <Button
           as={Link}
-          icon={<ArrowLeftIcon />}
+          icon={<ArrowLeftIcon aria-hidden />}
           to="../inntekt-og-refusjon"
           variant="secondary"
         >
-          Forrige steg
+          {tekst("inntektsmelding.oppsummering.forrigeSteg")}
         </Button>
         <Button
-          icon={<PaperplaneIcon />}
+          icon={<PaperplaneIcon aria-hidden />}
           iconPosition="right"
           loading={isPending}
           onClick={() => mutate(gyldigInntektsmeldingSkjemaState)}
           variant="primary"
         >
-          Send inn
+          {tekst("inntektsmelding.oppsummering.sendInn")}
         </Button>
       </div>
     </>

@@ -8,6 +8,7 @@ import {
   Alert,
   BodyLong,
   Button,
+  Fieldset,
   Heading,
   HGrid,
   HStack,
@@ -27,23 +28,24 @@ import { HjelpetekstReadMore } from "~/features/shared/Hjelpetekst";
 import { useOpplysninger } from "~/features/shared/hooks/useOpplysninger";
 import { DatePickerWrapped } from "~/features/shared/react-hook-form-wrappers/DatePickerWrapped";
 import type { InntektOgRefusjonForm } from "~/features/shared/skjema-moduler/steg/InntektOgRefusjon/InntektOgRefusjon.tsx";
+import { rikTekst, tekst } from "~/sprak/tekster";
 import { formatKroner, formatStønadsnavn } from "~/utils.ts";
 
 import { FormattertTallTextField } from "../react-hook-form-wrappers/FormattertTallTextField";
 
-export const REFUSJON_RADIO_VALG = {
-  JA_LIK_REFUSJON: "Ja, likt beløp i hele perioden",
-  JA_VARIERENDE_REFUSJON:
-    "Ja, men kun deler av perioden eller varierende beløp",
-  NEI: "Nei",
-} satisfies Record<InntektOgRefusjonForm["skalRefunderes"], string>;
+export const hentRefusjonRadioValg = () =>
+  ({
+    JA_LIK_REFUSJON: tekst("refusjon.jaLiktBelopIHelePerioden"),
+    JA_VARIERENDE_REFUSJON: tekst("refusjon.jaMenKunDelerAvPeriodenEller"),
+    NEI: tekst("felles.nei"),
+  }) satisfies Record<InntektOgRefusjonForm["skalRefunderes"], string>;
 
 export function UtbetalingOgRefusjon() {
   const opplysninger = useOpplysninger();
   const { register, formState, watch, setValue } =
     useFormContext<InntektOgRefusjonForm>();
   const { name, ...radioGroupProps } = register("skalRefunderes", {
-    required: "Du må svare på dette spørsmålet",
+    required: tekst("refusjon.duMaSvarePaDetteSporsmalet"),
   });
   const korrigertInntekt = watch("korrigertInntekt");
   const inntekt = watch("inntekt");
@@ -60,47 +62,41 @@ export function UtbetalingOgRefusjon() {
   return (
     <VStack gap="space-16">
       <hr />
-      <Heading id="refusjon" level="4" size="medium">
-        Utbetaling og refusjon
+      <Heading id="refusjon" level="3" size="medium">
+        {tekst("refusjon.utbetalingOgRefusjon")}
       </Heading>
-      <HjelpetekstReadMore header="Hva vil det si å ha refusjon?">
+      <HjelpetekstReadMore header={tekst("refusjon.hvaVilDetSiAHaRefusjon")}>
         <Stack gap="space-8">
           <BodyLong>
-            Refusjon er når arbeidsgiver utbetaler lønn som vanlig til den
-            ansatte, og får tilbakebetalt{" "}
-            {formatStønadsnavn({
-              ytelsesnavn: opplysninger.ytelse,
-              form: "ubestemt",
-            })}{" "}
-            direkte fra Nav. Dette kalles ofte å forskuttere lønn, som man
-            krever refundert fra Nav. Vi utbetaler da{" "}
-            {formatStønadsnavn({
-              ytelsesnavn: opplysninger.ytelse,
-              form: "bestemt",
-            })}{" "}
-            til det kontonummeret som arbeidsgiver har registrert i Altinn.
+            {rikTekst("refusjon.refusjonErNarArbeidsgiverUtbetalerLonnSom", {
+              stønadsnavnUbestemt: formatStønadsnavn({
+                ytelsesnavn: opplysninger.ytelse,
+                form: "ubestemt",
+              }),
+              stønadsnavnBestemt: formatStønadsnavn({
+                ytelsesnavn: opplysninger.ytelse,
+                form: "bestemt",
+              }),
+            })}
           </BodyLong>
           <BodyLong>
-            Noen arbeidsgivere er forpliktet til å forskuttere ut fra
-            tariffavtaler, mens andre arbeidsgivere velger selv om de ønsker en
-            slik ordning. Hvis dere velger å forskuttere lønn, er det viktig at
-            dere har en god dialog med arbeidstakeren om utfallet av søknaden.
+            {tekst("refusjon.noenArbeidsgivereErForpliktetTilAForskuttere")}
           </BodyLong>
         </Stack>
       </HjelpetekstReadMore>
       <RadioGroup
         error={formState.errors.skalRefunderes?.message}
-        legend="Betaler dere lønn under fraværet og krever refusjon?"
+        legend={tekst("refusjon.betalerDereLonnUnderFravaeretOgKrever")}
         name={name}
       >
         <Radio value="JA_LIK_REFUSJON" {...radioGroupProps}>
-          {REFUSJON_RADIO_VALG["JA_LIK_REFUSJON"]}
+          {hentRefusjonRadioValg()["JA_LIK_REFUSJON"]}
         </Radio>
         <Radio value="JA_VARIERENDE_REFUSJON" {...radioGroupProps}>
-          {REFUSJON_RADIO_VALG["JA_VARIERENDE_REFUSJON"]}
+          {hentRefusjonRadioValg()["JA_VARIERENDE_REFUSJON"]}
         </Radio>
         <Radio value="NEI" {...radioGroupProps}>
-          {REFUSJON_RADIO_VALG["NEI"]}
+          {hentRefusjonRadioValg()["NEI"]}
         </Radio>
       </RadioGroup>
       {skalRefunderes === "JA_LIK_REFUSJON" ? <LikRefusjon /> : undefined}
@@ -109,12 +105,11 @@ export function UtbetalingOgRefusjon() {
       ) : undefined}
       {skalRefunderes === "NEI" &&
         opplysninger.forespørselType === "ARBEIDSGIVERINITIERT_NYANSATT" && (
-          <Alert variant="warning">
-            <Heading level="2" size="small">
-              Inntektsmelding kan ikke sendes inn
+          <Alert role="status" variant="warning">
+            <Heading level="4" size="small">
+              {tekst("refusjon.inntektsmeldingKanIkkeSendesInn")}
             </Heading>
-            Det er ikke nødvendig å sende inn inntektsmelding dersom du ikke
-            krever refusjon for den nyansatte.
+            {tekst("refusjon.detErIkkeNodvendigASendeInn")}
           </Alert>
         )}
     </VStack>
@@ -133,9 +128,8 @@ function Over6GAlert() {
 
   if (erRefusjonOver6G) {
     return (
-      <Alert variant="info">
-        Nav utbetaler opptil 6G av årslønnen. Du skal likevel føre opp den
-        lønnen dere utbetaler til den ansatte i sin helhet.
+      <Alert role="status" variant="info">
+        {tekst("refusjon.navUtbetalerOpptil6gAvArslonnenDu")}
       </Alert>
     );
   }
@@ -158,12 +152,13 @@ function LikRefusjon() {
             <HStack gap="space-16">
               <FormattertTallTextField
                 autoFocus
-                label="Refusjonsbeløp per måned"
+                label={tekst("refusjon.refusjonsbelopPerManed")}
                 min={0}
                 name="refusjon.0.beløp"
+                required
               />
               <Button
-                aria-label="Tilbakestill refusjonsbeløp"
+                aria-label={tekst("refusjon.tilbakestillRefusjonsbelop")}
                 className="mt-8"
                 icon={<ArrowUndoIcon aria-hidden />}
                 onClick={() => {
@@ -177,20 +172,20 @@ function LikRefusjon() {
                 }}
                 variant="tertiary"
               >
-                Tilbakestill
+                {tekst("refusjon.tilbakestill")}
               </Button>
             </HStack>
             <Over6GAlert />
           </Stack>
         ) : (
           <>
-            <Label>Refusjonsbeløp per måned</Label>
+            <Label as="p">{tekst("refusjon.refusjonsbelopPerManed")}</Label>
             <BodyLong className="mb-2" size="medium">
               {formatKroner(refusjonsbeløpPerMåned)}
             </BodyLong>
             <Button
               className="w-fit"
-              icon={<PencilIcon />}
+              icon={<PencilIcon aria-hidden />}
               iconPosition="left"
               onClick={() => {
                 setSkalEndreBeløp(true);
@@ -198,7 +193,7 @@ function LikRefusjon() {
               size="medium"
               variant="secondary"
             >
-              Endre refusjonsbeløp
+              {tekst("refusjon.endreRefusjonsbelop")}
             </Button>
           </>
         )}
@@ -217,23 +212,18 @@ function VarierendeRefusjon() {
   return (
     <>
       <VStack data-testid="varierende-refusjon">
-        <Heading className="mb-4" level="2" size="small">
-          Refusjonsbeløp dere krever per periode
+        <Heading className="mb-4" level="4" size="small">
+          {tekst("refusjon.refusjonsbelopDereKreverPerPeriode")}
         </Heading>
-        <Alert className="mb-4" variant="info">
+        <Alert role="status" className="mb-4" variant="info">
           <Stack gap="space-8">
             {visInfoOmEndringAvFørsteFraværsdagMedRefusjon && (
               <BodyLong>
-                Skal du endre første fraværsdag med refusjon fremover i tid,
-                skriver du 0,- i refusjonsbeløp i perioder uten refusjon. Trykk
-                på «Legg til ny periode» for å legge til ny dato dere ønsker
-                refusjon fra, og skriv inn refusjonsbeløpet.
+                {tekst("refusjon.skalDuEndreForsteFravaersdagMedRefusjon")}
               </BodyLong>
             )}
             <BodyLong>
-              Hvis dere skal slutte å forskuttere lønn i perioden, skriver du
-              0,- i refusjonsbeløp fra den datoen dere ikke lengre forskutterer
-              lønn.
+              {tekst("refusjon.hvisDereSkalSlutteAForskuttereLonn")}
             </BodyLong>
           </Stack>
         </Alert>
@@ -242,23 +232,18 @@ function VarierendeRefusjon() {
       </VStack>
       <VStack gap="space-8">
         <DelvisFraværHjelpetekst />
-        <HjelpetekstReadMore header="Hvilke endringer må du informere Nav om?">
+        <HjelpetekstReadMore
+          header={tekst("refusjon.hvilkeEndringerMaDuInformereNavOm")}
+        >
           <Stack gap="space-8">
             <BodyLong>
-              Her skal du registrere endringer som påvirker refusjonen fra Nav.
-              Dette kan være på grunn av endret stillingsprosent som gjør at
-              lønnen dere forskutterer endrer seg i perioden.
+              {tekst("refusjon.herSkalDuRegistrereEndringerSomPavirker")}
             </BodyLong>
             <BodyLong>
-              Hvis dere skal slutte å forskuttere lønn i perioden, registrerer
-              du det som en endring her. Dette kan være fordi arbeidsforholdet
-              opphører, eller fordi dere kun forskutterer en begrenset periode.
-              Du skriver da 0,- i refusjon fra den datoen dere ikke lengre
-              forskutterer lønn.
+              {tekst("refusjon.veiledningAvslutteForskuttering")}
             </BodyLong>
             <BodyLong>
-              Du trenger ikke å informere om endringer fordi den ansatte jobber
-              mer eller mindre i en periode.
+              {tekst("refusjon.duTrengerIkkeAInformereOmEndringer")}
             </BodyLong>
           </Stack>
         </HjelpetekstReadMore>
@@ -284,66 +269,72 @@ function Refusjonsperioder() {
   return (
     <VStack className="py-4" gap={{ xs: "space-20", md: "space-12" }}>
       {fields.map((field, index) => (
-        <HGrid
-          className="px-4 border-l-4 border-ax-bg-neutral-soft"
-          columns={{ xs: "1fr", md: "min-content 1fr 1fr" }}
-          gap="space-24"
+        <Fieldset
           key={field.id}
+          legend={tekst("refusjon.refusjonsperiode", { nummer: index + 1 })}
+          hideLegend
         >
-          <DatePickerWrapped
-            label="Fra og med"
-            name={`refusjon.${index}.fom` as const}
-            readOnly={index === 0}
-            rules={{
-              required: "Må oppgis",
-              validate: (date: string) => {
-                if (index === 0) {
-                  return true;
-                }
-                if (!tidligsteDato) {
-                  return "Fant ikke starttidspunkt";
-                }
-                return (
-                  isAfter(date, tidligsteDato) || "Kan ikke være før startdato"
-                );
-              },
-            }}
-          />
-          <div>
-            <FormattertTallTextField
-              inputMode="numeric"
-              label="Refusjonsbeløp per måned"
-              min={0}
-              name={`refusjon.${index}.beløp` as const}
-              required
-              size="medium"
+          <HGrid
+            className="px-4 border-l-4 border-ax-bg-neutral-soft"
+            columns={{ xs: "1fr", md: "min-content 1fr 1fr" }}
+            gap="space-24"
+          >
+            <DatePickerWrapped
+              label={tekst("refusjon.fraOgMed")}
+              name={`refusjon.${index}.fom` as const}
+              readOnly={index === 0}
+              rules={{
+                required: tekst("refusjon.duMaOppgiFraOgMedDato"),
+                validate: (date: string) => {
+                  if (index === 0) {
+                    return true;
+                  }
+                  if (!tidligsteDato) {
+                    return tekst("refusjon.fantIkkeStarttidspunkt");
+                  }
+                  return (
+                    isAfter(date, tidligsteDato) ||
+                    tekst("refusjon.kanIkkeVaereForStartdato")
+                  );
+                },
+              }}
             />
-          </div>
-          {index >= 2 && (
-            <div className="flex items-end">
-              <Button
-                aria-label="Fjern refusjonsendring"
-                icon={<TrashIcon />}
-                onClick={() => remove(index)}
-                type="button"
-                variant="tertiary"
-              >
-                Slett
-              </Button>
+            <div>
+              <FormattertTallTextField
+                inputMode="numeric"
+                label={tekst("refusjon.refusjonsbelopPerManed")}
+                min={0}
+                name={`refusjon.${index}.beløp` as const}
+                required
+                size="medium"
+              />
             </div>
-          )}
-        </HGrid>
+            {index >= 2 && (
+              <div className="flex items-end">
+                <Button
+                  aria-label={tekst("refusjon.slettRefusjonsperiode")}
+                  icon={<TrashIcon aria-hidden />}
+                  onClick={() => remove(index)}
+                  type="button"
+                  variant="tertiary"
+                >
+                  {tekst("refusjon.slett")}
+                </Button>
+              </div>
+            )}
+          </HGrid>
+        </Fieldset>
       ))}
       <Button
         className="w-fit col-span-2"
-        icon={<PlusIcon />}
+        icon={<PlusIcon aria-hidden />}
         iconPosition="left"
         onClick={() => append(ENDRING_I_REFUSJON_TEMPLATE)}
         size="medium"
         type="button"
         variant="secondary"
       >
-        Legg til ny periode
+        {tekst("refusjon.leggTilNyPeriode")}
       </Button>
     </VStack>
   );
@@ -352,13 +343,16 @@ function Refusjonsperioder() {
 function DelvisFraværHjelpetekst() {
   const { ytelse } = useOpplysninger();
   return (
-    <HjelpetekstReadMore header="Har den ansatte delvis fravær i perioden?">
+    <HjelpetekstReadMore
+      header={tekst("refusjon.harDenAnsatteDelvisFravaerIPerioden")}
+    >
       <BodyLong>
-        Hvis den ansatte skal kombinere{" "}
-        {formatStønadsnavn({ ytelsesnavn: ytelse, form: "ubestemt" })} fra Nav
-        med arbeid, vil Nav redusere utbetalingen ut fra opplysningene fra den
-        ansatte. Du oppgir derfor den månedslønnen dere utbetaler til den
-        ansatte, uavhengig av hvor mye den ansatte skal jobbe.
+        {rikTekst("refusjon.hvisDenAnsatteSkalKombinereFraNav", {
+          stønadsnavn: formatStønadsnavn({
+            ytelsesnavn: ytelse,
+            form: "ubestemt",
+          }),
+        })}
       </BodyLong>
     </HjelpetekstReadMore>
   );

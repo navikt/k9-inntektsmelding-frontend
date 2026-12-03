@@ -18,9 +18,12 @@ import { useEffect } from "react";
 import { useFormContext } from "react-hook-form";
 
 import { hentGrunnbeløpOptions } from "~/api/queries.ts";
+import { AlleFeltMåFyllesUt } from "~/features/shared/components/AlleFeltMåFyllesUt";
+import { Valideringsfeil } from "~/features/shared/components/Valideringsfeil";
+import { tekst } from "~/sprak/tekster";
 
 import { useDocumentTitle } from "../../shared/hooks/useDocumentTitle.tsx";
-import { useScrollToTopOnMount } from "../../shared/hooks/useScrollToTopOnMount.tsx";
+import { useStartPåNyttSteg } from "../../shared/hooks/useStartPåNyttSteg.tsx";
 import { Inntekt } from "../../shared/skjema-moduler/Inntekt";
 import { hentInntektsopplysningerOptions } from "../api/queries.ts";
 import { RefusjonOmsorgspengerFormData } from "../frontendSchemas.tsx";
@@ -28,9 +31,9 @@ import { useSkjemaState } from "../SkjemaStateContext";
 import { OmsorgspengerFremgangsindikator } from "../visningskomponenter/OmsorgspengerFremgangsindikator.tsx";
 
 export const RefusjonOmsorgspengerArbeidsgiverSteg4 = () => {
-  useScrollToTopOnMount();
+  useStartPåNyttSteg();
   useDocumentTitle(
-    "Refusjon – søknad om refusjon av omsorgspenger for arbeidsgiver",
+    tekst("omsorgspenger.refusjon.refusjonSoknadOmRefusjonAvOmsorgspengerFor"),
   );
 
   const { handleSubmit, getValues, setValue } = useSkjemaState();
@@ -94,23 +97,20 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg4 = () => {
 
   return (
     <div className="bg-ax-bg-default rounded-md flex flex-col gap-6">
-      <Heading level="1" size="large">
-        Beregnet månedslønn for refusjon
+      <Heading level="2" size="large">
+        {tekst("omsorgspenger.refusjon.beregnetManedslonnForRefusjon")}
       </Heading>
       <OmsorgspengerFremgangsindikator aktivtSteg={4} />
       <GuidePanel className="mb-4">
         <BodyLong>
-          Vi har forhåndsutfylt beregnet månedsbeløp ut fra opplysninger i
-          A-ordningen. Vurder om beløpet er riktig, eller gjør endringer hvis
-          noe ikke stemmer. Beregnet månedslønn danner grunnlaget for hva dere
-          kan få i refusjon. Hvis fraværet er lavere enn 100 prosent, tar Nav
-          hensyn til det når vi utbetaler refusjon. Refusjonen vil være
-          begrenset opp til en maksimal årslønn på seks ganger grunnbeløpet
-          (6G).
+          {tekst(
+            "omsorgspenger.refusjon.viHarForhandsutfyltBeregnetManedsbelopUtFra",
+          )}
         </BodyLong>
       </GuidePanel>
       <form onSubmit={onSubmit}>
         <VStack gap="space-16">
+          <AlleFeltMåFyllesUt />
           {inntektsopplysninger ? (
             <Inntekt
               opplysninger={{
@@ -124,21 +124,25 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg4 = () => {
               <Over6GAlert />
             </Inntekt>
           ) : isLoading ? (
-            <div className="my-4 flex justify-center">
-              <Loader />
+            <div className="my-4 flex justify-center" role="status">
+              <Loader title={tekst("omsorgspenger.refusjon.henterInntekt")} />
             </div>
           ) : isError ? (
             <>
-              <Alert variant="error">
-                Inntektsopplysninger kunne ikke hentes.
+              <Alert role="alert" variant="error">
+                {tekst(
+                  "omsorgspenger.refusjon.inntektsopplysningerKunneIkkeHentes",
+                )}
               </Alert>
               <div>
                 <Button
-                  icon={<ArrowCirclepathIcon />}
+                  icon={<ArrowCirclepathIcon aria-hidden />}
                   onClick={() => refetch()}
                   variant="secondary"
                 >
-                  Forsøk å hente inntektsopplysninger på nytt
+                  {tekst(
+                    "omsorgspenger.refusjon.forsokAHenteInntektsopplysningerPaNytt",
+                  )}
                 </Button>
               </div>
             </>
@@ -147,20 +151,20 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg4 = () => {
           <div className="flex gap-4">
             <Button
               as={Link}
-              icon={<ArrowLeftIcon />}
+              icon={<ArrowLeftIcon aria-hidden />}
               to="../3-omsorgsdager"
               variant="secondary"
             >
-              Forrige steg
+              {tekst("omsorgspenger.refusjon.forrigeSteg")}
             </Button>
             <Button
               disabled={!inntektsopplysninger}
-              icon={<ArrowRightIcon />}
+              icon={<ArrowRightIcon aria-hidden />}
               iconPosition="right"
               type="submit"
               variant="primary"
             >
-              Neste steg
+              {tekst("omsorgspenger.refusjon.nesteSteg")}
             </Button>
           </div>
         </VStack>
@@ -184,9 +188,8 @@ function Over6GAlert() {
 
   if (erInntektOver6G) {
     return (
-      <Alert variant="info">
-        Nav utbetaler opptil 6G av årslønnen. Du skal likevel føre opp den
-        lønnen dere utbetaler til den ansatte i sin helhet.
+      <Alert role="status" variant="info">
+        {tekst("omsorgspenger.refusjon.navUtbetalerOpptil6gAvArslonnenDu")}
       </Alert>
     );
   }
@@ -195,14 +198,5 @@ function Over6GAlert() {
 
 function InntektAlert() {
   const { formState } = useFormContext<RefusjonOmsorgspengerFormData>();
-  const error = formState.errors.inntekt;
-
-  if (error) {
-    return (
-      <Alert variant="error">
-        <BodyLong>{error.message}</BodyLong>
-      </Alert>
-    );
-  }
-  return null;
+  return <Valideringsfeil melding={formState.errors.inntekt?.message} />;
 }

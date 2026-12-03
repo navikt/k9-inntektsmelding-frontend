@@ -14,6 +14,7 @@ import { ListItem } from "@navikt/ds-react/List";
 import { Link } from "@tanstack/react-router";
 
 import { useSkjemaState } from "~/features/refusjon-omsorgspenger/SkjemaStateContext";
+import { rikTekst, tekst } from "~/sprak/tekster";
 import { formatDatoKort } from "~/utils.ts";
 
 import { ErrorMessage } from "./ErrorMessage";
@@ -25,7 +26,9 @@ export const OppsummeringOmsorgsdager = ({
   harUtbetaltLønn,
   harDekket10FørsteOmsorgsdager,
   redigerbar,
-  heading = "Omsorgsdager dere søker utbetaling for",
+  heading = tekst(
+    "oppsummering.omsorgsdager.omsorgsdagerDereSokerUtbetalingFor",
+  ),
   editPath = "../3-omsorgsdager",
 }: {
   fraværHeleDager: { fom: string; tom: string }[];
@@ -53,10 +56,14 @@ export const OppsummeringOmsorgsdager = ({
         {harDekket10FørsteOmsorgsdager !== undefined && (
           <FormSummaryAnswer>
             <FormSummaryLabel>
-              Har dere dekket de 10 første omsorgsdagene i år?
+              {tekst(
+                "oppsummering.omsorgsdager.harDereDekketDe10ForsteOmsorgsdagene",
+              )}
             </FormSummaryLabel>
             <FormSummaryValue>
-              {harDekket10FørsteOmsorgsdager ? "Ja" : "Nei"}
+              {tekst(
+                harDekket10FørsteOmsorgsdager ? "felles.ja" : "felles.nei",
+              )}
               <ErrorMessage
                 message={
                   formState?.errors?.harDekket10FørsteOmsorgsdager?.message
@@ -66,7 +73,9 @@ export const OppsummeringOmsorgsdager = ({
           </FormSummaryAnswer>
         )}
         <FormSummaryAnswer>
-          <FormSummaryLabel>Dager med fravær hele dagen</FormSummaryLabel>
+          <FormSummaryLabel>
+            {tekst("oppsummering.omsorgsdager.dagerMedFravaerHeleDagen")}
+          </FormSummaryLabel>
           <FormSummaryValue>
             {harFraværHeleDager ? (
               <Box marginBlock="space-16" asChild>
@@ -74,15 +83,17 @@ export const OppsummeringOmsorgsdager = ({
                   {fraværHeleDager?.map((periode, index) =>
                     periode.fom && periode.tom ? (
                       <ListItem key={index}>
-                        {formatDatoKort(new Date(periode.fom))}–
-                        {formatDatoKort(new Date(periode.tom))}
+                        {rikTekst("oppsummering.omsorgsdager.periode", {
+                          fraDato: formatDatoKort(new Date(periode.fom)),
+                          tilDato: formatDatoKort(new Date(periode.tom)),
+                        })}
                       </ListItem>
                     ) : null,
                   )}
                 </List>
               </Box>
             ) : (
-              "Ingen dager med fravær hele dagen"
+              tekst("oppsummering.omsorgsdager.ingenDagerMedFravaerHeleDagen")
             )}
             <ErrorMessage
               message={formState?.errors?.fraværHeleDager?.message}
@@ -91,7 +102,7 @@ export const OppsummeringOmsorgsdager = ({
         </FormSummaryAnswer>
         <FormSummaryAnswer>
           <FormSummaryLabel>
-            Dager med fravær bare deler av dagen
+            {tekst("oppsummering.omsorgsdager.dagerMedFravaerBareDelerAvDagen")}
           </FormSummaryLabel>
           <FormSummaryValue>
             {harFraværDelerAvDagen ? (
@@ -103,15 +114,17 @@ export const OppsummeringOmsorgsdager = ({
                       <ListItem key={index}>
                         {formatDatoKort(new Date(fravær.dato))}
                         {fravær.timer &&
-                          ` (${fravær.timer} ${
-                            Number(fravær.timer) === 1 ? "time" : "timer"
-                          })`}
+                          ` (${fravær.timer} ${tekst(
+                            Number(fravær.timer) === 1
+                              ? "oppsummering.omsorgsdager.time"
+                              : "oppsummering.omsorgsdager.timer",
+                          )})`}
                       </ListItem>
                     ))}
                 </List>
               </Box>
             ) : (
-              "Ingen dager med fravær bare deler av dagen"
+              tekst("oppsummering.omsorgsdager.ingenDagerMedFravaerBareDelerAv")
             )}
             <ErrorMessage
               message={formState?.errors?.fraværDelerAvDagen?.message}
@@ -120,14 +133,18 @@ export const OppsummeringOmsorgsdager = ({
         </FormSummaryAnswer>
         {harDagerSomSkalTrekkes && (
           <FormSummaryAnswer>
-            <FormSummaryLabel>Dager som skal trekkes</FormSummaryLabel>
+            <FormSummaryLabel>
+              {tekst("oppsummering.omsorgsdager.dagerSomSkalTrekkes")}
+            </FormSummaryLabel>
             <FormSummaryValue>
               <Box marginBlock="space-16" asChild>
                 <List data-aksel-migrated-v8>
                   {dagerSomSkalTrekkes?.map((dag, index) => (
                     <ListItem key={index}>
-                      {formatDatoKort(new Date(dag.fom))}–
-                      {formatDatoKort(new Date(dag.tom))}
+                      {rikTekst("oppsummering.omsorgsdager.periode", {
+                        fraDato: formatDatoKort(new Date(dag.fom)),
+                        tilDato: formatDatoKort(new Date(dag.tom)),
+                      })}
                     </ListItem>
                   ))}
                 </List>
@@ -138,17 +155,25 @@ export const OppsummeringOmsorgsdager = ({
         {harUtbetaltLønn !== undefined && (
           <FormSummaryAnswer>
             <FormSummaryLabel>
-              Har dere utbetalt lønn for dette fraværet?
+              {tekst(
+                "oppsummering.omsorgsdager.harDereUtbetaltLonnForDetteFravaeret",
+              )}
             </FormSummaryLabel>
             <FormSummaryValue>
-              {harUtbetaltLønn ? "Ja" : "Nei"}
+              {tekst(harUtbetaltLønn ? "felles.ja" : "felles.nei")}
             </FormSummaryValue>
           </FormSummaryAnswer>
         )}
       </FormSummaryAnswers>
       {redigerbar && (
         <FormSummaryFooter>
-          <FormSummaryEditLink as={Link} to={editPath} />
+          <FormSummaryEditLink
+            aria-label={tekst(
+              "oppsummering.omsorgsdager.endreSvarOmOmsorgsdager",
+            )}
+            as={Link}
+            to={editPath}
+          />
         </FormSummaryFooter>
       )}
     </FormSummary>

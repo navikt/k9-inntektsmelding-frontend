@@ -25,14 +25,17 @@ import { id } from "date-fns/locale";
 import { ReactNode } from "react";
 
 import { hentInntektsmeldingPdfUrl } from "~/api/queries";
+import { rikTekst, tekst } from "~/sprak/tekster";
 
 import { useDocumentTitle } from "../../shared/hooks/useDocumentTitle";
-import { useScrollToTopOnMount } from "../../shared/hooks/useScrollToTopOnMount";
+import { useStartPåNyttSteg } from "../../shared/hooks/useStartPåNyttSteg";
 import { useSkjemaState } from "../SkjemaStateContext";
 export const Steg6Kvittering = () => {
-  useScrollToTopOnMount();
+  useStartPåNyttSteg();
   useDocumentTitle(
-    "Kvittering – søknad om refusjon av omsorgspenger for arbeidsgiver",
+    tekst(
+      "omsorgspenger.kvittering.kvitteringSoknadOmRefusjonAvOmsorgspengerFor",
+    ),
   );
 
   const { getValues } = useSkjemaState();
@@ -43,79 +46,91 @@ export const Steg6Kvittering = () => {
           <CheckmarkIcon aria-hidden fontSize="2.5em" />
         </div>
         <Heading className="mt-6 mb-12 text-center" level="2" size="small">
-          Refusjonskrav om omsorgspenger er sendt
+          {tekst(
+            "omsorgspenger.kvittering.refusjonskravOmOmsorgspengerErSendt",
+          )}
         </Heading>
         <Alert className="mb-12" variant="success">
           <Heading className="mb-2" level="3" size="medium">
-            Vi har mottatt refusjonskravet
+            {tekst("omsorgspenger.kvittering.viHarMottattRefusjonskravet")}
           </Heading>
           <BodyLong>
-            Vi har mottatt refusjonskrav for omsorgspenger. Saken ligger når til
-            behandling hos oss. Vi tar kontakt hvis vi trenger flere
-            opplysninger fra deg.
+            {tekst(
+              "omsorgspenger.kvittering.viHarMottattRefusjonskravForOmsorgspengerSaken",
+            )}
           </BodyLong>
         </Alert>
 
         <Heading className="mb-4" level="2" size="small">
-          Ofte stilte spørsmål
+          {tekst("omsorgspenger.kvittering.ofteStilteSporsmal")}
         </Heading>
         <VStack className="mb-12" gap="space-8">
           <FaqItem
-            icon={<ClockIcon />}
-            question="Hvor lang er saksbehandlingstiden?"
+            icon={<ClockIcon aria-hidden />}
+            question={tekst(
+              "omsorgspenger.kvittering.hvorLangErSaksbehandlingstiden",
+            )}
           >
             <BodyLong>
-              <Link href="https://www.nav.no/arbeidsgiver/saksbehandlingstider#omsorgspenger-hjemme-med-sykt-barn-dager">
-                Her
-              </Link>{" "}
-              finner du oversikt over saksbehandlingstiden til Nav. Vi tar
-              kontakt hvis vi trenger flere opplysninger.
+              {rikTekst(
+                "omsorgspenger.kvittering.herFinnerDuOversiktOverSaksbehandlingstidenTil",
+                {
+                  lenke: (barn) => (
+                    <Link href="https://www.nav.no/arbeidsgiver/saksbehandlingstider#omsorgspenger-hjemme-med-sykt-barn-dager">
+                      {barn}
+                    </Link>
+                  ),
+                },
+              )}
             </BodyLong>
           </FaqItem>
           <FaqItem
-            icon={<SackKronerIcon />}
-            question="Når blir refusjon utbetalt?"
+            icon={<SackKronerIcon aria-hidden />}
+            question={tekst("omsorgspenger.kvittering.narBlirRefusjonUtbetalt")}
           >
             <BodyLong>
-              Refusjon utbetales ved hvert månedsskifte, etter at
-              refusjonskravet er behandlet. Vi utbetaler til det kontonummeret
-              som arbeidsgiver har registrert i Altinn.{" "}
+              {tekst(
+                "omsorgspenger.kvittering.refusjonUtbetalesVedHvertManedsskifteEtterAt",
+              )}
             </BodyLong>
             <BodyLong>
-              Du får ikke beskjed når søknaden er behandlet, og må derfor følge
-              med på oppgjørsrapport K27 om status på søknad og utbetaling av
-              refusjon.
+              {tekst("omsorgspenger.kvittering.duFarIkkeBeskjedNarSoknadenEr")}
             </BodyLong>
           </FaqItem>
           <FaqItem
-            icon={<DocPencilIcon />}
-            question="Hvordan korrigere hvis noe er feil?"
+            icon={<DocPencilIcon aria-hidden />}
+            question={tekst(
+              "omsorgspenger.kvittering.hvordanKorrigereHvisNoeErFeil",
+            )}
           >
             <BodyLong>
-              Du finner innsendte refusjonskrav på{" "}
-              <Link href="/min-side-arbeidsgiver/saksoversikt">
-                saksoversikten på Min side - arbeidsgiver
-              </Link>
-              . Der kan du se alle innsendte refusjonskrav, og eventuelt sende
-              inn et nytt for å endre. Når vi får inn ett nytt refusjonskrav,
-              revurderer vi saken. Hvis arbeidsgiveren har fått for mye
-              utbetalt, trekkes dette i neste utbetaling.
+              {rikTekst(
+                "omsorgspenger.kvittering.duFinnerInnsendteRefusjonskravPaSaksoversiktenPa",
+                {
+                  lenke: (barn) => (
+                    <Link href="/min-side-arbeidsgiver/saksoversikt">
+                      {barn}
+                    </Link>
+                  ),
+                },
+              )}
             </BodyLong>
             <BodyLong>
               <Link
                 className="mt-4"
                 href="https://www.nav.no/arbeidsgiver/omsorgspenger#inntektsmelding"
               >
-                Her
-              </Link>{" "}
-              finner du informasjon om hvordan du kan endre et refusjonskrav.
+                {tekst(
+                  "omsorgspenger.kvittering.herFinnerDuInformasjonOmHvordanDu",
+                )}
+              </Link>
             </BodyLong>
           </FaqItem>
         </VStack>
 
         <HStack gap="space-8" justify="center" wrap={true}>
           <Button as="a" href="/min-side-arbeidsgiver" variant="primary">
-            Gå til min side – arbeidsgiver
+            {tekst("omsorgspenger.kvittering.gaTilMinSideArbeidsgiver")}
           </Button>
           <Button
             as="a"
@@ -123,11 +138,11 @@ export const Steg6Kvittering = () => {
             href={hentInntektsmeldingPdfUrl(
               getValues("meta.innsendtSøknadId") as number,
             )}
-            icon={<DownloadIcon />}
+            icon={<DownloadIcon aria-hidden />}
             iconPosition="left"
             variant="secondary"
           >
-            Last ned refusjonskrav
+            {tekst("omsorgspenger.kvittering.lastNedRefusjonskrav")}
           </Button>
         </HStack>
       </div>
@@ -147,7 +162,7 @@ const FaqItem = ({ question, children, icon }: FaqItemProps) => {
     <ExpansionCard aria-labelledby={`faq-${id}`} size="small">
       <ExpansionCardHeader>
         <ExpansionCardTitle id={`faq-${id}`}>
-          <HStack align="center" gap="space-16">
+          <HStack align="center" as="span" gap="space-16">
             {icon}
             {question}
           </HStack>

@@ -2,6 +2,7 @@ import { SERVER_URL } from "~/api/config";
 import { SendInntektsmeldingRequestDtoUregistrert } from "~/features/arbeidsgiverinitiert/unntattAAregister/api-schemas";
 import { mapInntektsmeldingResponseTilValidState } from "~/features/inntektsmelding/api/queries";
 import { InntektsmeldingResponseDtoSchema } from "~/features/inntektsmelding/api-schemas";
+import { tekst } from "~/sprak/tekster";
 import { logDev } from "~/utils.ts";
 
 export async function sendInntektsmeldingArbeidsgiverInitiertUnntattAaregister(
@@ -19,7 +20,7 @@ export async function sendInntektsmeldingArbeidsgiverInitiertUnntattAaregister(
   );
 
   if (!response.ok) {
-    throw new Error("Noe gikk galt.");
+    throw new Error(tekst("feilmeldinger.innsending"));
   }
 
   const json = await response.json();
@@ -28,7 +29,7 @@ export async function sendInntektsmeldingArbeidsgiverInitiertUnntattAaregister(
   if (!parsedJson.success) {
     logDev("error", parsedJson.error);
 
-    throw new Error("Responsen fra serveren matchet ikke forventet format");
+    throw new Error(tekst("feilmeldinger.uventetSvar"));
   }
 
   return mapInntektsmeldingResponseTilValidState(parsedJson.data);

@@ -7,9 +7,10 @@ import { OppsummeringArbeidsgiverOgAnsatt } from "~/components/oppsummering/Opps
 import { OppsummeringMånedslønn } from "~/components/oppsummering/OppsummeringMånedslønn.tsx";
 import { OppsummeringOmsorgsdager } from "~/components/oppsummering/OppsummeringOmsorgsdager.tsx";
 import { OppsummeringRefusjon } from "~/components/oppsummering/OppsummeringRefusjon.tsx";
+import { tekst } from "~/sprak/tekster";
 
 import { useDocumentTitle } from "../../shared/hooks/useDocumentTitle.tsx";
-import { useScrollToTopOnMount } from "../../shared/hooks/useScrollToTopOnMount.tsx";
+import { useStartPåNyttSteg } from "../../shared/hooks/useStartPåNyttSteg.tsx";
 import {
   RefusjonOmsorgspengerResponseDto,
   sendInntektsmeldingOmsorgspengerRefusjonMutation,
@@ -18,9 +19,11 @@ import { useSkjemaState } from "../SkjemaStateContext";
 import { mapSkjemaTilSendInntektsmeldingRequest } from "../utils.ts";
 import { OmsorgspengerFremgangsindikator } from "../visningskomponenter/OmsorgspengerFremgangsindikator.tsx";
 export const RefusjonOmsorgspengerArbeidsgiverSteg5 = () => {
-  useScrollToTopOnMount();
+  useStartPåNyttSteg();
   useDocumentTitle(
-    "Oppsummering – søknad om refusjon av omsorgspenger for arbeidsgiver",
+    tekst(
+      "omsorgspenger.oppsummering.oppsummeringSoknadOmRefusjonAvOmsorgspengerFor",
+    ),
   );
 
   const { handleSubmit, setValue, getValues } = useSkjemaState();
@@ -52,8 +55,8 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg5 = () => {
 
   return (
     <div className="bg-ax-bg-default rounded-md flex flex-col gap-6">
-      <Heading level="1" size="large">
-        Oppsummering
+      <Heading level="2" size="large">
+        {tekst("omsorgspenger.oppsummering.oppsummering")}
       </Heading>
       <OmsorgspengerFremgangsindikator aktivtSteg={5} />
       <VStack gap="space-16">
@@ -71,21 +74,23 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg5 = () => {
         <OppsummeringMånedslønn redigerbar={true} />
       </VStack>
       {isError && (
-        <Alert variant="error">
-          Noe gikk galt. Vennligst prøv igjen senere.
+        <Alert role="alert" variant="error">
+          {tekst(
+            "omsorgspenger.oppsummering.noeGikkGaltVennligstProvIgjenSenere",
+          )}
         </Alert>
       )}
       <div className="flex gap-4 mt-4">
         <Button
           as={Link}
-          icon={<ArrowLeftIcon />}
+          icon={<ArrowLeftIcon aria-hidden />}
           to={"../4-refusjon"}
           variant="secondary"
         >
-          Forrige steg
+          {tekst("omsorgspenger.oppsummering.forrigeSteg")}
         </Button>
         <Button
-          icon={<PaperplaneIcon />}
+          icon={<PaperplaneIcon aria-hidden />}
           iconPosition="right"
           loading={isPending}
           onClick={handleSubmit((values) => {
@@ -94,7 +99,7 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg5 = () => {
           })}
           variant="primary"
         >
-          Send inn
+          {tekst("omsorgspenger.oppsummering.sendInn")}
         </Button>
       </div>
     </div>

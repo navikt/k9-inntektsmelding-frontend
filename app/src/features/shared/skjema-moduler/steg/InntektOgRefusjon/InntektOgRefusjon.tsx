@@ -5,8 +5,10 @@ import { FormProvider, useForm } from "react-hook-form";
 
 import { InntektsmeldingSkjemaStateAGIUnntattAaregister } from "~/features/arbeidsgiverinitiert/unntattAAregister/frontendSchemas.tsx";
 import { InntektsmeldingSkjemaState } from "~/features/inntektsmelding/frontendSchemas.tsx";
+import { AlleFeltMåFyllesUt } from "~/features/shared/components/AlleFeltMåFyllesUt";
 import { useOpplysninger } from "~/features/shared/hooks/useOpplysninger";
 import { Fremgangsindikator } from "~/features/shared/skjema-moduler/Fremgangsindikator.tsx";
+import { tekst } from "~/sprak/tekster";
 import {
   EndringAvInntektÅrsaker,
   Naturalytelsetype,
@@ -14,7 +16,6 @@ import {
 import { formatYtelsesnavn } from "~/utils";
 
 import { useDocumentTitle } from "../../../hooks/useDocumentTitle.tsx";
-import { useScrollToTopOnMount } from "../../../hooks/useScrollToTopOnMount.tsx";
 import { Inntekt } from "../../Inntekt.tsx";
 import { Naturalytelser } from "../../Naturalytelser.tsx";
 import OmFraværetOmsorgspenger from "../../OmFraværetOmsorgspenger.tsx";
@@ -62,10 +63,11 @@ export function InntektOgRefusjon({
     InntektsmeldingSkjemaState | InntektsmeldingSkjemaStateAGIUnntattAaregister;
   onSubmit: (skjemadata: InntektOgRefusjonForm) => void;
 }) {
-  useScrollToTopOnMount();
   const opplysninger = useOpplysninger();
   useDocumentTitle(
-    `Inntekt og refusjon – inntektsmelding for ${formatYtelsesnavn(opplysninger.ytelse)}`,
+    tekst("inntektOgRefusjon.inntektOgRefusjonInntektsmeldingFor", {
+      ytelse: formatYtelsesnavn(opplysninger.ytelse),
+    }),
   );
 
   const formMethods = useForm<InntektOgRefusjonForm>({
@@ -86,7 +88,7 @@ export function InntektOgRefusjon({
     ) {
       formMethods.setError("fraværHeleDager", {
         type: "required",
-        message: "Du må legge til minst én fraværsperiode",
+        message: tekst("inntektOgRefusjon.duMaLeggeTilMinstEnFravaersperiode"),
       });
       return;
     }
@@ -100,10 +102,11 @@ export function InntektOgRefusjon({
           className="bg-ax-bg-default px-5 py-6 rounded-md flex gap-6 flex-col"
           onSubmit={formMethods.handleSubmit(validerOgSubmit)}
         >
-          <Heading level="3" size="large">
-            Inntekt og refusjon
+          <Heading level="2" size="large">
+            {tekst("inntektOgRefusjon.inntektOgRefusjon")}
           </Heading>
           <Fremgangsindikator aktivtSteg={2} />
+          <AlleFeltMåFyllesUt />
           {opplysninger.ytelse !== "OMSORGSPENGER" && <Ytelsesperiode />}
           {opplysninger.ytelse === "OMSORGSPENGER" && (
             <OmFraværetOmsorgspenger />
@@ -119,19 +122,19 @@ export function InntektOgRefusjon({
           <div className="flex gap-4 justify-center">
             <Button
               as={Link}
-              icon={<ArrowLeftIcon />}
+              icon={<ArrowLeftIcon aria-hidden />}
               to="../dine-opplysninger"
               variant="secondary"
             >
-              Forrige steg
+              {tekst("inntektOgRefusjon.forrigeSteg")}
             </Button>
             <Button
-              icon={<ArrowRightIcon />}
+              icon={<ArrowRightIcon aria-hidden />}
               iconPosition="right"
               type="submit"
               variant="primary"
             >
-              Neste steg
+              {tekst("inntektOgRefusjon.nesteSteg")}
             </Button>
           </div>
         </form>

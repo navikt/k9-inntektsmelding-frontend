@@ -2,6 +2,7 @@ import { ArrowRightIcon } from "@navikt/aksel-icons";
 import {
   Alert,
   BodyLong,
+  BodyShort,
   Button,
   GuidePanel,
   Heading,
@@ -12,10 +13,12 @@ import {
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 
+import { AlleFeltMåFyllesUt } from "~/features/shared/components/AlleFeltMåFyllesUt";
+import { rikTekst, tekst } from "~/sprak/tekster";
 import { capitalizeSetning } from "~/utils.ts";
 
 import { useDocumentTitle } from "../../shared/hooks/useDocumentTitle.tsx";
-import { useScrollToTopOnMount } from "../../shared/hooks/useScrollToTopOnMount.tsx";
+import { useStartPåNyttSteg } from "../../shared/hooks/useStartPåNyttSteg.tsx";
 import { useSkjemaState } from "../SkjemaStateContext.tsx";
 import { useInnloggetBruker } from "../useInnloggetBruker.tsx";
 import {
@@ -27,8 +30,10 @@ import {
 import { OmsorgspengerFremgangsindikator } from "../visningskomponenter/OmsorgspengerFremgangsindikator.tsx";
 
 export const RefusjonOmsorgspengerArbeidsgiverSteg1 = () => {
-  useScrollToTopOnMount();
-  useDocumentTitle("Søknad om refusjon av omsorgspenger for arbeidsgiver");
+  useStartPåNyttSteg();
+  useDocumentTitle(
+    tekst("omsorgspenger.intro.soknadOmRefusjonAvOmsorgspengerForArbeidsgiver"),
+  );
 
   const innloggetBruker = useInnloggetBruker();
 
@@ -52,61 +57,68 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg1 = () => {
     register("harUtbetaltLønn");
 
   const infoOmToSeparateSøknader = kanVelgeFjoråret
-    ? `Du kan kun søke om refusjon innenfor ett kalenderår av gangen.
-       Det betyr at hvis du skal søke om refusjon for perioder i både ${iFjor} og ${iÅr}, må du sende to separate søknader.`
+    ? tekst("omsorgspenger.intro.duKanKunSokeOmRefusjonInnenfor", {
+        iFjor: iFjor,
+        iÅr: iÅr,
+      })
     : "";
   return (
     <div className="bg-ax-bg-default rounded-md flex flex-col gap-6">
-      <Heading level="1" size="large">
-        Om refusjon
+      <Heading level="2" size="large">
+        {tekst("omsorgspenger.intro.omRefusjon")}
       </Heading>
       <OmsorgspengerFremgangsindikator aktivtSteg={1} />
       <GuidePanel className="mb-4">
         <VStack gap="space-16">
-          <Heading level="2" size="medium">
-            Hei {capitalizeSetning(innloggetBruker.fornavn)}!
-          </Heading>
+          <BodyShort size="large" weight="semibold">
+            {rikTekst("omsorgspenger.intro.hei", {
+              fornavn: capitalizeSetning(innloggetBruker.fornavn),
+            })}
+          </BodyShort>
           <BodyLong>
-            Her kan du søke om refusjon for en ansatt som har vært hjemme med
-            sykt barn.
+            {tekst("omsorgspenger.intro.herKanDuSokeOmRefusjonFor")}
           </BodyLong>
           <BodyLong>
-            {`Du kan søke for perioder inntil tre måneder tilbake i tid. ${infoOmToSeparateSøknader}`}
+            {tekst("omsorgspenger.intro.duKanSokeForPerioderInntilTre", {
+              infoOmToSeparateSøknader: infoOmToSeparateSøknader,
+            })}
           </BodyLong>
           <BodyLong>
-            Du må også sende inn som separate refusjonskrav hvis en har hatt
-            varig lønnsendring mellom periodene en søker refusjon for.
+            {tekst("omsorgspenger.intro.duMaOgsaSendeInnSomSeparate")}
           </BodyLong>
         </VStack>
       </GuidePanel>
       <form onSubmit={onSubmit}>
         <VStack gap="space-16">
+          <AlleFeltMåFyllesUt />
           <RadioGroup
             error={formState.errors.harUtbetaltLønn?.message}
-            legend="Har dere utbetalt lønn under fraværet, og krever refusjon?"
+            legend={tekst(
+              "omsorgspenger.intro.harDereUtbetaltLonnUnderFravaeretOg",
+            )}
             name={harUtbetaltLønnName}
           >
             <Radio value="ja" {...harUtbetaltLønnRadioGroupProps}>
-              Ja
+              {tekst("felles.ja")}
             </Radio>
             <Radio value="nei" {...harUtbetaltLønnRadioGroupProps}>
-              Nei
+              {tekst("felles.nei")}
             </Radio>
           </RadioGroup>
           {harUtbetaltLønn === "nei" && (
-            <Alert variant="warning">
+            <Alert role="status" variant="warning">
               <Heading level="3" size="small" spacing>
-                Arbeidsgivers plikt til å utbetale omsorgsdager
+                {tekst(
+                  "omsorgspenger.intro.arbeidsgiversPliktTilAUtbetaleOmsorgsdager",
+                )}
               </Heading>
               <BodyLong spacing>
-                Hvis arbeidsforholdet hos dere har vart i minst fire uker,
-                plikter dere å utbetale lønn for alle omsorgsdagene som den
-                ansatte har rett til å bruke.
+                {tekst(
+                  "omsorgspenger.intro.hvisArbeidsforholdetHosDereHarVartI",
+                )}
               </BodyLong>
               <BodyLong>
-                Hvis dere ikke har utbetalt lønn under fraværet, og den ansatte
-                søker om utbetaling direkte fra Nav, vil dere få et varsel om å
-                sende inntektsmelding på Min side - arbeidsgiver.
+                {tekst("omsorgspenger.intro.hvisDereIkkeHarUtbetaltLonnUnder")}
               </BodyLong>
             </Alert>
           )}
@@ -114,12 +126,12 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg1 = () => {
           <div>
             <Button
               disabled={harUtbetaltLønn === "nei"}
-              icon={<ArrowRightIcon />}
+              icon={<ArrowRightIcon aria-hidden />}
               iconPosition="right"
               type="submit"
               variant="primary"
             >
-              Neste steg
+              {tekst("omsorgspenger.intro.nesteSteg")}
             </Button>
           </div>
         </VStack>

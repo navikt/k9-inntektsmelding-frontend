@@ -11,67 +11,87 @@ import {
 } from "@navikt/ds-react";
 import { PageBlock } from "@navikt/ds-react/Page";
 
+import { useDocumentTitle } from "~/features/shared/hooks/useDocumentTitle";
+import { rikTekst, tekst } from "~/sprak/tekster";
+
 export const GenerellFeilside = () => {
+  useDocumentTitle(tekst("feilside.beklagerNoeGikkGalt"));
+
   return (
     <Page>
-      <PageBlock as="main" gutters width="xl">
+      <PageBlock as="main" id="maincontent" gutters width="xl">
         <Box paddingBlock="space-80 space-32">
           <HGrid columns="minmax(auto,600px)" data-aksel-template="500-v2">
             <VStack gap="space-64">
               <VStack align="start" gap="space-48">
                 <div>
                   <Heading level="1" size="large" spacing>
-                    Beklager, noe gikk galt.
+                    {tekst("feilside.generellFeilmelding")}
                   </Heading>
                   <BodyShort spacing>
-                    En teknisk feil på våre servere gjør at siden er
-                    utilgjengelig. Dette skyldes ikke noe du gjorde.
+                    {tekst("feilside.enTekniskFeilPaVareServereGjor")}
                   </BodyShort>
-                  <BodyShort>Du kan prøve å</BodyShort>
+                  <BodyShort>{tekst("feilside.duKanProveA")}</BodyShort>
                   <Box marginBlock="space-16" asChild>
                     <List data-aksel-migrated-v8>
                       <List.Item>
-                        vente noen minutter og{" "}
-                        <Link href="#" onClick={() => location.reload()}>
-                          laste siden på nytt
-                        </Link>
+                        {rikTekst("feilside.venteNoenMinutterOgLasteSidenPa", {
+                          lenke: (barn) => (
+                            <Link href="#" onClick={() => location.reload()}>
+                              {barn}
+                            </Link>
+                          ),
+                        })}
                       </List.Item>
                       <List.Item>
                         {globalThis.history.length > 1 && (
                           <Link href="#" onClick={() => history.back()}>
-                            gå tilbake til forrige side
+                            {tekst("feilside.gaTilbakeTilForrigeSide")}
                           </Link>
                         )}
                       </List.Item>
                     </List>
                   </Box>
                   <BodyShort>
-                    Hvis problemet vedvarer, kan du{" "}
-                    <Link href="https://nav.no/kontaktoss" target="_blank">
-                      kontakte oss (åpnes i ny fane)
-                    </Link>
-                    .
+                    {rikTekst(
+                      "feilside.hvisProblemetVedvarerKanDuKontakteOss",
+                      {
+                        lenke: (barn) => (
+                          <Link
+                            href="https://nav.no/kontaktoss"
+                            target="_blank"
+                          >
+                            {barn}
+                          </Link>
+                        ),
+                      },
+                    )}
                   </BodyShort>
                 </div>
 
                 <Button as="a" href="/min-side-arbeidsgiver">
-                  Gå til Min side - arbeidsgiver
+                  {tekst("feilside.gaTilMinSideArbeidsgiver")}
                 </Button>
               </VStack>
 
-              <div>
-                <Heading level="1" size="large" spacing>
-                  Something went wrong
+              <div lang="en">
+                <Heading level="2" size="large" spacing>
+                  {tekst("feilside.engelsk.tittel")}
                 </Heading>
                 <BodyShort spacing>
-                  This was caused by a technical fault on our servers. Please
-                  refresh this page or try again in a few minutes.{" "}
+                  {tekst("feilside.engelsk.forklaring")}
                 </BodyShort>
                 <BodyShort>
-                  <Link href="https://www.nav.no/kontaktoss/en" target="_blank">
-                    Contact us (opens in new tab)
-                  </Link>{" "}
-                  if the problem persists.
+                  {rikTekst("feilside.engelsk.kontakt", {
+                    lenke: (barn) => (
+                      <Link
+                        href="https://www.nav.no/kontaktoss/en"
+                        target="_blank"
+                      >
+                        {barn}
+                      </Link>
+                    ),
+                  })}
                 </BodyShort>
               </div>
             </VStack>
