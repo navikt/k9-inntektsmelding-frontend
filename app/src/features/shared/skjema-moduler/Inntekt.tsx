@@ -451,7 +451,7 @@ const EndreMånedslønn = ({
 
   return (
     <>
-      <div className="flex items-start gap-4">
+      <div className="flex flex-wrap items-start gap-4">
         <FormattertTallTextField
           inputMode="numeric"
           label={tekst("inntekt.endretManedsinntekt")}
