@@ -1,8 +1,8 @@
 import { Fragment, type ReactNode } from "react";
 
 import { lesTekstmal } from "./mal";
-import bokmål from "./nb.json";
-import nn from "./nn.json";
+import bokmål from "./nb.json" with { type: "json" };
+import nn from "./nn.json" with { type: "json" };
 import { hentSpråk } from "./sprak";
 
 export type Tekstnøkkel = keyof typeof bokmål;
