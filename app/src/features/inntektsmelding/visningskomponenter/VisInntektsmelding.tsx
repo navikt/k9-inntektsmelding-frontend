@@ -14,6 +14,7 @@ import { useEffect } from "react";
 import { hentInntektsmeldingPdfUrl } from "~/api/queries";
 import { useInntektsmeldingSkjema } from "~/features/inntektsmelding/SkjemaStateContext";
 import { useDocumentTitle } from "~/features/shared/hooks/useDocumentTitle";
+import { rikTekst, tekst } from "~/sprak/tekster";
 import {
   finnSenesteInntektsmelding,
   formatDatoTidKort,
@@ -29,7 +30,9 @@ export const VisInntektsmelding = () => {
   const { id } = route.useParams();
   const { setInntektsmeldingSkjemaState } = useInntektsmeldingSkjema();
   useDocumentTitle(
-    `Innsendt inntektsmelding for ${formatYtelsesnavn(opplysninger.ytelse)}`,
+    tekst("inntektsmelding.innsendt.innsendtInntektsmeldingFor", {
+      ytelse: formatYtelsesnavn(opplysninger.ytelse),
+    }),
   );
 
   const sisteInntektsmelding = finnSenesteInntektsmelding(
@@ -50,14 +53,14 @@ export const VisInntektsmelding = () => {
   const endreKnapp = (
     <Button
       as={Link}
-      aria-label="Endre inntektsmeldingen"
+      aria-label={tekst("inntektsmelding.innsendt.endreInntektsmeldingen")}
       className="w-fit"
       disabled={opplysninger.forespørselStatus === "UTGÅTT"}
       icon={<PencilIcon aria-hidden />}
       to="../dine-opplysninger"
       variant="secondary"
     >
-      Endre
+      {tekst("inntektsmelding.innsendt.endre")}
     </Button>
   );
 
@@ -67,13 +70,14 @@ export const VisInntektsmelding = () => {
         <HStack gap="space-8" justify="space-between">
           <VStack>
             <Heading level="2" size="medium">
-              Innsendt inntektsmelding
+              {tekst("inntektsmelding.innsendt.innsendtInntektsmelding")}
             </Heading>
             <Detail uppercase>
-              sendt inn{" "}
-              {formatDatoTidKort(
-                new Date(sisteInntektsmelding.opprettetTidspunkt),
-              )}
+              {rikTekst("inntektsmelding.innsendt.sendtInn", {
+                tidspunkt: formatDatoTidKort(
+                  new Date(sisteInntektsmelding.opprettetTidspunkt),
+                ),
+              })}
             </Detail>
           </VStack>
           {endreKnapp}
@@ -81,9 +85,9 @@ export const VisInntektsmelding = () => {
         {opplysninger.forespørselStatus === "UTGÅTT" && (
           <Alert className="my-4" variant="warning">
             <BodyShort>
-              Du kan ikke endre inntektsmeldingen når oppgaven den er knyttet
-              til er utgått. Det kan skje når søkeren trekker søknaden sin etter
-              man har sendt inn en inntektsmelding for den søknaden.
+              {tekst(
+                "inntektsmelding.innsendt.duKanIkkeEndreInntektsmeldingenNarOppgaven",
+              )}
             </BodyShort>
           </Alert>
         )}
@@ -96,12 +100,14 @@ export const VisInntektsmelding = () => {
             {endreKnapp}
 
             <Button
-              aria-label="Lukk og gå til Min side – arbeidsgiver"
+              aria-label={tekst(
+                "inntektsmelding.innsendt.lukkOgGaTilMinSideArbeidsgiver",
+              )}
               as="a"
               href="/min-side-arbeidsgiver"
               variant="tertiary"
             >
-              Lukk
+              {tekst("inntektsmelding.innsendt.lukk")}
             </Button>
           </HStack>
           <Button
@@ -111,7 +117,7 @@ export const VisInntektsmelding = () => {
             icon={<DownloadIcon aria-hidden />}
             variant="tertiary"
           >
-            Last ned inntektsmeldingen
+            {tekst("inntektsmelding.innsendt.lastNedInntektsmeldingen")}
           </Button>
         </HStack>
       </VStack>

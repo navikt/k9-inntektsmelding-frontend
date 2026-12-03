@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { tekst } from "~/sprak/tekster";
 import { formatNavn } from "~/utils.ts";
 
 export const YtelsetypeSchema = z.enum([
@@ -218,11 +219,16 @@ export const feilmeldingSchema = z.object({
 
 export const organisasjonsnummerSchema = z
   .string()
-  .regex(/^\d+$/, "Må være tall")
-  .refine((val) => {
-    const num = Number(val);
-    return num >= 100_000_000 && num <= 999_999_999;
-  }, "Ugyldig organisasjonsnummer");
+  .regex(/^\d+$/, { error: () => tekst("validering.organisasjon.maVaereTall") })
+  .refine(
+    (val) => {
+      const num = Number(val);
+      return num >= 100_000_000 && num <= 999_999_999;
+    },
+    {
+      error: () => tekst("validering.organisasjon.ugyldigOrganisasjonsnummer"),
+    },
+  );
 
 export const OpplysningerRequestSchema = z.object({
   fødselsnummer: z.string(),

@@ -1,5 +1,7 @@
 import { FormProgress } from "@navikt/ds-react";
 
+import { tekst } from "~/sprak/tekster";
+
 type FremgangsindikatorProps = {
   aktivtSteg: 1 | 2 | 3;
 };
@@ -11,9 +13,15 @@ export const Fremgangsindikator = ({ aktivtSteg }: FremgangsindikatorProps) => {
       interactiveSteps={false}
       totalSteps={3}
     >
-      <FormProgress.Step>Dine opplysninger</FormProgress.Step>
-      <FormProgress.Step>Inntekt og refusjon</FormProgress.Step>
-      <FormProgress.Step>Oppsummering</FormProgress.Step>
+      <FormProgress.Step>
+        {tekst("inntektsmelding.steg.dineOpplysninger")}
+      </FormProgress.Step>
+      <FormProgress.Step>
+        {tekst("inntektsmelding.steg.inntektOgRefusjon")}
+      </FormProgress.Step>
+      <FormProgress.Step>
+        {tekst("inntektsmelding.steg.oppsummering")}
+      </FormProgress.Step>
     </FormProgress>
   );
 };

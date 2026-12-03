@@ -41,6 +41,10 @@ const dekoratørProps = {
     simple: false,
     logoutWarning: true,
     chatbot: false,
+    availableLanguages: [
+      { locale: "nb", handleInApp: true },
+      { locale: "nn", handleInApp: true },
+    ],
   },
 } satisfies DecoratorFetchProps;
 

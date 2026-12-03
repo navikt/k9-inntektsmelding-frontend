@@ -2,6 +2,7 @@ import { MutationOptions, useMutation } from "@tanstack/react-query";
 import { z } from "zod";
 
 import { SERVER_URL } from "~/api/config";
+import { tekst } from "~/sprak/tekster";
 import {
   endringAvInntektDtoSchema,
   kontaktpersonDtoSchema,
@@ -89,7 +90,7 @@ export const sendInntektsmeldingOmsorgspengerRefusjonMutation = (
         },
       );
       if (!response.ok) {
-        throw new Error("Noe gikk galt.");
+        throw new Error(tekst("feilmeldinger.innsending"));
       }
       return RefusjonOmsorgspengerResponseDtoSchema.parse(
         await response.json(),

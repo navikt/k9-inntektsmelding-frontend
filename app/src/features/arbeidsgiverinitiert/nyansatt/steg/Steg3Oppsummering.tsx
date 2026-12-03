@@ -7,6 +7,7 @@ import { sendInntektsmeldingArbeidsgiverInitiert } from "~/features/arbeidsgiver
 import { useDocumentTitle } from "~/features/shared/hooks/useDocumentTitle.tsx";
 import { Fremgangsindikator } from "~/features/shared/skjema-moduler/Fremgangsindikator.tsx";
 import { ARBEIDSGIVERINITERT_NYANSATT_ID } from "~/routes/opprett";
+import { tekst } from "~/sprak/tekster";
 import type { OpplysningerDto } from "~/types/api-schemas.ts";
 import { formatStrengTilTall, formatYtelsesnavn } from "~/utils";
 
@@ -21,7 +22,9 @@ export const Steg3Oppsummering = () => {
   useStartPåNyttSteg();
   const opplysninger = useOpplysninger();
   useDocumentTitle(
-    `Oppsummering – inntektsmelding for ${formatYtelsesnavn(opplysninger.ytelse)}`,
+    tekst("nyansatt.oppsummering.oppsummeringInntektsmeldingFor", {
+      ytelse: formatYtelsesnavn(opplysninger.ytelse),
+    }),
   );
 
   const { gyldigInntektsmeldingSkjemaState, inntektsmeldingSkjemaStateError } =
@@ -37,8 +40,9 @@ export const Steg3Oppsummering = () => {
       <Alert className="mt-4 mx-4 ax-md:mx-0" variant="error">
         <Stack gap="space-16">
           <BodyLong>
-            Noe gikk galt med utfyllingen av inntektsmeldingen din. Du må
-            dessverre begynne på nytt.
+            {tekst(
+              "nyansatt.oppsummering.noeGikkGaltMedUtfyllingenAvInntektsmeldingen",
+            )}
           </BodyLong>
           <Button
             data-color="neutral"
@@ -47,7 +51,7 @@ export const Steg3Oppsummering = () => {
             to={`/opprett?ytelseType=${opplysninger.ytelse}`}
             variant="secondary"
           >
-            Start på nytt
+            {tekst("nyansatt.oppsummering.startPaNytt")}
           </Button>
         </Stack>
       </Alert>
@@ -58,7 +62,7 @@ export const Steg3Oppsummering = () => {
     <section>
       <div className="bg-ax-bg-default mt-4 px-5 py-6 rounded-md flex flex-col gap-6">
         <Heading level="2" size="large">
-          Oppsummering
+          {tekst("nyansatt.oppsummering.oppsummering")}
         </Heading>
         <Fremgangsindikator aktivtSteg={3} />
         <Skjemaoppsummering
@@ -125,7 +129,7 @@ function SendInnInntektsmelding({ opplysninger }: SendInnInntektsmeldingProps) {
           to="../refusjon"
           variant="secondary"
         >
-          Forrige steg
+          {tekst("nyansatt.oppsummering.forrigeSteg")}
         </Button>
         <Button
           icon={<PaperplaneIcon aria-hidden />}
@@ -134,7 +138,7 @@ function SendInnInntektsmelding({ opplysninger }: SendInnInntektsmeldingProps) {
           onClick={() => mutate(gyldigInntektsmeldingSkjemaState)}
           variant="primary"
         >
-          Send inn
+          {tekst("nyansatt.oppsummering.sendInn")}
         </Button>
       </div>
     </>

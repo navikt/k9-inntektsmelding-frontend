@@ -1,5 +1,6 @@
 import { BodyLong, Heading, VStack } from "@navikt/ds-react";
 
+import { rikTekst, tekst } from "~/sprak/tekster";
 import {
   capitalize,
   capitalizeSetning,
@@ -25,32 +26,32 @@ export function Ytelsesperiode() {
     <VStack gap="space-16">
       <hr />
       <Heading level="3" size="medium">
-        Periode med {formatYtelsesnavn(ytelse)}
+        {rikTekst("ytelsesperiode.periodeMed", {
+          ytelse: formatYtelsesnavn(ytelse),
+        })}
       </Heading>
       <Informasjonsseksjon
         overskriftsnivå="4"
         kilde={
           opplysninger.forespørselType === "ARBEIDSGIVERINITIERT_UREGISTRERT"
             ? undefined
-            : `Fra søknaden til ${person.fornavn}`
+            : tekst("ytelsesperiode.fraSoknadenTil", {
+                fornavn: person.fornavn,
+              })
         }
-        tittel={`${capitalizeSetning(leggTilGenitiv(person.fornavn))} første dag med ${formatYtelsesnavn(ytelse)}`}
+        tittel={tekst("ytelsesperiode.forsteDagMed", {
+          fornavn: capitalizeSetning(leggTilGenitiv(person.fornavn)),
+          ytelse: formatYtelsesnavn(ytelse),
+        })}
       >
         <BodyLong size="medium">{førsteDag}</BodyLong>
       </Informasjonsseksjon>
-      <HjelpetekstReadMore header="Hva betyr dette?">
+      <HjelpetekstReadMore header={tekst("ytelsesperiode.hvaBetyrDette")}>
         <>
-          Dette er den første dagen den ansatte har søkt om{" "}
-          {formatYtelsesnavn(ytelse)}. Det betyr at vi trenger opplysninger om
-          den ansattes inntekt de siste tre månedene før denne datoen. Vi
-          baserer oss på datoen som er oppgitt i søknaden, du kan derfor ikke
-          endre denne i inntektsmeldingen.
-          <br />
-          <br />
-          Hvis du er usikker på om dato for første fraværsdag er riktig, må du
-          kontakte den ansatte før du sender inntektsmeldingen. Hvis den ansatte
-          endrer søknadsperioden, vil du få en ny oppgave med riktig dato for
-          første fraværsdag.
+          {rikTekst("ytelsesperiode.detteErDenForsteDagenDenAnsatte", {
+            ytelse: formatYtelsesnavn(ytelse),
+            linjeskift: <br />,
+          })}
         </>
       </HjelpetekstReadMore>
     </VStack>

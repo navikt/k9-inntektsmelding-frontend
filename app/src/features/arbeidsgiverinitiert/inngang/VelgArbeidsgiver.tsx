@@ -1,10 +1,13 @@
 import { ComboboxWrapped } from "~/features/shared/react-hook-form-wrappers/ComboboxWrapped";
+import { tekst } from "~/sprak/tekster";
 import { SlåOppArbeidstakerResponseDto } from "~/types/api-schemas.ts";
 
 export function VelgArbeidsgiver({
   data,
   onOptionSelected,
-  description = "Den ansatte har flere arbeidsforhold hos samme arbeidsgiver. Velg hvilken underenhet inntektsmeldingen gjelder for.",
+  description = tekst(
+    "arbeidsforhold.denAnsatteHarFlereArbeidsforholdHosSamme",
+  ),
 }: {
   data?: SlåOppArbeidstakerResponseDto;
   onOptionSelected?: () => void;
@@ -27,11 +30,13 @@ export function VelgArbeidsgiver({
     <ComboboxWrapped
       data-testid="steg-0-combobox-arbeidsgiver"
       description={description}
-      label="Arbeidsgiver"
+      label={tekst("arbeidsforhold.arbeidsgiver")}
       name="organisasjonsnummer"
       onOptionSelected={onOptionSelected}
       options={options}
-      rules={{ required: "Du må velge arbeidsgiver" }}
+      rules={{
+        required: tekst("arbeidsforhold.duMaVelgeArbeidsgiver"),
+      }}
     />
   );
 }

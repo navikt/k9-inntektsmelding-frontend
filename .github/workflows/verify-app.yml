@@ -24,6 +24,8 @@ jobs:
             name: Run end to end tests
           - suite: uu
             name: Run accessibility tests
+          - suite: tekstoversikt
+            name: Run text overview tests
     permissions:
       contents: read
       packages: read

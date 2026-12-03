@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"]
+  },
+  "include": [
+    "tekstoversikt",
+    "src/features/tekstoversikt",
+    "tests/tekstoversikt",
+    "vite.tekstoversikt.config.ts",
+    "playwright.tekstoversikt.config.ts"
+  ],
+  "exclude": []
+}

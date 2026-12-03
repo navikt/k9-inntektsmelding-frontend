@@ -4,6 +4,7 @@ import { FormProvider, useForm } from "react-hook-form";
 
 import { AlleFeltMåFyllesUt } from "~/features/shared/components/AlleFeltMåFyllesUt";
 import { useDocumentTitle } from "~/features/shared/hooks/useDocumentTitle";
+import { tekst } from "~/sprak/tekster";
 import { formatYtelsesnavn } from "~/utils.ts";
 
 import { AnnenÅrsak } from "./AnnenÅrsak";
@@ -15,7 +16,9 @@ export const HentOpplysninger = () => {
   const route = getRouteApi("/opprett");
   const { ytelseType } = route.useSearch();
   useDocumentTitle(
-    `Opprett inntektsmelding for ${formatYtelsesnavn(ytelseType)}`,
+    tekst("inngang.opprettInntektsmeldingFor", {
+      ytelse: formatYtelsesnavn(ytelseType),
+    }),
   );
 
   const formMethods = useForm<FormType>({
@@ -27,7 +30,7 @@ export const HentOpplysninger = () => {
   });
 
   const { name, ...radioGroupProps } = formMethods.register("årsak", {
-    required: "Du må svare på dette spørsmålet",
+    required: tekst("inngang.duMaSvarePaDetteSporsmalet"),
   });
 
   return (
@@ -35,28 +38,30 @@ export const HentOpplysninger = () => {
       <section className="mt-2">
         <div className="bg-ax-bg-default px-5 py-6 rounded-md flex flex-col gap-6">
           <Heading level="2" size="large">
-            Opprett manuell inntektsmelding
+            {tekst("inngang.opprettManuellInntektsmelding")}
           </Heading>
           <AlleFeltMåFyllesUt />
           <RadioGroup
             error={formMethods.formState.errors.årsak?.message}
-            legend="Årsak til at du vil opprette inntektsmelding"
+            legend={tekst("inngang.arsakTilAtDuVilOppretteInntektsmelding")}
             name={name}
           >
             {ytelseType !== "OMSORGSPENGER" && (
               <Radio value="ny_ansatt" {...radioGroupProps}>
-                Ny ansatt som mottar ytelse fra Nav
+                {tekst("inngang.nyAnsattSomMottarYtelseFraNav")}
               </Radio>
             )}
             <Radio
-              description="(Ambassadepersonell, fiskere og internasjonale organisasjoner)"
+              description={tekst(
+                "inngang.ambassadepersonellFiskereOgInternasjonaleOrganisasjoner",
+              )}
               value="unntatt_aaregister"
               {...radioGroupProps}
             >
-              Unntatt registrering i Aa-registeret
+              {tekst("inngang.unntattRegistreringIAaRegisteret")}
             </Radio>
             <Radio value="annen_årsak" {...radioGroupProps}>
-              Annen årsak
+              {tekst("inngang.annenArsak")}
             </Radio>
           </RadioGroup>
           {formMethods.watch("årsak") === "ny_ansatt" && (

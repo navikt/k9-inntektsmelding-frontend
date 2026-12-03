@@ -21,6 +21,7 @@ import { PersonOppslagError } from "~/features/shared/components/PersonOppslagFe
 import { usePersonOppslag } from "~/features/shared/hooks/usePersonOppslag";
 import { DatePickerWrapped } from "~/features/shared/react-hook-form-wrappers/DatePickerWrapped";
 import { ARBEIDSGIVERINITERT_NYANSATT_ID } from "~/routes/opprett";
+import { rikTekst, tekst } from "~/sprak/tekster";
 import { OpplysningerRequest, Ytelsetype } from "~/types/api-schemas.ts";
 
 import { HentOpplysningerError } from "./HentOpplysningerError";
@@ -121,17 +122,19 @@ export function NyAnsattForm({ ytelseType }: { ytelseType: Ytelsetype }) {
         <HStack gap="space-40">
           <TextField
             {...register("fødselsnummer", {
-              required: "Du må oppgi fødselsnummeret til den ansatte",
+              required: tekst(
+                "inngang.nyansatt.duMaOppgiFodselsnummeretTilDenAnsatte",
+              ),
               validate: (value) =>
                 (value && fnr(value).status === "valid") ||
-                "Du må fylle ut et gyldig fødselsnummer",
+                tekst("inngang.nyansatt.duMaFylleUtEtGyldigFodselsnummer"),
               onChange: nullstillFeilmeldinger,
             })}
             error={formState.errors.fødselsnummer?.message}
-            label="Ansattes fødselsnummer"
+            label={tekst("inngang.nyansatt.ansattesFodselsnummer")}
           />
           <VStack gap="space-16">
-            <Label as="p">Navn</Label>
+            <Label as="p">{tekst("inngang.nyansatt.navn")}</Label>
             {hentPersonMutation.data && (
               <BodyShort>
                 {hentPersonMutation.data.fornavn}{" "}
@@ -141,10 +144,14 @@ export function NyAnsattForm({ ytelseType }: { ytelseType: Ytelsetype }) {
           </VStack>
         </HStack>
         <DatePickerWrapped
-          label="Første fraværsdag med refusjon"
+          label={tekst("inngang.nyansatt.forsteFravaersdagMedRefusjon")}
           name="førsteFraværsdag"
           callback={nullstillFeilmeldinger}
-          rules={{ required: "Du må oppgi første fraværsdag med refusjon" }} // TODO: Forklare hvorfor det må oppgis
+          rules={{
+            required: tekst(
+              "inngang.nyansatt.duMaOppgiForsteFravaersdagMedRefusjon",
+            ),
+          }} // TODO: Forklare hvorfor det må oppgis
         />
         <Button
           className="w-fit"
@@ -152,22 +159,27 @@ export function NyAnsattForm({ ytelseType }: { ytelseType: Ytelsetype }) {
           type="submit"
           variant="secondary"
         >
-          Hent opplysninger
+          {tekst("inngang.nyansatt.hentOpplysninger")}
         </Button>
         {visRefusjonsvarsel && (
           <>
             <Alert role="status" variant="warning">
               <BodyLong>
-                Ikke bruk dette refusjonskravet til å stanse en refusjon for en
-                periode som allerede er i gang (løpende periode).
+                {tekst(
+                  "inngang.nyansatt.ikkeBrukDetteRefusjonskravetTilAStanse",
+                )}
               </BodyLong>
               <BodyLong>
-                Hvis du mangler en oppgave om inntektsmelding på Min side -
-                arbeidsgiver, må du{" "}
-                <Link href="https://www.nav.no/arbeidsgiver/kontaktoss">
-                  kontakte Nav på telefon
-                </Link>
-                .
+                {rikTekst(
+                  "inngang.nyansatt.hvisDuManglerEnOppgaveOmInntektsmelding",
+                  {
+                    lenke: (barn) => (
+                      <Link href="https://www.nav.no/arbeidsgiver/kontaktoss">
+                        {barn}
+                      </Link>
+                    ),
+                  },
+                )}
               </BodyLong>
             </Alert>
             <Button
@@ -175,7 +187,7 @@ export function NyAnsattForm({ ytelseType }: { ytelseType: Ytelsetype }) {
               onClick={handleFortsettUtenForespørsel}
               type="button"
             >
-              Fortsett til inntektsmeldingen
+              {tekst("inngang.nyansatt.fortsettTilInntektsmeldingen")}
             </Button>
           </>
         )}
@@ -205,7 +217,7 @@ export function NyAnsattForm({ ytelseType }: { ytelseType: Ytelsetype }) {
             }
             type="button"
           >
-            Opprett inntektsmelding
+            {tekst("inngang.nyansatt.opprettInntektsmelding")}
           </Button>
         )}
       </VStack>

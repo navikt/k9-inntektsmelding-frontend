@@ -11,6 +11,13 @@ on:
       - ".editorconfig"
       - "LICENCE"
       - "CODEOWNERS"
+      - ".github/workflows/tekstoversikt.yml"
+      - "app/tekstoversikt/**"
+      - "app/src/features/tekstoversikt/**"
+      - "app/tests/tekstoversikt/**"
+      - "app/vite.tekstoversikt.config.ts"
+      - "app/playwright.tekstoversikt.config.ts"
+      - "app/tsconfig.tekstoversikt.json"
 
 jobs:
   build-app-k9:

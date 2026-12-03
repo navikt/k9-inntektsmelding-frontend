@@ -31,6 +31,7 @@ import { useFieldArray } from "react-hook-form";
 
 import { AlleFeltMåFyllesUt } from "~/features/shared/components/AlleFeltMåFyllesUt";
 import { Valideringsfeil } from "~/features/shared/components/Valideringsfeil";
+import { rikTekst, tekst } from "~/sprak/tekster";
 import { formatDatoKort } from "~/utils.ts";
 
 import { HjelpetekstAlert } from "../../shared/Hjelpetekst.tsx";
@@ -48,7 +49,9 @@ import { OmsorgspengerFremgangsindikator } from "../visningskomponenter/Omsorgsp
 export const RefusjonOmsorgspengerArbeidsgiverSteg3 = () => {
   useStartPåNyttSteg();
   useDocumentTitle(
-    "Omsorgsdager – søknad om refusjon av omsorgspenger for arbeidsgiver",
+    tekst(
+      "omsorgspenger.fravær.omsorgsdagerSoknadOmRefusjonAvOmsorgspengerFor",
+    ),
   );
 
   const {
@@ -119,26 +122,22 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg3 = () => {
   const { name, ...harDekket10FørsteOmsorgsdagerRadioGroupProps } = register(
     "harDekket10FørsteOmsorgsdager",
     {
-      required:
-        "Du må svare på om dere har dekket de 10 første omsorgsdagene i år",
+      required: tekst("omsorgspenger.fravær.duMaSvarePaOmDereHar"),
     },
   );
 
   return (
     <div className="bg-ax-bg-default rounded-md flex flex-col gap-6">
       <Heading level="2" size="large">
-        Omsorgsdager dere søker refusjon for
+        {tekst("omsorgspenger.fravær.omsorgsdagerDereSokerRefusjonFor")}
       </Heading>
       <OmsorgspengerFremgangsindikator aktivtSteg={3} />
       <GuidePanel className="mb-4">
         <BodyLong>
-          Her oppgir du hvilke dager dere har utbetalt lønn og søker om refusjon
-          fordi den ansatte har brukt omsorgsdager. Dagene må være innenfor
-          samme kalenderår og kan ikke være frem i tid.
+          {tekst("omsorgspenger.fravær.herOppgirDuHvilkeDagerDereHar")}
         </BodyLong>
         <BodyLong>
-          Hvis dere kun har betalt lønn for deler av fraværet, må den ansatte
-          selv søke om omsorgspenger for de dagene dere ikke har utbetalt lønn.
+          {tekst("omsorgspenger.fravær.hvisDereKunHarBetaltLonnFor")}
         </BodyLong>
       </GuidePanel>
       <form onSubmit={onSubmit}>
@@ -146,17 +145,20 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg3 = () => {
           <AlleFeltMåFyllesUt />
           <RadioGroup
             error={formState.errors.harDekket10FørsteOmsorgsdager?.message}
-            legend={`Har dere dekket de 10 første omsorgsdagene i ${årForRefusjon}?`}
+            legend={tekst(
+              "omsorgspenger.fravær.harDereDekketDe10ForsteOmsorgsdagene",
+              { årForRefusjon: årForRefusjon },
+            )}
             name={name}
           >
             <Radio value="ja" {...harDekket10FørsteOmsorgsdagerRadioGroupProps}>
-              Ja
+              {tekst("felles.ja")}
             </Radio>
             <Radio
               value="nei"
               {...harDekket10FørsteOmsorgsdagerRadioGroupProps}
             >
-              Nei
+              {tekst("felles.nei")}
             </Radio>
           </RadioGroup>
           <TiFørsteOmsorgsdagerInfo />
@@ -164,14 +166,17 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg3 = () => {
             {historikkFeilet && (
               <Alert role="status" variant="error">
                 <BodyLong>
-                  {`Kunne ikke hente refusjonskrav dere har sendt inn tidligere i ${årForRefusjon}.`}
+                  {tekst(
+                    "omsorgspenger.fravær.kunneIkkeHenteRefusjonskravDereHarSendt",
+                    { årForRefusjon: årForRefusjon },
+                  )}
                 </BodyLong>
                 <Button
                   type="button"
                   variant="secondary"
                   onClick={() => hentHistorikkPåNytt()}
                 >
-                  Prøv igjen
+                  {tekst("omsorgspenger.fravær.provIgjen")}
                 </Button>
               </Alert>
             )}
@@ -180,11 +185,15 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg3 = () => {
               årForRefusjon={årForRefusjon}
             />
             <FraværHeleDagerListeInput
-              overskrift="Hele dager dere søker refusjon for"
+              overskrift={tekst(
+                "omsorgspenger.fravær.heleDagerDereSokerRefusjonFor",
+              )}
               år={Number(årForRefusjon)}
             />
             <FraværDelerAvDagenListeInput
-              overskrift="Delvise dager dere søker refusjon for"
+              overskrift={tekst(
+                "omsorgspenger.fravær.delviseDagerDereSokerRefusjonFor",
+              )}
               år={Number(årForRefusjon)}
             />
             <DagerSomSkalTrekkes />
@@ -200,7 +209,7 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg3 = () => {
               to={"../2-ansatt-og-arbeidsgiver"}
               variant="secondary"
             >
-              Forrige steg
+              {tekst("omsorgspenger.fravær.forrigeSteg")}
             </Button>
             <Button
               icon={<ArrowRightIcon aria-hidden />}
@@ -208,7 +217,7 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg3 = () => {
               type="submit"
               variant="primary"
             >
-              Neste steg
+              {tekst("omsorgspenger.fravær.nesteSteg")}
             </Button>
           </div>
         </VStack>
@@ -227,12 +236,14 @@ const DagerSomSkalTrekkes = () => {
   return (
     <VStack gap="space-16">
       <Heading level="3" size="small">
-        Dager dere ønsker å trekke
+        {tekst("omsorgspenger.fravær.dagerDereOnskerATrekke")}
       </Heading>
       {fields.map((periode, index) => (
         <Fieldset
           key={periode.id}
-          legend={`Trekkperiode ${index + 1}`}
+          legend={tekst("omsorgspenger.fravær.trekkperiode", {
+            nummer: index + 1,
+          })}
           hideLegend
         >
           <HStack
@@ -246,7 +257,7 @@ const DagerSomSkalTrekkes = () => {
               name={`dagerSomSkalTrekkes.${index}`}
             />
             <Button
-              aria-label="Slett periode"
+              aria-label={tekst("omsorgspenger.fravær.slettPeriode")}
               className="w-fit ax-md:absolute top-9 right-20"
               icon={<TrashIcon aria-hidden />}
               onClick={() => {
@@ -256,7 +267,7 @@ const DagerSomSkalTrekkes = () => {
               type="button"
               variant="tertiary"
             >
-              Slett
+              {tekst("omsorgspenger.fravær.slett")}
             </Button>
           </HStack>
         </Fieldset>
@@ -264,10 +275,7 @@ const DagerSomSkalTrekkes = () => {
       {fields.length > 0 && (
         <>
           <BodyLong className="text-ax-text-neutral-subtle" size="small">
-            Dager eller perioder du legger inn her vil trekke/korrigere
-            tidligere innsendt refusjonskrav for de samme dagene. Skal du endre
-            en dag fra hel dag med refusjon til delvis dag med refusjon, må du
-            bruke feltet over &quot;Delvise dager dere søker refusjon for&quot;.
+            {tekst("omsorgspenger.fravær.dagerEllerPerioderDuLeggerInnHer")}
           </BodyLong>
         </>
       )}
@@ -281,7 +289,7 @@ const DagerSomSkalTrekkes = () => {
           type="button"
           variant="secondary"
         >
-          Legg til periode
+          {tekst("omsorgspenger.fravær.leggTilPeriode")}
         </Button>
       </div>
     </VStack>
@@ -294,10 +302,7 @@ const TiFørsteOmsorgsdagerInfo = () => {
   if (harDekket10FørsteOmsorgsdager === "ja") {
     return (
       <HjelpetekstAlert role="status">
-        Du kan søke om refusjon fra Nav fra og med den 11. dagen hvis den
-        ansatte har rett på flere enn 10 omsorgsdager. Ved kronisk sykt barn
-        over 12 år, og ingen andre barn under 13 år, kan du søke om refusjon fra
-        første fraværsdag.
+        {tekst("omsorgspenger.fravær.duKanSokeOmRefusjonFraNav")}
       </HjelpetekstAlert>
     );
   }
@@ -307,18 +312,13 @@ const TiFørsteOmsorgsdagerInfo = () => {
       <HjelpetekstAlert role="status">
         <VStack gap="space-16">
           <BodyLong>
-            Dere må dekke de første 10 omsorgsdagene hvert kalenderår for
-            ansatte som har barn under 12 år, eller som fyller 12 år det
-            gjeldende året. Du kan søke om refusjon fra Nav fra og med den 11.
-            dagen hvis den ansatte har rett på flere enn 10 omsorgsdager.
+            {tekst("omsorgspenger.fravær.dereMaDekkeDeForste10Omsorgsdagene")}
           </BodyLong>
           <BodyShort>
-            Ved kronisk sykt barn over 12 år, og ingen andre barn under 13 år,
-            kan du søke om refusjon fra første fraværsdag.
+            {tekst("omsorgspenger.fravær.vedKroniskSyktBarnOver12Ar")}
           </BodyShort>
           <BodyLong>
-            Hvis den ansatte ikke har jobbet fire uker før fraværet, kan en
-            unntaksvis søke om refusjon fra første fraværsdag.
+            {tekst("omsorgspenger.fravær.hvisDenAnsatteIkkeHarJobbetFire")}
           </BodyLong>
         </VStack>
       </HjelpetekstAlert>
@@ -373,16 +373,23 @@ const TidligereInnsendinger = ({
     <Box className="bg-ax-bg-neutral-soft p-4">
       <div className="flex justify-between">
         <Label as="p" size="small">
-          {`Tidligere innsendinger for ${årForRefusjon}`}
+          {tekst("omsorgspenger.fravær.tidligereInnsendingerFor", {
+            årForRefusjon: årForRefusjon,
+          })}
         </Label>
-        <BodyShort size="small">FRA Nav</BodyShort>
+        <BodyShort size="small">
+          {tekst("omsorgspenger.fravær.fraNav")}
+        </BodyShort>
       </div>
       {tidligereInnsendinger.length > 5 && (
         <Detail>
-          {`Viser ${Math.min(
-            antallInnsendingerSomSkalVises,
-            tidligereInnsendinger.length,
-          )} av ${tidligereInnsendinger.length} innsendinger`}
+          {tekst("omsorgspenger.fravær.viserAvInnsendinger", {
+            antallInnsendingerSomSkalVises: Math.min(
+              antallInnsendingerSomSkalVises,
+              tidligereInnsendinger.length,
+            ),
+            antall: tidligereInnsendinger.length,
+          })}
         </Detail>
       )}
       <Accordion className="bg-ax-bg-neutral-soft mt-4" indent>
@@ -390,9 +397,11 @@ const TidligereInnsendinger = ({
           {innsendingerSomSkalVises?.map((innsending) => (
             <Accordion.Item key={innsending.id}>
               <Accordion.Header className="text-ax-text-accent-subtle">
-                {innsending.erRefusjon
-                  ? "Refusjonskrav - sendt inn"
-                  : "Inntektsmelding - sendt inn"}{" "}
+                {tekst(
+                  innsending.erRefusjon
+                    ? "omsorgspenger.fravær.refusjonskravSendtInn"
+                    : "omsorgspenger.fravær.inntektsmeldingSendtInn",
+                )}{" "}
                 {formatDatoKort(innsending.opprettetDato)}
               </Accordion.Header>
               <Accordion.Content className="pl-5 mt-4 border-l-2! border-solid! border-ax-bg-neutral-soft! border-y-0! border-r-0!">
@@ -401,16 +410,22 @@ const TidligereInnsendinger = ({
                     <div>
                       <div className="flex gap-2 items-center">
                         <Label as="p">
-                          {innsending.erRefusjon
-                            ? "Hele dager dere søkte refusjon for"
-                            : "Dager med oppgitt fravær"}
+                          {tekst(
+                            innsending.erRefusjon
+                              ? "omsorgspenger.fravær.heleDagerDereSokteRefusjonFor"
+                              : "omsorgspenger.fravær.dagerMedOppgittFravaer",
+                          )}
                         </Label>
                         {!innsending.erRefusjon && (
                           <div className="bg-ax-bg-neutral-soft">
-                            <HelpText title="Dager med oppgitt fravær">
-                              Hvis den ansatte har hatt oppgitt fravær deler av
-                              dagen, viser vi kun datoen for fraværet og ikke
-                              antall timer fra inntektsmeldingen
+                            <HelpText
+                              title={tekst(
+                                "omsorgspenger.fravær.dagerMedOppgittFravaer",
+                              )}
+                            >
+                              {tekst(
+                                "omsorgspenger.fravær.hvisDenAnsatteHarHattOppgittFravaer",
+                              )}
                             </HelpText>
                           </div>
                         )}
@@ -420,8 +435,10 @@ const TidligereInnsendinger = ({
                           <List data-aksel-migrated-v8>
                             {innsending.heleDager?.map((dag) => (
                               <List.Item key={dag.fom}>
-                                {formatDatoKort(new Date(dag.fom))} -{" "}
-                                {formatDatoKort(new Date(dag.tom))}
+                                {rikTekst("omsorgspenger.fravær.periode", {
+                                  fraDato: formatDatoKort(new Date(dag.fom)),
+                                  tilDato: formatDatoKort(new Date(dag.tom)),
+                                })}
                               </List.Item>
                             ))}
                           </List>
@@ -435,15 +452,19 @@ const TidligereInnsendinger = ({
                         <Dropdown.Menu.Divider />
                         <div className="mt-4">
                           <Label as="p">
-                            Delvise dager dere søkte refusjon for
+                            {tekst(
+                              "omsorgspenger.fravær.delviseDagerDereSokteRefusjonFor",
+                            )}
                           </Label>
                           <div className="flex flex-col gap-2 mt-1">
                             <Box marginBlock="space-16" asChild>
                               <List data-aksel-migrated-v8>
                                 {innsending.delviseDager?.map((dag) => (
                                   <List.Item key={dag.dato}>
-                                    {formatDatoKort(new Date(dag.dato))} -{" "}
-                                    {dag.timer} timer
+                                    {rikTekst("omsorgspenger.fravær.timer", {
+                                      dato: formatDatoKort(new Date(dag.dato)),
+                                      timer: dag.timer,
+                                    })}
                                   </List.Item>
                                 ))}
                               </List>
@@ -457,7 +478,11 @@ const TidligereInnsendinger = ({
                       <div>
                         <Dropdown.Menu.Divider />
                         <div className="mt-4">
-                          <Label as="p">Dager dere ønsker å trekke</Label>
+                          <Label as="p">
+                            {tekst(
+                              "omsorgspenger.fravær.dagerDereOnskerATrekke",
+                            )}
+                          </Label>
                           <div className="flex flex-col gap-2 mt-1">
                             <Box marginBlock="space-16" asChild>
                               <List data-aksel-migrated-v8>
@@ -487,12 +512,11 @@ const TidligereInnsendinger = ({
           type="button"
           variant="tertiary"
         >
-          Vis flere
+          {tekst("omsorgspenger.fravær.visFlere")}
         </Button>
       )}
       <Detail className="mt-4">
-        Har dere brukt lønns- og personalsystem eller Altinn for å sende inn
-        inntektsmelding for omsorgspenger vil de ikke vises i listen over.
+        {tekst("omsorgspenger.fravær.harDereBruktLonnsOgPersonalsystemEller")}
       </Detail>
     </Box>
   );

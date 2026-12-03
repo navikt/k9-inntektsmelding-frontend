@@ -4,6 +4,7 @@ import { useLocation } from "@tanstack/react-router";
 import { useFieldArray, useFormContext } from "react-hook-form";
 
 import { DateRangePickerWrapped } from "~/features/shared/react-hook-form-wrappers/DateRangePickerWrapped.tsx";
+import { tekst } from "~/sprak/tekster";
 
 import { OmsorgspengerFravær } from "./omsorgspengerFraværSchema";
 
@@ -47,7 +48,9 @@ export const FraværHeleDagerListeInput = ({
       {fields.map((periode, index) => (
         <Fieldset
           key={periode.id}
-          legend={`Fraværsperiode ${index + 1}`}
+          legend={tekst("fravær.heleDager.fravaersperiode", {
+            nummer: index + 1,
+          })}
           hideLegend
         >
           <HStack
@@ -59,7 +62,7 @@ export const FraværHeleDagerListeInput = ({
               name={`fraværHeleDager.${index}`}
               rules={{
                 fom: {
-                  required: "Du må oppgi fra og med dato",
+                  required: tekst("fravær.heleDager.duMaOppgiFraOgMedDato"),
                   validate: () => {
                     if (!erAGIUnntattAaregister) return true;
                     const allePerioder = getValues("fraværHeleDager");
@@ -73,12 +76,14 @@ export const FraværHeleDagerListeInput = ({
                         !(aktivPeriode.tom < p.fom || aktivPeriode.fom > p.tom),
                     );
                     return overlap
-                      ? "Perioden overlapper med en annen periode"
+                      ? tekst(
+                          "fravær.heleDager.periodenOverlapperMedEnAnnenPeriode",
+                        )
                       : true;
                   },
                 },
                 tom: {
-                  required: "Du må oppgi til og med dato",
+                  required: tekst("fravær.heleDager.duMaOppgiTilOgMedDato"),
                   validate: () => {
                     if (!erAGIUnntattAaregister) return true;
                     const allePerioder = getValues("fraværHeleDager");
@@ -92,14 +97,16 @@ export const FraværHeleDagerListeInput = ({
                         !(aktivPeriode.tom < p.fom || aktivPeriode.fom > p.tom),
                     );
                     return overlap
-                      ? "Perioden overlapper med en annen periode"
+                      ? tekst(
+                          "fravær.heleDager.periodenOverlapperMedEnAnnenPeriode",
+                        )
                       : true;
                   },
                 },
               }}
             />
             <Button
-              aria-label="Slett periode"
+              aria-label={tekst("fravær.heleDager.slettPeriode")}
               className="w-fit ax-md:absolute top-9 right-20"
               icon={<TrashIcon aria-hidden />}
               onClick={() => remove(index)}
@@ -107,7 +114,7 @@ export const FraværHeleDagerListeInput = ({
               type="button"
               variant="tertiary"
             >
-              Slett
+              {tekst("fravær.heleDager.slett")}
             </Button>
           </HStack>
         </Fieldset>
@@ -120,7 +127,7 @@ export const FraværHeleDagerListeInput = ({
           type="button"
           variant="secondary"
         >
-          Legg til periode
+          {tekst("fravær.heleDager.leggTilPeriode")}
         </Button>
       </div>
     </VStack>

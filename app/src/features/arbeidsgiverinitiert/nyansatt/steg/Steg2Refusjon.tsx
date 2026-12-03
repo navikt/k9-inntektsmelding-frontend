@@ -9,6 +9,7 @@ import { AlleFeltMåFyllesUt } from "~/features/shared/components/AlleFeltMåFyl
 import { useOpplysninger } from "~/features/shared/hooks/useOpplysninger.tsx";
 import { Fremgangsindikator } from "~/features/shared/skjema-moduler/Fremgangsindikator.tsx";
 import { ARBEIDSGIVERINITERT_NYANSATT_ID } from "~/routes/opprett";
+import { rikTekst, tekst } from "~/sprak/tekster";
 import { formatDatoKort, formatYtelsesnavn } from "~/utils";
 
 import { PersonOppslagError } from "../../../shared/components/PersonOppslagFeil.tsx";
@@ -28,8 +29,8 @@ export type RefusjonForm = {
   førsteFraværsdag: string;
 } & Pick<InntektsmeldingSkjemaStateAGINyansatt, "refusjon">;
 
-const førsteFraværsdagFremoverItidFeilmeldingHeading =
-  "Du kan ikke endre denne datoen fremover i tid.";
+const førsteFraværsdagFremoverItidFeilmeldingHeading = () =>
+  tekst("nyansatt.refusjon.duKanIkkeEndreDenneDatoenFremover");
 
 export function Steg2Refusjon() {
   useStartPåNyttSteg();
@@ -38,7 +39,9 @@ export function Steg2Refusjon() {
     getRouteApi("/agi/$id").useLoaderData();
 
   useDocumentTitle(
-    `Refusjon – inntektsmelding for ${formatYtelsesnavn(opplysninger.ytelse)}`,
+    tekst("nyansatt.refusjon.refusjonInntektsmeldingFor", {
+      ytelse: formatYtelsesnavn(opplysninger.ytelse),
+    }),
   );
 
   const { inntektsmeldingSkjemaState, setInntektsmeldingSkjemaState } =
@@ -88,7 +91,7 @@ export function Steg2Refusjon() {
         sisteInntektsmeldingFørsteFraværsdag;
       return førsteFraværsdagTidligereInnsending &&
         isAfter(førsteFraværsdag, førsteFraværsdagTidligereInnsending)
-        ? førsteFraværsdagFremoverItidFeilmeldingHeading
+        ? førsteFraværsdagFremoverItidFeilmeldingHeading()
         : undefined;
     };
 
@@ -161,15 +164,17 @@ export function Steg2Refusjon() {
           onSubmit={onSubmit}
         >
           <Heading level="2" size="large">
-            Refusjon
+            {tekst("nyansatt.refusjon.refusjon")}
           </Heading>
           <Fremgangsindikator aktivtSteg={2} />
           <AlleFeltMåFyllesUt />
           <DatePickerWrapped
-            label="Første fraværsdag med refusjon"
+            label={tekst("nyansatt.refusjon.forsteFravaersdagMedRefusjon")}
             name="førsteFraværsdag"
             rules={{
-              required: "Du må oppgi første fraværsdag med refusjon",
+              required: tekst(
+                "nyansatt.refusjon.duMaOppgiForsteFravaersdagMedRefusjon",
+              ),
               validate:
                 prøverÅSetteFørsteFraværsdagLengerFremITidEnnSisteInntektsmelding,
             }}
@@ -186,21 +191,25 @@ export function Steg2Refusjon() {
               <Alert role="status" variant="warning">
                 <Stack gap="space-8">
                   <Heading level="3" size="small" spacing>
-                    {førsteFraværsdagFremoverItidFeilmeldingHeading}
+                    {førsteFraværsdagFremoverItidFeilmeldingHeading()}
                   </Heading>
                   <BodyLong>
-                    Første fraværsdag i forrige innsending var{" "}
-                    <span className="font-ax-bold">
-                      {formatDatoKort(
-                        new Date(sisteInntektsmeldingFørsteFraværsdag),
-                      )}
-                    </span>
-                    .
+                    {rikTekst(
+                      "nyansatt.refusjon.forsteFravaersdagIForrigeInnsendingVar",
+                      {
+                        markering: (barn) => (
+                          <span className="font-ax-bold">{barn}</span>
+                        ),
+                        dato: formatDatoKort(
+                          new Date(sisteInntektsmeldingFørsteFraværsdag),
+                        ),
+                      },
+                    )}
                   </BodyLong>
                   <BodyLong>
-                    Skal du endre datoen dere ønsker refusjon fra fremover i
-                    tid, må du legge inn endringen under punktet «Ja, men kun
-                    deler av perioden eller varierende beløp».
+                    {tekst(
+                      "nyansatt.refusjon.skalDuEndreDatoenDereOnskerRefusjon",
+                    )}
                   </BodyLong>
                 </Stack>
               </Alert>
@@ -214,7 +223,7 @@ export function Steg2Refusjon() {
               to="../dine-opplysninger"
               variant="secondary"
             >
-              Forrige steg
+              {tekst("nyansatt.refusjon.forrigeSteg")}
             </Button>
             <Button
               disabled={
@@ -227,7 +236,7 @@ export function Steg2Refusjon() {
               type="submit"
               variant="primary"
             >
-              Neste steg
+              {tekst("nyansatt.refusjon.nesteSteg")}
             </Button>
           </div>
         </form>

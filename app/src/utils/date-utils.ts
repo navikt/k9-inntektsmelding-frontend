@@ -1,5 +1,6 @@
 import dayjs from "dayjs";
 
+import { hentIntlSpråk } from "~/sprak/sprak";
 import { capitalizeSetning } from "~/utils";
 
 /**
@@ -35,9 +36,9 @@ export function isSameDate(date1: Date, date2: Date): boolean {
 }
 
 export function navnPåMåned(date: string) {
-  const måned = new Intl.DateTimeFormat("no", { month: "long" }).format(
-    new Date(date),
-  );
+  const måned = new Intl.DateTimeFormat(hentIntlSpråk(), {
+    month: "long",
+  }).format(new Date(date));
 
   return capitalizeSetning(måned) ?? "";
 }

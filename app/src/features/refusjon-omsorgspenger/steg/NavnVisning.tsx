@@ -2,6 +2,7 @@ import { BodyShort, Loader } from "@navikt/ds-react";
 import { useQuery } from "@tanstack/react-query";
 import { getRouteApi } from "@tanstack/react-router";
 
+import { tekst } from "~/sprak/tekster";
 import { lagFulltNavn } from "~/utils.ts";
 
 import { hentArbeidstakerOptions } from "../api/queries.ts";
@@ -30,7 +31,9 @@ export const NavnVisning = () => {
   if (isLoading) {
     return (
       <div className="mt-5" role="status">
-        <Loader title="Henter informasjon" />
+        <Loader
+          title={tekst("omsorgspenger.personoppslag.henterInformasjon")}
+        />
       </div>
     );
   }
@@ -67,7 +70,7 @@ export const NavnVisning = () => {
   if (fantIngenPersoner) {
     return (
       <BodyShort className="flex-1 flex flex-col justify-center">
-        Fant ikke person
+        {tekst("omsorgspenger.personoppslag.fantIkkePerson")}
       </BodyShort>
     );
   }
@@ -75,7 +78,7 @@ export const NavnVisning = () => {
   if (error) {
     return (
       <BodyShort className="flex-1 flex flex-col justify-center">
-        Kunne ikke hente data
+        {tekst("omsorgspenger.personoppslag.kunneIkkeHenteData")}
       </BodyShort>
     );
   }
