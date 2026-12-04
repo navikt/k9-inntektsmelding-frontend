@@ -49,7 +49,7 @@ export const Kvittering = ({
     setBreadcrumbs([
       {
         title: minSideTittel,
-        url: "/arbeidsgiver/min-side",
+        url: "/min-side-arbeidsgiver",
       },
       {
         title: kvitteringTittel,
