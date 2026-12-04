@@ -1,6 +1,7 @@
 import { TextField, TextFieldProps } from "@navikt/ds-react";
 import { useController } from "react-hook-form";
 
+import { tekst } from "~/sprak/tekster";
 import { formatStrengTilTall } from "~/utils.ts";
 import { validateInntekt } from "~/validators";
 
@@ -13,8 +14,10 @@ type FormattertTallTextFieldProps = TextFieldProps & {
 
 const påkrevdFeilmelding = (ledetekst: TextFieldProps["label"]) =>
   typeof ledetekst === "string"
-    ? `Du må oppgi ${ledetekst.toLocaleLowerCase("nb")}`
-    : "Du må fylle ut feltet";
+    ? tekst("tallfelt.duMaOppgi", {
+        ledetekst: ledetekst.toLocaleLowerCase("nb"),
+      })
+    : tekst("tallfelt.duMaFylleUtFeltet");
 
 /** Et tekstfelt som formaterer innholdet til et tall med tusenvise mellomrom. */
 export const FormattertTallTextField = ({

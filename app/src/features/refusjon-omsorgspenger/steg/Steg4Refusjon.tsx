@@ -20,6 +20,7 @@ import { useFormContext } from "react-hook-form";
 import { hentGrunnbeløpOptions } from "~/api/queries.ts";
 import { AlleFeltMåFyllesUt } from "~/features/shared/components/AlleFeltMåFyllesUt";
 import { Valideringsfeil } from "~/features/shared/components/Valideringsfeil";
+import { tekst } from "~/sprak/tekster";
 
 import { useDocumentTitle } from "../../shared/hooks/useDocumentTitle.tsx";
 import { useStartPåNyttSteg } from "../../shared/hooks/useStartPåNyttSteg.tsx";
@@ -32,7 +33,7 @@ import { OmsorgspengerFremgangsindikator } from "../visningskomponenter/Omsorgsp
 export const RefusjonOmsorgspengerArbeidsgiverSteg4 = () => {
   useStartPåNyttSteg();
   useDocumentTitle(
-    "Refusjon – søknad om refusjon av omsorgspenger for arbeidsgiver",
+    tekst("omsorgspenger.refusjon.refusjonSoknadOmRefusjonAvOmsorgspengerFor"),
   );
 
   const { handleSubmit, getValues, setValue } = useSkjemaState();
@@ -97,18 +98,14 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg4 = () => {
   return (
     <div className="bg-ax-bg-default rounded-md flex flex-col gap-6">
       <Heading level="2" size="large">
-        Beregnet månedslønn for refusjon
+        {tekst("omsorgspenger.refusjon.beregnetManedslonnForRefusjon")}
       </Heading>
       <OmsorgspengerFremgangsindikator aktivtSteg={4} />
       <GuidePanel className="mb-4">
         <BodyLong>
-          Vi har forhåndsutfylt beregnet månedsbeløp ut fra opplysninger i
-          A-ordningen. Vurder om beløpet er riktig, eller gjør endringer hvis
-          noe ikke stemmer. Beregnet månedslønn danner grunnlaget for hva dere
-          kan få i refusjon. Hvis fraværet er lavere enn 100 prosent, tar Nav
-          hensyn til det når vi utbetaler refusjon. Refusjonen vil være
-          begrenset opp til en maksimal årslønn på seks ganger grunnbeløpet
-          (6G).
+          {tekst(
+            "omsorgspenger.refusjon.viHarForhandsutfyltBeregnetManedsbelopUtFra",
+          )}
         </BodyLong>
       </GuidePanel>
       <form onSubmit={onSubmit}>
@@ -128,12 +125,14 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg4 = () => {
             </Inntekt>
           ) : isLoading ? (
             <div className="my-4 flex justify-center" role="status">
-              <Loader title="Henter inntekt" />
+              <Loader title={tekst("omsorgspenger.refusjon.henterInntekt")} />
             </div>
           ) : isError ? (
             <>
               <Alert role="alert" variant="error">
-                Inntektsopplysninger kunne ikke hentes.
+                {tekst(
+                  "omsorgspenger.refusjon.inntektsopplysningerKunneIkkeHentes",
+                )}
               </Alert>
               <div>
                 <Button
@@ -141,7 +140,9 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg4 = () => {
                   onClick={() => refetch()}
                   variant="secondary"
                 >
-                  Forsøk å hente inntektsopplysninger på nytt
+                  {tekst(
+                    "omsorgspenger.refusjon.forsokAHenteInntektsopplysningerPaNytt",
+                  )}
                 </Button>
               </div>
             </>
@@ -154,7 +155,7 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg4 = () => {
               to="../3-omsorgsdager"
               variant="secondary"
             >
-              Forrige steg
+              {tekst("omsorgspenger.refusjon.forrigeSteg")}
             </Button>
             <Button
               disabled={!inntektsopplysninger}
@@ -163,7 +164,7 @@ export const RefusjonOmsorgspengerArbeidsgiverSteg4 = () => {
               type="submit"
               variant="primary"
             >
-              Neste steg
+              {tekst("omsorgspenger.refusjon.nesteSteg")}
             </Button>
           </div>
         </VStack>
@@ -188,8 +189,7 @@ function Over6GAlert() {
   if (erInntektOver6G) {
     return (
       <Alert role="status" variant="info">
-        Nav utbetaler opptil 6G av årslønnen. Du skal likevel føre opp den
-        lønnen dere utbetaler til den ansatte i sin helhet.
+        {tekst("omsorgspenger.refusjon.navUtbetalerOpptil6gAvArslonnenDu")}
       </Alert>
     );
   }

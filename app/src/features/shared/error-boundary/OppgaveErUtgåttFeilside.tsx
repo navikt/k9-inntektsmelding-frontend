@@ -10,9 +10,10 @@ import {
 import { PageBlock } from "@navikt/ds-react/Page";
 
 import { useDocumentTitle } from "~/features/shared/hooks/useDocumentTitle";
+import { tekst } from "~/sprak/tekster";
 
 export const OppgaveErUtgåttFeilside = () => {
-  useDocumentTitle("Oppgaven er utgått");
+  useDocumentTitle(tekst("utgåttOppgave.oppgavenErUtgatt"));
 
   return (
     <Page>
@@ -23,19 +24,15 @@ export const OppgaveErUtgåttFeilside = () => {
               <VStack align="start" gap="space-48">
                 <div>
                   <Heading level="1" size="large" spacing>
-                    Oppgaven er utgått
+                    {tekst("utgåttOppgave.oppgavenErUtgatt")}
                   </Heading>
                   <BodyShort spacing>
-                    Det er ikke lenger nødvendig å sende denne
-                    inntektsmeldingen. Det kan være fordi søknaden er trukket,
-                    avslått eller at Nav har laget ny oppgave på grunn av
-                    viktige endringer i søknaden. Kontakt din ansatte hvis du er
-                    usikker på status på søknaden.
+                    {tekst("utgåttOppgave.detErIkkeLengerNodvendigASende")}
                   </BodyShort>
                 </div>
 
                 <Button as="a" href="/min-side-arbeidsgiver">
-                  Gå til Min side – arbeidsgiver
+                  {tekst("utgåttOppgave.gaTilMinSideArbeidsgiver")}
                 </Button>
               </VStack>
             </VStack>

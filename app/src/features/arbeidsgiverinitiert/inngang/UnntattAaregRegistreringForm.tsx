@@ -12,6 +12,7 @@ import {
 import { ComboboxWrapped } from "~/features/shared/react-hook-form-wrappers/ComboboxWrapped";
 import { DatePickerWrapped } from "~/features/shared/react-hook-form-wrappers/DatePickerWrapped";
 import { ARBEIDSGIVERINITIERT_UNNTATT_AAREGISTER_ID } from "~/routes/opprett";
+import { tekst } from "~/sprak/tekster";
 import { OpplysningerRequest, Ytelsetype } from "~/types/api-schemas.ts";
 
 import { HentOpplysningerError } from "./HentOpplysningerError";
@@ -120,27 +121,37 @@ export function UnntattAaregRegistreringForm({
       <VStack gap="space-32">
         <TextField
           {...register("fødselsnummer", {
-            required: "Du må oppgi fødselsnummeret til den ansatte",
+            required: tekst(
+              "inngang.unntattAaRegister.duMaOppgiFodselsnummeretTilDenAnsatte",
+            ),
             validate: (value: string) =>
               (value && fnr(value).status === "valid") ||
-              "Du må fylle ut et gyldig fødselsnummer",
+              tekst(
+                "inngang.unntattAaRegister.duMaFylleUtEtGyldigFodselsnummer",
+              ),
             onChange: nullstillFeilmeldinger,
           })}
           error={formState.errors.fødselsnummer?.message}
-          label="Ansattes fødselsnummer"
+          label={tekst("inngang.unntattAaRegister.ansattesFodselsnummer")}
           className="max-w-xs"
         />
         <DatePickerWrapped
-          label="Første fraværsdag"
+          label={tekst("inngang.unntattAaRegister.forsteFravaersdag")}
           name="førsteFraværsdag"
           callback={nullstillFeilmeldinger}
-          rules={{ required: "Du må oppgi første fraværsdag" }}
+          rules={{
+            required: tekst(
+              "inngang.unntattAaRegister.duMaOppgiForsteFravaersdag",
+            ),
+          }}
         />
         {organisasjoner && organisasjoner.length > 1 && (
           <ComboboxWrapped
             data-testid="steg-0-combobox-arbeidsgiver"
-            description="Velg hvilken underenhet inntektsmeldingen gjelder for."
-            label="Arbeidsgiver"
+            description={tekst(
+              "inngang.unntattAaRegister.velgHvilkenUnderenhetInntektsmeldingenGjelderFor",
+            )}
+            label={tekst("inngang.unntattAaRegister.arbeidsgiver")}
             name="organisasjonsnummer"
             shouldUnregister
             onOptionSelected={nullstillFeilmeldinger}
@@ -152,7 +163,11 @@ export function UnntattAaregRegistreringForm({
                 value: organisasjon.organisasjonsnummer,
                 label: `${organisasjon.organisasjonsnavn} (${organisasjon.organisasjonsnummer})`,
               }))}
-            rules={{ required: "Du må velge arbeidsgiver" }}
+            rules={{
+              required: tekst(
+                "inngang.unntattAaRegister.duMaVelgeArbeidsgiver",
+              ),
+            }}
           />
         )}
         <Button
@@ -162,13 +177,17 @@ export function UnntattAaregRegistreringForm({
           type="submit"
           variant="secondary"
         >
-          {organisasjoner && organisasjoner.length > 1
-            ? "Opprett inntektsmelding"
-            : "Hent opplysninger"}
+          {tekst(
+            organisasjoner && organisasjoner.length > 1
+              ? "inngang.unntattAaRegister.opprettInntektsmelding"
+              : "inngang.unntattAaRegister.hentOpplysninger",
+          )}
         </Button>
         {organisasjonerQuery.isError && (
           <Alert role="alert" variant="error">
-            Kunne ikke hente virksomhetene dine. Prøv igjen.
+            {tekst(
+              "inngang.unntattAaRegister.kunneIkkeHenteVirksomheteneDineProvIgjen",
+            )}
             <Button
               className="mt-4"
               type="button"
@@ -176,20 +195,22 @@ export function UnntattAaregRegistreringForm({
               loading={organisasjonerQuery.isFetching}
               onClick={() => organisasjonerQuery.refetch()}
             >
-              Prøv igjen
+              {tekst("inngang.unntattAaRegister.provIgjen")}
             </Button>
           </Alert>
         )}
         {organisasjoner?.length === 0 && (
           <Alert role="status" variant="warning">
-            Vi finner ingen virksomheter du har tilgang til. Sjekk tilgangene
-            dine i Altinn.
+            {tekst(
+              "inngang.unntattAaRegister.viFinnerIngenVirksomheterDuHarTilgang",
+            )}
           </Alert>
         )}
         {erOppslagetUtdatert && (
           <Alert variant="warning" role="alert">
-            Opplysningene ble endret under henting. Prøv igjen med de oppdaterte
-            opplysningene.
+            {tekst(
+              "inngang.unntattAaRegister.opplysningeneBleEndretUnderHentingProvIgjen",
+            )}
           </Alert>
         )}
         <HentOpplysningerError error={opprettOpplysningerMutation.error} />

@@ -18,6 +18,7 @@ import { InntektsmeldingSkjemaStateValid } from "~/features/inntektsmelding/fron
 import { AlleFeltMåFyllesUt } from "~/features/shared/components/AlleFeltMåFyllesUt";
 import { useHjelpetekst } from "~/features/shared/Hjelpetekst";
 import { useOpplysninger } from "~/features/shared/hooks/useOpplysninger";
+import { rikTekst, tekst } from "~/sprak/tekster";
 import type { OpplysningerDto } from "~/types/api-schemas.ts";
 import {
   capitalizeSetning,
@@ -57,7 +58,9 @@ export const DineOpplysninger = <T extends MinimalSkjemaState>({
 }) => {
   const opplysninger = useOpplysninger();
   useDocumentTitle(
-    `Dine opplysninger – inntektsmelding for ${formatYtelsesnavn(opplysninger.ytelse)}`,
+    tekst("dineOpplysninger.dineOpplysningerInntektsmeldingFor", {
+      ytelse: formatYtelsesnavn(opplysninger.ytelse),
+    }),
   );
 
   const innsenderNavn = lagFulltNavn(opplysninger.innsender);
@@ -83,14 +86,12 @@ export const DineOpplysninger = <T extends MinimalSkjemaState>({
       {erTidligereSendInnFraAltinn && (
         <Alert className="mb-4" variant="warning">
           <Heading level="2" size="xsmall" spacing>
-            Inntektsmelding er sendt inn via Altinn eller lønns- og
-            personalsystem
+            {tekst("dineOpplysninger.inntektsmeldingErSendtInnViaAltinnEller")}
           </Heading>
           <BodyLong>
-            Dere har tidligere sendt inn inntektsmelding for denne perioden via
-            Altinn eller bedriftens lønns- og personalsystem. Vi klarer derfor
-            ikke vise inntektsmeldingen. For å korrigere eller melde fra om
-            endringer kan du fylle ut nytt skjema her.
+            {tekst(
+              "dineOpplysninger.dereHarTidligereSendtInnInntektsmeldingFor",
+            )}
           </BodyLong>
         </Alert>
       )}
@@ -101,7 +102,7 @@ export const DineOpplysninger = <T extends MinimalSkjemaState>({
       >
         <div className="bg-ax-bg-default px-5 py-6 rounded-md flex flex-col gap-6">
           <Heading level="2" size="large">
-            Dine opplysninger
+            {tekst("dineOpplysninger.dineOpplysninger")}
           </Heading>
           <Fremgangsindikator aktivtSteg={1} />
           <AlleFeltMåFyllesUt />
@@ -110,36 +111,36 @@ export const DineOpplysninger = <T extends MinimalSkjemaState>({
           <Personinformasjon opplysninger={opplysninger} />
           <Informasjonsseksjon
             className="col-span-2"
-            kilde="Fra Altinn og Folkeregisteret"
-            tittel="Kontaktinformasjon for arbeidsgiver"
+            kilde={tekst("dineOpplysninger.fraAltinnOgFolkeregisteret")}
+            tittel={tekst("dineOpplysninger.kontaktinformasjonForArbeidsgiver")}
           >
             <HGrid align="start" columns={{ sm: 1, md: 2 }} gap="space-20">
               <TextField
                 className="w-full"
                 {...register("navn", {
-                  required: "Du må oppgi navn",
+                  required: tekst("kontaktperson.navn.påkrevd"),
                   maxLength: {
                     value: 100,
-                    message: "Navn kan ikke være lenger enn 100 tegn",
+                    message: tekst("kontaktperson.navn.forLangt"),
                   },
                 })}
                 autoComplete="name"
                 error={formState.errors.navn?.message}
-                label="Navn"
+                label={tekst("kontaktperson.navn.label")}
                 size="medium"
               />
               <TextField
                 className="w-full"
                 {...register("telefonnummer", {
-                  required: "Du må oppgi telefonnummer",
+                  required: tekst("kontaktperson.telefon.påkrevd"),
                   // Sjekke 8 siffer, eller landskode og vilkårlig antall siffer
                   validate: (data) =>
                     /^(\d{8}|\+\d+)$/.test(data) ||
-                    "Telefonnummer må være 8 siffer eller ha landskode",
+                    tekst("kontaktperson.telefon.ugyldig"),
                 })}
                 autoComplete="tel"
                 error={formState.errors.telefonnummer?.message}
-                label="Telefon"
+                label={tekst("kontaktperson.telefon.label")}
                 size="medium"
                 type="tel"
               />
@@ -147,14 +148,12 @@ export const DineOpplysninger = <T extends MinimalSkjemaState>({
             {vis && (
               <Alert variant="info">
                 <Heading level="4" size="xsmall" spacing>
-                  Er kontaktinformasjonen riktig?
+                  {tekst("dineOpplysninger.erKontaktinformasjonenRiktig")}
                 </Heading>
                 <BodyLong>
-                  Hvis vi har spørsmål om inntektsmeldingen, er det viktig at vi
-                  får kontakt med deg. Bruk derfor direktenummeret ditt i stedet
-                  for nummeret til sentralbordet. Hvis du vet at du vil være
-                  utilgjengelig fremover, kan du endre til en annen
-                  kontaktperson.
+                  {tekst(
+                    "dineOpplysninger.hvisViHarSporsmalOmInntektsmeldingenEr",
+                  )}
                 </BodyLong>
               </Alert>
             )}
@@ -167,7 +166,7 @@ export const DineOpplysninger = <T extends MinimalSkjemaState>({
             type="submit"
             variant="primary"
           >
-            Bekreft og gå videre
+            {tekst("dineOpplysninger.bekreftOgGaVidere")}
           </Button>
         </div>
       </form>
@@ -191,7 +190,9 @@ const Intro = ({ opplysninger }: IntroProps) => {
 
   const beskrivelseAvYtelse = () => {
     if (opplysninger.ytelse === "OMSORGSPENGER") {
-      return "utbetaling av omsorgspenger (hjemme med sykt barn)";
+      return tekst(
+        "dineOpplysninger.utbetalingAvOmsorgspengerHjemmeMedSyktBarn",
+      );
     }
     return formatYtelsesnavn(opplysninger.ytelse);
   };
@@ -200,25 +201,28 @@ const Intro = ({ opplysninger }: IntroProps) => {
     <GuidePanel className="mb-4 col-span-2">
       <div className="flex flex-col gap-4">
         <BodyShort size="large" weight="semibold">
-          Hei {capitalizeSetning(opplysninger.innsender.fornavn)}!
+          {rikTekst("dineOpplysninger.hei", {
+            fornavn: capitalizeSetning(opplysninger.innsender.fornavn),
+          })}
         </BodyShort>
         <BodyLong>
-          <strong>
-            {fulltNavnSøker} ({formatFødselsnummer(person.fødselsnummer)})
-          </strong>{" "}
-          har søkt om {beskrivelseAvYtelse()}. For å behandle søknaden, trenger
-          vi informasjon om {fornavnSøker} sin inntekt fra{" "}
-          <strong>{arbeidsgiver.organisasjonNavn}</strong>.
+          {rikTekst("dineOpplysninger.harSoktOmForABehandleSoknaden", {
+            uthevet: (barn) => <strong>{barn}</strong>,
+            fulltNavnSøker: fulltNavnSøker,
+            fødselsnummer: formatFødselsnummer(person.fødselsnummer),
+            ytelse: beskrivelseAvYtelse(),
+            fornavnSøker: fornavnSøker,
+            uthevet2: (barn) => <strong>{barn}</strong>,
+            organisasjonNavn: arbeidsgiver.organisasjonNavn,
+          })}
         </BodyLong>
         <BodyLong>
-          Vi har forhåndsutfylt skjema med opplysninger fra {fornavnSøker} sin
-          søknad og fra A-ordningen. Du må vurdere om informasjonen om den
-          ansatte er riktig, og gjøre endringer hvis noe er galt.
+          {rikTekst(
+            "dineOpplysninger.viHarForhandsutfyltSkjemaMedOpplysningerFra",
+            { fornavnSøker: fornavnSøker },
+          )}
         </BodyLong>
-        <BodyLong>
-          Den ansatte har rett til å se sin egen sak, og kan be om å se
-          informasjonen du sender til Nav.
-        </BodyLong>
+        <BodyLong>{tekst("dineOpplysninger.denAnsatteHarRettTilASe")}</BodyLong>
       </div>
     </GuidePanel>
   );
@@ -234,13 +238,17 @@ const Personinformasjon = ({ opplysninger }: PersoninformasjonProps) => {
 
   return (
     <Informasjonsseksjon
-      kilde={`Fra søknaden til ${person.fornavn}`}
-      tittel="Den ansatte"
+      kilde={tekst("dineOpplysninger.fraSoknadenTil", {
+        fornavn: person.fornavn,
+      })}
+      tittel={tekst("dineOpplysninger.denAnsatte")}
     >
       <div>
         <span>{fulltNavn}</span>
         <div className="flex items-center gap-2">
-          F.nr. {formatFødselsnummer(person.fødselsnummer)}{" "}
+          {tekst("dineOpplysninger.fødselsnummer", {
+            fødselsnummer: formatFødselsnummer(person.fødselsnummer),
+          })}{" "}
           <CopyButton copyText={person.fødselsnummer} size="small" />
         </div>
       </div>

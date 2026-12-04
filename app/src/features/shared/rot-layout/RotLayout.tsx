@@ -9,6 +9,8 @@ import {
 } from "@navikt/ds-react";
 import { createContext, useContext } from "react";
 
+import { tekst } from "~/sprak/tekster";
+
 import { HjelpetekstToggle } from "../Hjelpetekst";
 import illustrasjonUrl from "./illustrasjon.svg";
 
@@ -88,7 +90,7 @@ export const RotLayout = ({
               icon={<XMarkIcon aria-hidden />}
               variant="tertiary"
             >
-              Avbryt
+              {tekst("skjema.avbryt")}
             </Button>
           </HStack>
         )}
