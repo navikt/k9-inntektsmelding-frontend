@@ -23,11 +23,24 @@ const hentUrl = (input: RequestInfo | URL) => {
 };
 
 const hentUrlTilEgetApi = (url: string) => {
-  const startIndeks = url.indexOf(SERVER_URL);
-  if (startIndeks === -1) {
+  let urlObjekt: URL;
+  let apiUrl: URL;
+  try {
+    urlObjekt = new URL(url, globalThis.location.href);
+    apiUrl = new URL(SERVER_URL, globalThis.location.href);
+  } catch {
     return;
   }
-  return url.slice(startIndeks + SERVER_URL.length);
+
+  if (
+    urlObjekt.origin !== apiUrl.origin ||
+    (urlObjekt.pathname !== apiUrl.pathname &&
+      !urlObjekt.pathname.startsWith(`${apiUrl.pathname}/`))
+  ) {
+    return;
+  }
+
+  return `${urlObjekt.pathname.slice(apiUrl.pathname.length)}${urlObjekt.search}${urlObjekt.hash}`;
 };
 
 // Query-strengen holdes utenfor tittel og fingerprint slik at like feil grupperes sammen

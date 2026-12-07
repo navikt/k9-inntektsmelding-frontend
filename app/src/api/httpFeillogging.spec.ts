@@ -8,6 +8,7 @@ vi.mock("@nais/apm", () => ({ captureException: vi.fn() }));
 
 beforeEach(() => {
   vi.mocked(captureException).mockReset();
+  vi.stubGlobal("location", { href: "https://example.com/" });
 });
 
 afterEach(() => {
@@ -70,6 +71,8 @@ test("rapporterer ikke vellykkede kall eller kall til andre tjenester", async ()
     Promise.resolve(new Response(undefined, { status: 503 })),
   );
   await fetch("https://g.nav.no/api/v1/grunnbel%C3%B8p");
+  await fetch(`https://g.nav.no${SERVER_URL}/imdialog/opplysninger`);
+  await fetch(`https://g.nav.no/?next=${SERVER_URL}/imdialog/opplysninger`);
 
   aktiverMedRespons(() => Promise.resolve(new Response("{}")));
   await fetch(`${SERVER_URL}/imdialog/opplysninger`);
