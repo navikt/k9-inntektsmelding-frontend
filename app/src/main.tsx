@@ -9,6 +9,7 @@ import { createRouter, RouterProvider } from "@tanstack/react-router";
 import React from "react";
 import { createRoot } from "react-dom/client";
 
+import { aktiverHttpFeillogging } from "./api/httpFeillogging";
 import { IkkeFunnetFeilside } from "./features/shared/error-boundary/IkkeFunnetFeilside";
 import { routeTree } from "./routeTree.gen";
 import { gjørRuteneSpråkbevisste, medSpråk } from "./sprak/ruter";
@@ -34,12 +35,14 @@ declare module "@tanstack/react-router" {
   }
 }
 
-init({
+const faro = init({
   app: "k9-inntektsmelding-frontend",
   namespace: "k9saksbehandling",
   devConsoleEcho: false,
   tracing: true,
 });
+
+aktiverHttpFeillogging(faro);
 
 createRoot(document.querySelector("#root")!).render(
   <React.StrictMode>
