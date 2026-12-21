@@ -13,6 +13,7 @@ import { IkkeFunnetFeilside } from "./features/shared/error-boundary/IkkeFunnetF
 import { routeTree } from "./routeTree.gen";
 import { gjørRuteneSpråkbevisste, medSpråk } from "./sprak/ruter";
 import { Språkrot } from "./sprak/Sprakrot";
+import { maskerOrganisasjonsnummerITelemetri } from "./utils/apm";
 
 export const queryClient = new QueryClient();
 
@@ -39,6 +40,7 @@ init({
   namespace: "k9saksbehandling",
   devConsoleEcho: false,
   tracing: true,
+  beforeSend: maskerOrganisasjonsnummerITelemetri,
 });
 
 createRoot(document.querySelector("#root")!).render(

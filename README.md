@@ -43,6 +43,8 @@ https://arbeidsgiver.intern.dev.nav.no/min-side-arbeidsgiver/
 
 ## Refusjon for omsorgspenger
 
+Nettleseren maskerer organisasjonsnummer i refusjonslenker og URL-parametere med `[redacted]` før appen sender telemetri til Grafana.
+
 1. Gå til [https://arbeidsgiver.intern.dev.nav.no/k9-im-dialog/vite-on](https://arbeidsgiver.intern.dev.nav.no/k9-im-dialog/vite-on) for å gå mot vite devserver.
    [Dokumentasjon for kobling mot lokal devserver](https://github.com/navikt/vite-mode)
 
